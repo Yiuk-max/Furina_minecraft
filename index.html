@@ -4,8 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
+  <script>
+    const isMobileDevice = navigator.userAgentData?.mobile
+      ?? /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini/i.test(navigator.userAgent);
+    if (isMobileDevice) document.documentElement.dataset.mobileDevice = 'true';
+  </script>
 </head>
 <body>
+  <main class="mobile-notice" role="alert">
+    <h1>请使用电脑打开</h1>
+    <p>本项目仅适合在电脑上使用，请在电脑浏览器中打开此页面。</p>
+  </main>
   <div id="app">
     <canvas id="scene-canvas"></canvas>
 

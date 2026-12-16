@@ -642,6 +642,8 @@ async function bootstrap() {
   setProgress(0);
 }
 
-bootstrap().catch(err => {
-  console.error(err);
-});
+if (document.documentElement.dataset.mobileDevice !== 'true') {
+  bootstrap().catch(err => {
+    console.error(err);
+  });
+}
