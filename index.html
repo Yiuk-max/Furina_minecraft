@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
   <script>
-    const isMobileDevice = navigator.userAgentData?.mobile
-      ?? /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini/i.test(navigator.userAgent);
+    const shortestScreenSide = Math.min(screen.width, screen.height);
+    const longestScreenSide = Math.max(screen.width, screen.height);
+    const screenAspectRatio = shortestScreenSide / longestScreenSide;
+    const isPhoneSizedScreen = shortestScreenSide <= 600 && screenAspectRatio < 0.65;
+    const hasMobileUserAgent = navigator.userAgentData?.mobile
+      || /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini/i.test(navigator.userAgent);
+    const isMobileDevice = isPhoneSizedScreen || hasMobileUserAgent;
     if (isMobileDevice) document.documentElement.dataset.mobileDevice = 'true';
   </script>
 </head>
