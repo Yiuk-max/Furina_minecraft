@@ -1,0 +1,1980 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="120.0cm" height="90.0cm" viewBox="0 0 120.0 90.0">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei", sans-serif; font-size: 2.0px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "Microsoft YaHei", sans-serif; font-size: 1.15px; fill: #475569; }
+      .isl-label { font-family: "Consolas", monospace; font-size: 0.72px; fill: #334155; }
+      .cut-line { fill: none; stroke: #ef4444; stroke-width: 0.11; stroke-linecap: square; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="120.0" height="90.0" fill="#ffffff" stroke="#0f172a" stroke-width="0.22"/>
+  <text x="3.0" y="2.8" class="title">Minecraft KT板 Sheet 2 — 外层立体浮雕贴片裁切图 (Outer Layer Relief Pieces)</text>
+  <text x="3.0" y="4.6" class="subtitle">说明：共 63 块外层立体装饰件（刘海/发饰/领结/袖口/裙摆靴边），建议使用 3mm 或 5mm KT板沿外轮廓裁切后粘贴 | 比例 1px = 1.5 cm</text>
+
+  <g>
+    <image x="3.00" y="8.00" width="12.00" height="10.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACoCAYAAAC2e+EwAAACxUlEQVR4nO3cu2pVURRA0XuTePMypAjaCP6ArYWNVlb6vVpZmcbKShELLQRBA4LgIyQ+4h9YCEu8zjE+YHNY+0x2t5aLYQ+P31xMnn/v9vXl5PnHT9+Nfv/u9ubk8YubN66MzufB49n7vX9n9n43Jg+Hf50ASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZA2unPlb3j05O3oXpq7t66t9YxOPnwZnc/Vo/21no8XgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBt69Xb09G9Mc9fvl+s896eF68/js5n53Bv8vjF1aPV6HzOzr+Nzmd7dWn0+70ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGlbl3dG164sdrY3F+vsYH81ev7h7ujxi2cn34f39myN/kCfv87uHfICkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQtv5zO7o3Z353dG8Pvffp6Pnq/B3ur0fs9O5/9P70ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGnLi58/RveuLDc27QXij03/n14A0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLTxnT32Dv3fLtZ8r5QXgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAmBR9guW3UgfuypmewAAAABJRU5ErkJggg=="/>
+    <line x1="4.50" y1="8.00" x2="6.00" y2="8.00" class="cut-line"/>
+    <line x1="4.50" y1="9.50" x2="6.00" y2="9.50" class="cut-line"/>
+    <line x1="4.50" y1="8.00" x2="4.50" y2="9.50" class="cut-line"/>
+    <line x1="6.00" y1="8.00" x2="6.00" y2="9.50" class="cut-line"/>
+    <line x1="6.00" y1="9.50" x2="7.50" y2="9.50" class="cut-line"/>
+    <line x1="6.00" y1="11.00" x2="7.50" y2="11.00" class="cut-line"/>
+    <line x1="6.00" y1="9.50" x2="6.00" y2="11.00" class="cut-line"/>
+    <line x1="7.50" y1="9.50" x2="7.50" y2="11.00" class="cut-line"/>
+    <line x1="4.50" y1="11.00" x2="6.00" y2="11.00" class="cut-line"/>
+    <line x1="6.00" y1="11.00" x2="6.00" y2="12.50" class="cut-line"/>
+    <line x1="7.50" y1="8.00" x2="9.00" y2="8.00" class="cut-line"/>
+    <line x1="7.50" y1="9.50" x2="9.00" y2="9.50" class="cut-line"/>
+    <line x1="7.50" y1="8.00" x2="7.50" y2="9.50" class="cut-line"/>
+    <line x1="7.50" y1="11.00" x2="9.00" y2="11.00" class="cut-line"/>
+    <line x1="7.50" y1="11.00" x2="7.50" y2="12.50" class="cut-line"/>
+    <line x1="3.00" y1="11.00" x2="4.50" y2="11.00" class="cut-line"/>
+    <line x1="3.00" y1="11.00" x2="3.00" y2="12.50" class="cut-line"/>
+    <line x1="3.00" y1="12.50" x2="3.00" y2="14.00" class="cut-line"/>
+    <line x1="4.50" y1="14.00" x2="6.00" y2="14.00" class="cut-line"/>
+    <line x1="6.00" y1="12.50" x2="6.00" y2="14.00" class="cut-line"/>
+    <line x1="9.00" y1="8.00" x2="10.50" y2="8.00" class="cut-line"/>
+    <line x1="9.00" y1="9.50" x2="10.50" y2="9.50" class="cut-line"/>
+    <line x1="10.50" y1="8.00" x2="10.50" y2="9.50" class="cut-line"/>
+    <line x1="7.50" y1="14.00" x2="9.00" y2="14.00" class="cut-line"/>
+    <line x1="7.50" y1="12.50" x2="7.50" y2="14.00" class="cut-line"/>
+    <line x1="9.00" y1="11.00" x2="10.50" y2="11.00" class="cut-line"/>
+    <line x1="10.50" y1="11.00" x2="10.50" y2="12.50" class="cut-line"/>
+    <line x1="9.00" y1="14.00" x2="10.50" y2="14.00" class="cut-line"/>
+    <line x1="3.00" y1="14.00" x2="3.00" y2="15.50" class="cut-line"/>
+    <line x1="4.50" y1="14.00" x2="4.50" y2="15.50" class="cut-line"/>
+    <line x1="10.50" y1="9.50" x2="12.00" y2="9.50" class="cut-line"/>
+    <line x1="10.50" y1="11.00" x2="12.00" y2="11.00" class="cut-line"/>
+    <line x1="10.50" y1="9.50" x2="10.50" y2="11.00" class="cut-line"/>
+    <line x1="12.00" y1="9.50" x2="12.00" y2="11.00" class="cut-line"/>
+    <line x1="10.50" y1="12.50" x2="12.00" y2="12.50" class="cut-line"/>
+    <line x1="12.00" y1="12.50" x2="12.00" y2="14.00" class="cut-line"/>
+    <line x1="10.50" y1="15.50" x2="12.00" y2="15.50" class="cut-line"/>
+    <line x1="10.50" y1="14.00" x2="10.50" y2="15.50" class="cut-line"/>
+    <line x1="12.00" y1="14.00" x2="12.00" y2="15.50" class="cut-line"/>
+    <line x1="3.00" y1="17.00" x2="4.50" y2="17.00" class="cut-line"/>
+    <line x1="3.00" y1="15.50" x2="3.00" y2="17.00" class="cut-line"/>
+    <line x1="4.50" y1="15.50" x2="4.50" y2="17.00" class="cut-line"/>
+    <line x1="12.00" y1="8.00" x2="13.50" y2="8.00" class="cut-line"/>
+    <line x1="12.00" y1="9.50" x2="13.50" y2="9.50" class="cut-line"/>
+    <line x1="12.00" y1="8.00" x2="12.00" y2="9.50" class="cut-line"/>
+    <line x1="13.50" y1="8.00" x2="13.50" y2="9.50" class="cut-line"/>
+    <line x1="12.00" y1="11.00" x2="13.50" y2="11.00" class="cut-line"/>
+    <line x1="12.00" y1="12.50" x2="13.50" y2="12.50" class="cut-line"/>
+    <line x1="12.00" y1="11.00" x2="12.00" y2="12.50" class="cut-line"/>
+    <line x1="13.50" y1="11.00" x2="13.50" y2="12.50" class="cut-line"/>
+    <line x1="4.50" y1="17.00" x2="6.00" y2="17.00" class="cut-line"/>
+    <line x1="4.50" y1="18.50" x2="6.00" y2="18.50" class="cut-line"/>
+    <line x1="4.50" y1="17.00" x2="4.50" y2="18.50" class="cut-line"/>
+    <line x1="6.00" y1="17.00" x2="6.00" y2="18.50" class="cut-line"/>
+    <line x1="13.50" y1="12.50" x2="15.00" y2="12.50" class="cut-line"/>
+    <line x1="13.50" y1="12.50" x2="13.50" y2="14.00" class="cut-line"/>
+    <line x1="15.00" y1="12.50" x2="15.00" y2="14.00" class="cut-line"/>
+    <line x1="13.50" y1="14.00" x2="13.50" y2="15.50" class="cut-line"/>
+    <line x1="15.00" y1="14.00" x2="15.00" y2="15.50" class="cut-line"/>
+    <line x1="13.50" y1="17.00" x2="15.00" y2="17.00" class="cut-line"/>
+    <line x1="13.50" y1="15.50" x2="13.50" y2="17.00" class="cut-line"/>
+    <line x1="15.00" y1="15.50" x2="15.00" y2="17.00" class="cut-line"/>
+    <line x1="12.00" y1="17.00" x2="13.50" y2="17.00" class="cut-line"/>
+    <line x1="12.00" y1="18.50" x2="13.50" y2="18.50" class="cut-line"/>
+    <line x1="12.00" y1="17.00" x2="12.00" y2="18.50" class="cut-line"/>
+    <line x1="13.50" y1="17.00" x2="13.50" y2="18.50" class="cut-line"/>
+    <text x="3.00" y="19.45" class="isl-label">HEAD-F1 (F:0,1)</text>
+  </g>
+  <g>
+    <image x="17.00" y="8.00" width="12.00" height="12.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADWElEQVR4nO3cv4qcVRjA4W82A3GjETGskMbSSmxsrC3scgfiBVilSBOvwDakDKTSwtrWRrGIQpqUCiIhIBIMupvsHzZOcgexeovP3/O0A2fOnG9+c6Z6N8uwD6999WJy/fvffrqZXH/t++fV9v7jdfhfEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0rbvf3Jn1XNvPrv77+j+7929vazZ8cnZ6Plc2r+46rlGbgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmAtPGZLh9/8cfoXJpHP3wzufzyy4/XR8/o8ZPj0fM5ePvS6P53u93o/vf29kb37wYgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASNu+897N0bkuv3339eTyy+8/3xifbTRpe+HC6Pq/Pjz6fHL98/PdsmZuANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYC08Zk69x48Hp079NEHB6Of4aeHZ6P7f3d/dq7O1YP90fM5PJo9n8uvbyeXdwPQ5i8QaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANK2j/48Hp3r8s/T82XNNrvZuT1Hp8+XVdvMLr97MfsGbgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmAtM3h07PRuUBvvnFxeHIMr/LX36ejz/fKW6+NPt+jZ+ej+3cDkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKStfmbPl98fjs6NOTndTS6/nD2ffQQnu9nfuFvXLq/6O+QGIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAFjKXgL5kWLmvqJvRQAAAABJRU5ErkJggg=="/>
+    <line x1="18.50" y1="8.00" x2="20.00" y2="8.00" class="cut-line"/>
+    <line x1="18.50" y1="9.50" x2="20.00" y2="9.50" class="cut-line"/>
+    <line x1="18.50" y1="8.00" x2="18.50" y2="9.50" class="cut-line"/>
+    <line x1="20.00" y1="8.00" x2="20.00" y2="9.50" class="cut-line"/>
+    <line x1="17.00" y1="9.50" x2="18.50" y2="9.50" class="cut-line"/>
+    <line x1="17.00" y1="11.00" x2="18.50" y2="11.00" class="cut-line"/>
+    <line x1="17.00" y1="9.50" x2="17.00" y2="11.00" class="cut-line"/>
+    <line x1="18.50" y1="9.50" x2="18.50" y2="11.00" class="cut-line"/>
+    <line x1="20.00" y1="9.50" x2="21.50" y2="9.50" class="cut-line"/>
+    <line x1="20.00" y1="9.50" x2="20.00" y2="11.00" class="cut-line"/>
+    <line x1="18.50" y1="11.00" x2="20.00" y2="11.00" class="cut-line"/>
+    <line x1="18.50" y1="11.00" x2="18.50" y2="12.50" class="cut-line"/>
+    <line x1="20.00" y1="12.50" x2="21.50" y2="12.50" class="cut-line"/>
+    <line x1="21.50" y1="11.00" x2="21.50" y2="12.50" class="cut-line"/>
+    <line x1="21.50" y1="8.00" x2="23.00" y2="8.00" class="cut-line"/>
+    <line x1="21.50" y1="8.00" x2="21.50" y2="9.50" class="cut-line"/>
+    <line x1="23.00" y1="8.00" x2="23.00" y2="9.50" class="cut-line"/>
+    <line x1="21.50" y1="11.00" x2="23.00" y2="11.00" class="cut-line"/>
+    <line x1="23.00" y1="9.50" x2="23.00" y2="11.00" class="cut-line"/>
+    <line x1="17.00" y1="12.50" x2="18.50" y2="12.50" class="cut-line"/>
+    <line x1="17.00" y1="14.00" x2="18.50" y2="14.00" class="cut-line"/>
+    <line x1="17.00" y1="12.50" x2="17.00" y2="14.00" class="cut-line"/>
+    <line x1="20.00" y1="12.50" x2="20.00" y2="14.00" class="cut-line"/>
+    <line x1="23.00" y1="11.00" x2="24.50" y2="11.00" class="cut-line"/>
+    <line x1="23.00" y1="11.00" x2="23.00" y2="12.50" class="cut-line"/>
+    <line x1="24.50" y1="11.00" x2="24.50" y2="12.50" class="cut-line"/>
+    <line x1="18.50" y1="14.00" x2="18.50" y2="15.50" class="cut-line"/>
+    <line x1="20.00" y1="14.00" x2="20.00" y2="15.50" class="cut-line"/>
+    <line x1="23.00" y1="12.50" x2="23.00" y2="14.00" class="cut-line"/>
+    <line x1="24.50" y1="9.50" x2="26.00" y2="9.50" class="cut-line"/>
+    <line x1="24.50" y1="11.00" x2="26.00" y2="11.00" class="cut-line"/>
+    <line x1="24.50" y1="9.50" x2="24.50" y2="11.00" class="cut-line"/>
+    <line x1="26.00" y1="9.50" x2="26.00" y2="11.00" class="cut-line"/>
+    <line x1="24.50" y1="12.50" x2="26.00" y2="12.50" class="cut-line"/>
+    <line x1="24.50" y1="14.00" x2="26.00" y2="14.00" class="cut-line"/>
+    <line x1="17.00" y1="15.50" x2="18.50" y2="15.50" class="cut-line"/>
+    <line x1="17.00" y1="15.50" x2="17.00" y2="17.00" class="cut-line"/>
+    <line x1="18.50" y1="17.00" x2="20.00" y2="17.00" class="cut-line"/>
+    <line x1="20.00" y1="15.50" x2="20.00" y2="17.00" class="cut-line"/>
+    <line x1="21.50" y1="14.00" x2="23.00" y2="14.00" class="cut-line"/>
+    <line x1="21.50" y1="14.00" x2="21.50" y2="15.50" class="cut-line"/>
+    <line x1="24.50" y1="14.00" x2="24.50" y2="15.50" class="cut-line"/>
+    <line x1="26.00" y1="11.00" x2="27.50" y2="11.00" class="cut-line"/>
+    <line x1="26.00" y1="11.00" x2="26.00" y2="12.50" class="cut-line"/>
+    <line x1="27.50" y1="11.00" x2="27.50" y2="12.50" class="cut-line"/>
+    <line x1="27.50" y1="12.50" x2="27.50" y2="14.00" class="cut-line"/>
+    <line x1="26.00" y1="14.00" x2="26.00" y2="15.50" class="cut-line"/>
+    <line x1="17.00" y1="18.50" x2="18.50" y2="18.50" class="cut-line"/>
+    <line x1="17.00" y1="17.00" x2="17.00" y2="18.50" class="cut-line"/>
+    <line x1="18.50" y1="17.00" x2="18.50" y2="18.50" class="cut-line"/>
+    <line x1="21.50" y1="17.00" x2="23.00" y2="17.00" class="cut-line"/>
+    <line x1="21.50" y1="15.50" x2="21.50" y2="17.00" class="cut-line"/>
+    <line x1="23.00" y1="17.00" x2="24.50" y2="17.00" class="cut-line"/>
+    <line x1="24.50" y1="15.50" x2="24.50" y2="17.00" class="cut-line"/>
+    <line x1="27.50" y1="14.00" x2="29.00" y2="14.00" class="cut-line"/>
+    <line x1="29.00" y1="14.00" x2="29.00" y2="15.50" class="cut-line"/>
+    <line x1="26.00" y1="17.00" x2="27.50" y2="17.00" class="cut-line"/>
+    <line x1="26.00" y1="15.50" x2="26.00" y2="17.00" class="cut-line"/>
+    <line x1="29.00" y1="15.50" x2="29.00" y2="17.00" class="cut-line"/>
+    <line x1="24.50" y1="17.00" x2="26.00" y2="17.00" class="cut-line"/>
+    <line x1="24.50" y1="17.00" x2="24.50" y2="18.50" class="cut-line"/>
+    <line x1="26.00" y1="17.00" x2="26.00" y2="18.50" class="cut-line"/>
+    <line x1="27.50" y1="18.50" x2="29.00" y2="18.50" class="cut-line"/>
+    <line x1="27.50" y1="17.00" x2="27.50" y2="18.50" class="cut-line"/>
+    <line x1="29.00" y1="17.00" x2="29.00" y2="18.50" class="cut-line"/>
+    <line x1="23.00" y1="18.50" x2="24.50" y2="18.50" class="cut-line"/>
+    <line x1="23.00" y1="20.00" x2="24.50" y2="20.00" class="cut-line"/>
+    <line x1="24.50" y1="20.00" x2="26.00" y2="20.00" class="cut-line"/>
+    <line x1="26.00" y1="18.50" x2="26.00" y2="20.00" class="cut-line"/>
+    <line x1="21.50" y1="18.50" x2="23.00" y2="18.50" class="cut-line"/>
+    <line x1="21.50" y1="20.00" x2="23.00" y2="20.00" class="cut-line"/>
+    <line x1="20.00" y1="18.50" x2="21.50" y2="18.50" class="cut-line"/>
+    <line x1="20.00" y1="20.00" x2="21.50" y2="20.00" class="cut-line"/>
+    <line x1="20.00" y1="18.50" x2="20.00" y2="20.00" class="cut-line"/>
+    <text x="17.00" y="20.95" class="isl-label">HEAD-B2 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="31.00" y="8.00" width="12.00" height="12.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADf0lEQVR4nO3cvY5VZRSA4X3mx4gTorGg0YwUmkDUjhhvQCjtKCxtqCi9Azu9AWNiaS+VegM2VlpgIg1mKDAwQThnRmYcMV7EipL3eS5gnb2/nTffqdZq4T/17tWvnk3O//n7j1eT89//6Nbo85+dnEyOX7ZGp8P/nABIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkLazPOfuHJyO7qV5tDmdHL9cv/n16PxrX5yNns93N7ZH9w69c/XL0ed3A5AmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkje50+dftu5vRvS6X39gbfYdfD45Gn/+t118a/waTPvxsdu/QN5/M7h1yA5AmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkje+kuXPveHRvzJuvnRt9h7v3n44+//p49hO8ffGF0R+4+N7no+dz9Ojh5Hg3AG3+ApEmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgbbU+Oh3d63K4Hh2/7F+Y3Xtz+7fN6Atc3t8b38006cdf/hg9nyuXXh49HzcAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQNrO7s7sWpr9C7ujP3D45GR0L82r52f3Dv3w0+Ho8996+Mrk+OXKpa3R8zm4fzR6Pm4A0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLTVs7/PRveurLa2ZxcPDTv+86/R8zn34vBipufc4/VTe4Fgir9ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgb30mzOZ7dq3NvPTl9Wb492B6d//uD0fHLpx+sRr/xk83p6Pc9v7c7+vxuANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYCl7B+lS2nuDCxBCgAAAABJRU5ErkJggg=="/>
+    <line x1="37.00" y1="8.00" x2="38.50" y2="8.00" class="cut-line"/>
+    <line x1="37.00" y1="8.00" x2="37.00" y2="9.50" class="cut-line"/>
+    <line x1="38.50" y1="8.00" x2="38.50" y2="9.50" class="cut-line"/>
+    <line x1="35.50" y1="9.50" x2="37.00" y2="9.50" class="cut-line"/>
+    <line x1="37.00" y1="11.00" x2="38.50" y2="11.00" class="cut-line"/>
+    <line x1="38.50" y1="9.50" x2="40.00" y2="9.50" class="cut-line"/>
+    <line x1="38.50" y1="11.00" x2="40.00" y2="11.00" class="cut-line"/>
+    <line x1="40.00" y1="9.50" x2="40.00" y2="11.00" class="cut-line"/>
+    <line x1="34.00" y1="9.50" x2="35.50" y2="9.50" class="cut-line"/>
+    <line x1="34.00" y1="11.00" x2="35.50" y2="11.00" class="cut-line"/>
+    <line x1="34.00" y1="9.50" x2="34.00" y2="11.00" class="cut-line"/>
+    <line x1="35.50" y1="11.00" x2="35.50" y2="12.50" class="cut-line"/>
+    <line x1="37.00" y1="11.00" x2="37.00" y2="12.50" class="cut-line"/>
+    <line x1="40.00" y1="8.00" x2="41.50" y2="8.00" class="cut-line"/>
+    <line x1="40.00" y1="9.50" x2="41.50" y2="9.50" class="cut-line"/>
+    <line x1="40.00" y1="8.00" x2="40.00" y2="9.50" class="cut-line"/>
+    <line x1="40.00" y1="11.00" x2="41.50" y2="11.00" class="cut-line"/>
+    <line x1="40.00" y1="11.00" x2="40.00" y2="12.50" class="cut-line"/>
+    <line x1="41.50" y1="11.00" x2="41.50" y2="12.50" class="cut-line"/>
+    <line x1="32.50" y1="11.00" x2="34.00" y2="11.00" class="cut-line"/>
+    <line x1="32.50" y1="11.00" x2="32.50" y2="12.50" class="cut-line"/>
+    <line x1="34.00" y1="11.00" x2="34.00" y2="12.50" class="cut-line"/>
+    <line x1="35.50" y1="12.50" x2="35.50" y2="14.00" class="cut-line"/>
+    <line x1="37.00" y1="12.50" x2="38.50" y2="12.50" class="cut-line"/>
+    <line x1="37.00" y1="14.00" x2="38.50" y2="14.00" class="cut-line"/>
+    <line x1="38.50" y1="12.50" x2="38.50" y2="14.00" class="cut-line"/>
+    <line x1="41.50" y1="8.00" x2="43.00" y2="8.00" class="cut-line"/>
+    <line x1="43.00" y1="8.00" x2="43.00" y2="9.50" class="cut-line"/>
+    <line x1="41.50" y1="11.00" x2="43.00" y2="11.00" class="cut-line"/>
+    <line x1="41.50" y1="9.50" x2="41.50" y2="11.00" class="cut-line"/>
+    <line x1="43.00" y1="9.50" x2="43.00" y2="11.00" class="cut-line"/>
+    <line x1="40.00" y1="12.50" x2="40.00" y2="14.00" class="cut-line"/>
+    <line x1="41.50" y1="12.50" x2="43.00" y2="12.50" class="cut-line"/>
+    <line x1="41.50" y1="14.00" x2="43.00" y2="14.00" class="cut-line"/>
+    <line x1="43.00" y1="12.50" x2="43.00" y2="14.00" class="cut-line"/>
+    <line x1="32.50" y1="12.50" x2="32.50" y2="14.00" class="cut-line"/>
+    <line x1="34.00" y1="12.50" x2="34.00" y2="14.00" class="cut-line"/>
+    <line x1="35.50" y1="15.50" x2="37.00" y2="15.50" class="cut-line"/>
+    <line x1="35.50" y1="14.00" x2="35.50" y2="15.50" class="cut-line"/>
+    <line x1="37.00" y1="14.00" x2="37.00" y2="15.50" class="cut-line"/>
+    <line x1="40.00" y1="15.50" x2="41.50" y2="15.50" class="cut-line"/>
+    <line x1="40.00" y1="14.00" x2="40.00" y2="15.50" class="cut-line"/>
+    <line x1="41.50" y1="14.00" x2="41.50" y2="15.50" class="cut-line"/>
+    <line x1="31.00" y1="14.00" x2="32.50" y2="14.00" class="cut-line"/>
+    <line x1="31.00" y1="14.00" x2="31.00" y2="15.50" class="cut-line"/>
+    <line x1="32.50" y1="15.50" x2="34.00" y2="15.50" class="cut-line"/>
+    <line x1="34.00" y1="14.00" x2="34.00" y2="15.50" class="cut-line"/>
+    <line x1="34.00" y1="15.50" x2="35.50" y2="15.50" class="cut-line"/>
+    <line x1="34.00" y1="17.00" x2="35.50" y2="17.00" class="cut-line"/>
+    <line x1="34.00" y1="15.50" x2="34.00" y2="17.00" class="cut-line"/>
+    <line x1="35.50" y1="15.50" x2="35.50" y2="17.00" class="cut-line"/>
+    <line x1="37.00" y1="15.50" x2="38.50" y2="15.50" class="cut-line"/>
+    <line x1="37.00" y1="17.00" x2="38.50" y2="17.00" class="cut-line"/>
+    <line x1="37.00" y1="15.50" x2="37.00" y2="17.00" class="cut-line"/>
+    <line x1="38.50" y1="15.50" x2="40.00" y2="15.50" class="cut-line"/>
+    <line x1="38.50" y1="17.00" x2="40.00" y2="17.00" class="cut-line"/>
+    <line x1="40.00" y1="15.50" x2="40.00" y2="17.00" class="cut-line"/>
+    <line x1="41.50" y1="15.50" x2="43.00" y2="15.50" class="cut-line"/>
+    <line x1="41.50" y1="15.50" x2="41.50" y2="17.00" class="cut-line"/>
+    <line x1="43.00" y1="15.50" x2="43.00" y2="17.00" class="cut-line"/>
+    <line x1="31.00" y1="15.50" x2="31.00" y2="17.00" class="cut-line"/>
+    <line x1="32.50" y1="15.50" x2="32.50" y2="17.00" class="cut-line"/>
+    <line x1="35.50" y1="17.00" x2="37.00" y2="17.00" class="cut-line"/>
+    <line x1="35.50" y1="17.00" x2="35.50" y2="18.50" class="cut-line"/>
+    <line x1="37.00" y1="17.00" x2="37.00" y2="18.50" class="cut-line"/>
+    <line x1="41.50" y1="18.50" x2="43.00" y2="18.50" class="cut-line"/>
+    <line x1="41.50" y1="17.00" x2="41.50" y2="18.50" class="cut-line"/>
+    <line x1="43.00" y1="17.00" x2="43.00" y2="18.50" class="cut-line"/>
+    <line x1="31.00" y1="18.50" x2="32.50" y2="18.50" class="cut-line"/>
+    <line x1="31.00" y1="17.00" x2="31.00" y2="18.50" class="cut-line"/>
+    <line x1="32.50" y1="17.00" x2="32.50" y2="18.50" class="cut-line"/>
+    <line x1="34.00" y1="18.50" x2="35.50" y2="18.50" class="cut-line"/>
+    <line x1="34.00" y1="20.00" x2="35.50" y2="20.00" class="cut-line"/>
+    <line x1="35.50" y1="20.00" x2="37.00" y2="20.00" class="cut-line"/>
+    <line x1="37.00" y1="18.50" x2="38.50" y2="18.50" class="cut-line"/>
+    <line x1="37.00" y1="20.00" x2="38.50" y2="20.00" class="cut-line"/>
+    <line x1="38.50" y1="18.50" x2="38.50" y2="20.00" class="cut-line"/>
+    <line x1="40.00" y1="18.50" x2="41.50" y2="18.50" class="cut-line"/>
+    <line x1="40.00" y1="20.00" x2="41.50" y2="20.00" class="cut-line"/>
+    <line x1="40.00" y1="18.50" x2="40.00" y2="20.00" class="cut-line"/>
+    <line x1="41.50" y1="18.50" x2="41.50" y2="20.00" class="cut-line"/>
+    <line x1="32.50" y1="18.50" x2="34.00" y2="18.50" class="cut-line"/>
+    <line x1="32.50" y1="20.00" x2="34.00" y2="20.00" class="cut-line"/>
+    <line x1="32.50" y1="18.50" x2="32.50" y2="20.00" class="cut-line"/>
+    <text x="31.00" y="20.95" class="isl-label">HEAD-L3 (L:0,0)</text>
+  </g>
+  <g>
+    <image x="45.00" y="8.00" width="12.00" height="10.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACoCAYAAAC2e+EwAAAC40lEQVR4nO3cPWqUYRSA0ZlMYjSjhWBEUQPpLOxcgK2t+3EXLsfKBaQTtBAUQSxSCEp+RM2Ii7jg8JyzgMs3N3l4u7tcDHtzcrqZnP/s6eFycv67T99Hv39/b2dy/GJ3NTv/6N7B6P6nzW4H/nMCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBEDaVt90+efj14vRuz3H929s/Y4mvf14Prr/J8ezd4e8AKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBp4zdvTr/9HL0bc3h7f6vv9rz/fDa6n8dH69H9fPgye5dp+o/rBSBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBI291c/Rm963J2eTU5fuutdrb6rNHi2t5qdP7+avb/xwtAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkLacvgu03FmNHr55dXI1+v0vHl1Mjl88vLse3c/Z5e/R/ayv785+/8Xs93sBSBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANKW58N3Vw5uzN6N2XabzWb2LtNyudX73wzfrfICkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKSN34z5cfZr9K7LrfXe6G94+Xr2bs/dO5PTF4vnD/+Mzn9wc3T8Yj18V8oLQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AbAo+wtHZErlrm9EhwAAAABJRU5ErkJggg=="/>
+    <line x1="46.50" y1="8.00" x2="48.00" y2="8.00" class="cut-line"/>
+    <line x1="46.50" y1="9.50" x2="48.00" y2="9.50" class="cut-line"/>
+    <line x1="46.50" y1="8.00" x2="46.50" y2="9.50" class="cut-line"/>
+    <line x1="48.00" y1="8.00" x2="48.00" y2="9.50" class="cut-line"/>
+    <line x1="48.00" y1="9.50" x2="49.50" y2="9.50" class="cut-line"/>
+    <line x1="48.00" y1="11.00" x2="49.50" y2="11.00" class="cut-line"/>
+    <line x1="48.00" y1="9.50" x2="48.00" y2="11.00" class="cut-line"/>
+    <line x1="49.50" y1="9.50" x2="49.50" y2="11.00" class="cut-line"/>
+    <line x1="46.50" y1="11.00" x2="48.00" y2="11.00" class="cut-line"/>
+    <line x1="46.50" y1="11.00" x2="46.50" y2="12.50" class="cut-line"/>
+    <line x1="48.00" y1="11.00" x2="48.00" y2="12.50" class="cut-line"/>
+    <line x1="49.50" y1="8.00" x2="51.00" y2="8.00" class="cut-line"/>
+    <line x1="49.50" y1="9.50" x2="51.00" y2="9.50" class="cut-line"/>
+    <line x1="49.50" y1="8.00" x2="49.50" y2="9.50" class="cut-line"/>
+    <line x1="45.00" y1="12.50" x2="46.50" y2="12.50" class="cut-line"/>
+    <line x1="45.00" y1="12.50" x2="45.00" y2="14.00" class="cut-line"/>
+    <line x1="46.50" y1="14.00" x2="48.00" y2="14.00" class="cut-line"/>
+    <line x1="48.00" y1="12.50" x2="48.00" y2="14.00" class="cut-line"/>
+    <line x1="51.00" y1="8.00" x2="52.50" y2="8.00" class="cut-line"/>
+    <line x1="51.00" y1="9.50" x2="52.50" y2="9.50" class="cut-line"/>
+    <line x1="45.00" y1="14.00" x2="45.00" y2="15.50" class="cut-line"/>
+    <line x1="46.50" y1="14.00" x2="46.50" y2="15.50" class="cut-line"/>
+    <line x1="48.00" y1="14.00" x2="49.50" y2="14.00" class="cut-line"/>
+    <line x1="48.00" y1="15.50" x2="49.50" y2="15.50" class="cut-line"/>
+    <line x1="48.00" y1="14.00" x2="48.00" y2="15.50" class="cut-line"/>
+    <line x1="52.50" y1="8.00" x2="54.00" y2="8.00" class="cut-line"/>
+    <line x1="52.50" y1="9.50" x2="54.00" y2="9.50" class="cut-line"/>
+    <line x1="54.00" y1="8.00" x2="54.00" y2="9.50" class="cut-line"/>
+    <line x1="45.00" y1="17.00" x2="46.50" y2="17.00" class="cut-line"/>
+    <line x1="45.00" y1="15.50" x2="45.00" y2="17.00" class="cut-line"/>
+    <line x1="46.50" y1="15.50" x2="46.50" y2="17.00" class="cut-line"/>
+    <line x1="49.50" y1="14.00" x2="51.00" y2="14.00" class="cut-line"/>
+    <line x1="49.50" y1="15.50" x2="51.00" y2="15.50" class="cut-line"/>
+    <line x1="51.00" y1="14.00" x2="51.00" y2="15.50" class="cut-line"/>
+    <line x1="54.00" y1="9.50" x2="55.50" y2="9.50" class="cut-line"/>
+    <line x1="54.00" y1="9.50" x2="54.00" y2="11.00" class="cut-line"/>
+    <line x1="55.50" y1="9.50" x2="55.50" y2="11.00" class="cut-line"/>
+    <line x1="46.50" y1="17.00" x2="48.00" y2="17.00" class="cut-line"/>
+    <line x1="46.50" y1="18.50" x2="48.00" y2="18.50" class="cut-line"/>
+    <line x1="46.50" y1="17.00" x2="46.50" y2="18.50" class="cut-line"/>
+    <line x1="48.00" y1="17.00" x2="48.00" y2="18.50" class="cut-line"/>
+    <line x1="51.00" y1="14.00" x2="52.50" y2="14.00" class="cut-line"/>
+    <line x1="51.00" y1="12.50" x2="51.00" y2="14.00" class="cut-line"/>
+    <line x1="52.50" y1="12.50" x2="52.50" y2="14.00" class="cut-line"/>
+    <line x1="51.00" y1="15.50" x2="52.50" y2="15.50" class="cut-line"/>
+    <line x1="51.00" y1="15.50" x2="51.00" y2="17.00" class="cut-line"/>
+    <line x1="52.50" y1="15.50" x2="52.50" y2="17.00" class="cut-line"/>
+    <line x1="54.00" y1="11.00" x2="54.00" y2="12.50" class="cut-line"/>
+    <line x1="55.50" y1="11.00" x2="57.00" y2="11.00" class="cut-line"/>
+    <line x1="57.00" y1="11.00" x2="57.00" y2="12.50" class="cut-line"/>
+    <line x1="51.00" y1="11.00" x2="52.50" y2="11.00" class="cut-line"/>
+    <line x1="51.00" y1="11.00" x2="51.00" y2="12.50" class="cut-line"/>
+    <line x1="52.50" y1="11.00" x2="52.50" y2="12.50" class="cut-line"/>
+    <line x1="52.50" y1="14.00" x2="54.00" y2="14.00" class="cut-line"/>
+    <line x1="52.50" y1="15.50" x2="54.00" y2="15.50" class="cut-line"/>
+    <line x1="52.50" y1="14.00" x2="52.50" y2="15.50" class="cut-line"/>
+    <line x1="54.00" y1="14.00" x2="54.00" y2="15.50" class="cut-line"/>
+    <line x1="49.50" y1="17.00" x2="51.00" y2="17.00" class="cut-line"/>
+    <line x1="49.50" y1="18.50" x2="51.00" y2="18.50" class="cut-line"/>
+    <line x1="49.50" y1="17.00" x2="49.50" y2="18.50" class="cut-line"/>
+    <line x1="51.00" y1="18.50" x2="52.50" y2="18.50" class="cut-line"/>
+    <line x1="52.50" y1="17.00" x2="54.00" y2="17.00" class="cut-line"/>
+    <line x1="52.50" y1="18.50" x2="54.00" y2="18.50" class="cut-line"/>
+    <line x1="54.00" y1="14.00" x2="55.50" y2="14.00" class="cut-line"/>
+    <line x1="54.00" y1="12.50" x2="54.00" y2="14.00" class="cut-line"/>
+    <line x1="57.00" y1="12.50" x2="57.00" y2="14.00" class="cut-line"/>
+    <line x1="54.00" y1="17.00" x2="55.50" y2="17.00" class="cut-line"/>
+    <line x1="54.00" y1="18.50" x2="55.50" y2="18.50" class="cut-line"/>
+    <line x1="55.50" y1="17.00" x2="55.50" y2="18.50" class="cut-line"/>
+    <line x1="55.50" y1="14.00" x2="55.50" y2="15.50" class="cut-line"/>
+    <line x1="57.00" y1="14.00" x2="57.00" y2="15.50" class="cut-line"/>
+    <line x1="55.50" y1="17.00" x2="57.00" y2="17.00" class="cut-line"/>
+    <line x1="55.50" y1="15.50" x2="55.50" y2="17.00" class="cut-line"/>
+    <line x1="57.00" y1="15.50" x2="57.00" y2="17.00" class="cut-line"/>
+    <text x="45.00" y="19.45" class="isl-label">HEAD-R4 (R:0,1)</text>
+  </g>
+  <g>
+    <image x="59.00" y="8.00" width="12.00" height="9.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAACQCAYAAABeUmTwAAACmUlEQVR4nO3cv6rPcRjA8d/vIEcmFoPsRxkMhlNGBoPBIIPFwGAyugY3oBQlk5IiGdyAOqOSkjLJYFHk+M9xCaYnTu/X6wKe8+3pvPv8pme54J9aP/dwa3L+xr0zy8n5R0/fGf3+Xat7J8cvVkanw39OAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBI2zn9B7Z+/xq9GzNtubJj9K7Ol80Pk+MXh45dG93/s8cXRvezfv7R6Pd7AUgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSll++/hy9u7Jndefo3Zhb91+Ofv+ls2uj3z/t8Ikbo/v5tPl9cvzizcaV0f17AUgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSlu/efxu9G3Ng/+5tfVfn+t0Xo/vZ/Pxjcvzi6sWjo/s/cvLm6H6WKzsmx3sBaPMTiDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBp4zd7nr/+OHo35tv3X5PjF8cO7xvd0e0Hr2b38+P35PjF5XNr2/rukxeANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG1b33Th7548fTt6d+jU8YPb+n/IC0CaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGwKPsD6OlCPooAxWcAAAAASUVORK5CYII="/>
+    <line x1="65.00" y1="8.00" x2="66.50" y2="8.00" class="cut-line"/>
+    <line x1="65.00" y1="8.00" x2="65.00" y2="9.50" class="cut-line"/>
+    <line x1="66.50" y1="8.00" x2="66.50" y2="9.50" class="cut-line"/>
+    <line x1="65.00" y1="11.00" x2="66.50" y2="11.00" class="cut-line"/>
+    <line x1="65.00" y1="9.50" x2="65.00" y2="11.00" class="cut-line"/>
+    <line x1="66.50" y1="9.50" x2="68.00" y2="9.50" class="cut-line"/>
+    <line x1="68.00" y1="9.50" x2="68.00" y2="11.00" class="cut-line"/>
+    <line x1="66.50" y1="12.50" x2="68.00" y2="12.50" class="cut-line"/>
+    <line x1="66.50" y1="11.00" x2="66.50" y2="12.50" class="cut-line"/>
+    <line x1="68.00" y1="8.00" x2="69.50" y2="8.00" class="cut-line"/>
+    <line x1="68.00" y1="9.50" x2="69.50" y2="9.50" class="cut-line"/>
+    <line x1="68.00" y1="8.00" x2="68.00" y2="9.50" class="cut-line"/>
+    <line x1="68.00" y1="11.00" x2="69.50" y2="11.00" class="cut-line"/>
+    <line x1="69.50" y1="11.00" x2="69.50" y2="12.50" class="cut-line"/>
+    <line x1="65.00" y1="12.50" x2="66.50" y2="12.50" class="cut-line"/>
+    <line x1="66.50" y1="12.50" x2="66.50" y2="14.00" class="cut-line"/>
+    <line x1="68.00" y1="14.00" x2="69.50" y2="14.00" class="cut-line"/>
+    <line x1="68.00" y1="12.50" x2="68.00" y2="14.00" class="cut-line"/>
+    <line x1="69.50" y1="8.00" x2="71.00" y2="8.00" class="cut-line"/>
+    <line x1="71.00" y1="8.00" x2="71.00" y2="9.50" class="cut-line"/>
+    <line x1="69.50" y1="11.00" x2="71.00" y2="11.00" class="cut-line"/>
+    <line x1="69.50" y1="9.50" x2="69.50" y2="11.00" class="cut-line"/>
+    <line x1="71.00" y1="9.50" x2="71.00" y2="11.00" class="cut-line"/>
+    <line x1="69.50" y1="12.50" x2="71.00" y2="12.50" class="cut-line"/>
+    <line x1="69.50" y1="14.00" x2="71.00" y2="14.00" class="cut-line"/>
+    <line x1="71.00" y1="12.50" x2="71.00" y2="14.00" class="cut-line"/>
+    <line x1="63.50" y1="12.50" x2="65.00" y2="12.50" class="cut-line"/>
+    <line x1="63.50" y1="14.00" x2="65.00" y2="14.00" class="cut-line"/>
+    <line x1="63.50" y1="12.50" x2="63.50" y2="14.00" class="cut-line"/>
+    <line x1="65.00" y1="15.50" x2="66.50" y2="15.50" class="cut-line"/>
+    <line x1="65.00" y1="14.00" x2="65.00" y2="15.50" class="cut-line"/>
+    <line x1="66.50" y1="14.00" x2="68.00" y2="14.00" class="cut-line"/>
+    <line x1="68.00" y1="14.00" x2="68.00" y2="15.50" class="cut-line"/>
+    <line x1="62.00" y1="12.50" x2="63.50" y2="12.50" class="cut-line"/>
+    <line x1="62.00" y1="11.00" x2="62.00" y2="12.50" class="cut-line"/>
+    <line x1="63.50" y1="11.00" x2="63.50" y2="12.50" class="cut-line"/>
+    <line x1="62.00" y1="14.00" x2="63.50" y2="14.00" class="cut-line"/>
+    <line x1="62.00" y1="15.50" x2="63.50" y2="15.50" class="cut-line"/>
+    <line x1="63.50" y1="14.00" x2="63.50" y2="15.50" class="cut-line"/>
+    <line x1="66.50" y1="17.00" x2="68.00" y2="17.00" class="cut-line"/>
+    <line x1="66.50" y1="15.50" x2="66.50" y2="17.00" class="cut-line"/>
+    <line x1="68.00" y1="15.50" x2="68.00" y2="17.00" class="cut-line"/>
+    <line x1="60.50" y1="9.50" x2="62.00" y2="9.50" class="cut-line"/>
+    <line x1="60.50" y1="11.00" x2="62.00" y2="11.00" class="cut-line"/>
+    <line x1="60.50" y1="9.50" x2="60.50" y2="11.00" class="cut-line"/>
+    <line x1="62.00" y1="9.50" x2="63.50" y2="9.50" class="cut-line"/>
+    <line x1="63.50" y1="9.50" x2="63.50" y2="11.00" class="cut-line"/>
+    <line x1="60.50" y1="14.00" x2="62.00" y2="14.00" class="cut-line"/>
+    <line x1="60.50" y1="15.50" x2="62.00" y2="15.50" class="cut-line"/>
+    <line x1="60.50" y1="14.00" x2="60.50" y2="15.50" class="cut-line"/>
+    <line x1="59.00" y1="11.00" x2="60.50" y2="11.00" class="cut-line"/>
+    <line x1="59.00" y1="11.00" x2="59.00" y2="12.50" class="cut-line"/>
+    <line x1="60.50" y1="11.00" x2="60.50" y2="12.50" class="cut-line"/>
+    <line x1="59.00" y1="14.00" x2="60.50" y2="14.00" class="cut-line"/>
+    <line x1="59.00" y1="12.50" x2="59.00" y2="14.00" class="cut-line"/>
+    <line x1="60.50" y1="12.50" x2="60.50" y2="14.00" class="cut-line"/>
+    <text x="59.00" y="17.95" class="isl-label">HEAD-T5 (T:0,0)</text>
+  </g>
+  <g>
+    <image x="73.00" y="8.00" width="3.00" height="7.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAB4CAYAAAC0CXGGAAAA8UlEQVR4nNXYsQ3CQADFUJ9z+8/DQNAgShANkAwRnZDfANav/2Cx/ffdV/YlTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkbr7en6W/zXAbK/sSJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESN29P0iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRuXq4bZRIncRIncRIncRIncRIncRIncRIncRIncRIncRIncRIncRI37w/SJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7i/PeAsw7A/w4te22N+wAAAABJRU5ErkJggg=="/>
+    <line x1="74.50" y1="8.00" x2="76.00" y2="8.00" class="cut-line"/>
+    <line x1="74.50" y1="9.50" x2="76.00" y2="9.50" class="cut-line"/>
+    <line x1="74.50" y1="8.00" x2="74.50" y2="9.50" class="cut-line"/>
+    <line x1="76.00" y1="8.00" x2="76.00" y2="9.50" class="cut-line"/>
+    <line x1="73.00" y1="9.50" x2="74.50" y2="9.50" class="cut-line"/>
+    <line x1="73.00" y1="9.50" x2="73.00" y2="11.00" class="cut-line"/>
+    <line x1="74.50" y1="9.50" x2="74.50" y2="11.00" class="cut-line"/>
+    <line x1="73.00" y1="11.00" x2="73.00" y2="12.50" class="cut-line"/>
+    <line x1="74.50" y1="11.00" x2="74.50" y2="12.50" class="cut-line"/>
+    <line x1="73.00" y1="12.50" x2="73.00" y2="14.00" class="cut-line"/>
+    <line x1="74.50" y1="12.50" x2="74.50" y2="14.00" class="cut-line"/>
+    <line x1="73.00" y1="15.50" x2="74.50" y2="15.50" class="cut-line"/>
+    <line x1="73.00" y1="14.00" x2="73.00" y2="15.50" class="cut-line"/>
+    <line x1="74.50" y1="14.00" x2="74.50" y2="15.50" class="cut-line"/>
+    <text x="73.00" y="16.45" class="isl-label">HEAD-B6 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="79.50" y="8.00" width="3.00" height="7.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAB4CAYAAAC0CXGGAAAA+klEQVR4nNXYsQ0CURDEUH/f9V8PBUGCCEEkwFEEWiG/Ajwb7zo+74NBy21N9iVO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRuTQ88nq/Rv5PESZzESZzESZzESZzESZzESZzESZzESZzESZzESZzESZzE7dMDl/tsX+IkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuL26YHTeRvtS5zESZzESZzESZzESZzESZzESZzESZzESZzESZzESZzESdw+PXC9zfYlTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuIkTuL89wG/+gJv6Q4qVyrA9QAAAABJRU5ErkJggg=="/>
+    <line x1="79.50" y1="8.00" x2="81.00" y2="8.00" class="cut-line"/>
+    <line x1="79.50" y1="9.50" x2="81.00" y2="9.50" class="cut-line"/>
+    <line x1="79.50" y1="8.00" x2="79.50" y2="9.50" class="cut-line"/>
+    <line x1="81.00" y1="8.00" x2="81.00" y2="9.50" class="cut-line"/>
+    <line x1="81.00" y1="9.50" x2="82.50" y2="9.50" class="cut-line"/>
+    <line x1="81.00" y1="9.50" x2="81.00" y2="11.00" class="cut-line"/>
+    <line x1="82.50" y1="9.50" x2="82.50" y2="11.00" class="cut-line"/>
+    <line x1="81.00" y1="11.00" x2="81.00" y2="12.50" class="cut-line"/>
+    <line x1="82.50" y1="11.00" x2="82.50" y2="12.50" class="cut-line"/>
+    <line x1="81.00" y1="12.50" x2="81.00" y2="14.00" class="cut-line"/>
+    <line x1="82.50" y1="12.50" x2="82.50" y2="14.00" class="cut-line"/>
+    <line x1="81.00" y1="15.50" x2="82.50" y2="15.50" class="cut-line"/>
+    <line x1="81.00" y1="14.00" x2="81.00" y2="15.50" class="cut-line"/>
+    <line x1="82.50" y1="14.00" x2="82.50" y2="15.50" class="cut-line"/>
+    <text x="79.50" y="16.45" class="isl-label">HEAD-B7 (B:6,0)</text>
+  </g>
+  <g>
+    <image x="86.00" y="8.00" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANklEQVR4nGP8/PX3fwYaAiZaGg4CoxYQBKNBRBCMBhFBMBpEBMFoEBEEo0FEEIwGEUFA8yACACraBBKY698aAAAAAElFTkSuQmCC"/>
+    <line x1="86.00" y1="8.00" x2="87.50" y2="8.00" class="cut-line"/>
+    <line x1="86.00" y1="9.50" x2="87.50" y2="9.50" class="cut-line"/>
+    <line x1="86.00" y1="8.00" x2="86.00" y2="9.50" class="cut-line"/>
+    <line x1="87.50" y1="8.00" x2="87.50" y2="9.50" class="cut-line"/>
+    <text x="86.00" y="10.45" class="isl-label">HEAD-B8 (B:0,6)</text>
+  </g>
+  <g>
+    <image x="92.50" y="8.00" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANklEQVR4nGP8/PX3fwYaAiZaGg4CoxYQBKNBRBCMBhFBMBpEBMFoEBEEo0FEEIwGEUFA8yACACraBBKY698aAAAAAElFTkSuQmCC"/>
+    <line x1="92.50" y1="8.00" x2="94.00" y2="8.00" class="cut-line"/>
+    <line x1="92.50" y1="9.50" x2="94.00" y2="9.50" class="cut-line"/>
+    <line x1="92.50" y1="8.00" x2="92.50" y2="9.50" class="cut-line"/>
+    <line x1="94.00" y1="8.00" x2="94.00" y2="9.50" class="cut-line"/>
+    <text x="92.50" y="10.45" class="isl-label">HEAD-B9 (B:7,6)</text>
+  </g>
+  <g>
+    <image x="99.00" y="8.00" width="6.00" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAYCAYAAAAF6fiUAAAAaUlEQVR4nO3RwQnAIBQE0R8RotVanKXlnqQET8tc5hWwLMy19vNV0Gxvcr7uHr1fc7TofnZdRwaAGQBmAJgBYAaAGQBmAJgBYAaAGQBmAJgBYAaAGQBmAJgBYAaAGQBmAJgBYAaAGaBYP+fOBWr7uw/4AAAAAElFTkSuQmCC"/>
+    <line x1="99.00" y1="8.00" x2="100.50" y2="8.00" class="cut-line"/>
+    <line x1="99.00" y1="9.50" x2="100.50" y2="9.50" class="cut-line"/>
+    <line x1="99.00" y1="8.00" x2="99.00" y2="9.50" class="cut-line"/>
+    <line x1="100.50" y1="8.00" x2="102.00" y2="8.00" class="cut-line"/>
+    <line x1="100.50" y1="9.50" x2="102.00" y2="9.50" class="cut-line"/>
+    <line x1="102.00" y1="8.00" x2="103.50" y2="8.00" class="cut-line"/>
+    <line x1="102.00" y1="9.50" x2="103.50" y2="9.50" class="cut-line"/>
+    <line x1="103.50" y1="8.00" x2="105.00" y2="8.00" class="cut-line"/>
+    <line x1="103.50" y1="9.50" x2="105.00" y2="9.50" class="cut-line"/>
+    <line x1="105.00" y1="8.00" x2="105.00" y2="9.50" class="cut-line"/>
+    <text x="99.00" y="10.45" class="isl-label">HEAD-B10 (B:2,7)</text>
+  </g>
+  <g>
+    <image x="3.00" y="24.40" width="12.00" height="18.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAEgCAYAAADi73wxAAAFEUlEQVR4nO3c3csechjA8fvZHo29sWeWt0hmeSnJkRU5kAiRg8WJlBRnIuXYKVJOKa3EAe3Iy2olSqntSFLyNgeTpTC1rdVie+QfcHaVu+/n8wf8nt9z3fe33310rSyGHfr8p/XJ8++767qVyfNP//Dj6P2nbd1z/eh8Di3557th8nD4vxMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANJWp//A2o6to+dfcPWT68u8V2fa9HzWhj/faV4A0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLTV9fPnZvfG7Hl28vjFXz/vX+q9PTsPr4/O/4+9K6PzufeRzaP3n/5+egFIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0pZ6p86/brn79dG9MV9/+txSz8h8/psXgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBtZcP2h0f36pw/+cFS79W5/cE3R+cz7cjHTy/1/DcMfz+9AKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpK5sufXR078rGTdsmj1+c+eWtpd578+U3f47O/7abd4zOZ/NVT43e/9zZU5PHewFo8xOINAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGmrZ39/f3RvzNoNL4zujTmzWG5X7Lpw9Pxr73xtdP4nfzs+efzixPDeJy8AaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQNrqM2+fH90b88YTG0b3ujz26unR+2/esnHy+MXluy4anc+0m+7fPzr/E99Nnu4FIM5PINIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkrU7v7dl5eH10b8x7e1dG7//QSydG73/g4NHR8/c9sHt0Ppu2XrpYZl4A0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgLTVe54/PrqX5pPhvT1fHXh59P637lsbvf+Hk4cvFovjX7w7Op8r73hodD4fffbr6P29AKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpoztd/nX741+P7nU58s4to//DN9+fGL3/JRdvmjx+ceVlW2bn8+PJ0fncfP320ft7AUgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSVh948djoXpeDr1wzutfl26OnRu9/4+5t47uTJh07fmZ0PjsvXp08frF+7u/R+3sBSBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmABZl/wCSpo6chbCkpwAAAABJRU5ErkJggg=="/>
+    <line x1="4.50" y1="24.40" x2="6.00" y2="24.40" class="cut-line"/>
+    <line x1="4.50" y1="24.40" x2="4.50" y2="25.90" class="cut-line"/>
+    <line x1="6.00" y1="24.40" x2="6.00" y2="25.90" class="cut-line"/>
+    <line x1="4.50" y1="25.90" x2="4.50" y2="27.40" class="cut-line"/>
+    <line x1="6.00" y1="25.90" x2="7.50" y2="25.90" class="cut-line"/>
+    <line x1="6.00" y1="27.40" x2="7.50" y2="27.40" class="cut-line"/>
+    <line x1="7.50" y1="25.90" x2="7.50" y2="27.40" class="cut-line"/>
+    <line x1="3.00" y1="27.40" x2="4.50" y2="27.40" class="cut-line"/>
+    <line x1="3.00" y1="28.90" x2="4.50" y2="28.90" class="cut-line"/>
+    <line x1="3.00" y1="27.40" x2="3.00" y2="28.90" class="cut-line"/>
+    <line x1="4.50" y1="28.90" x2="6.00" y2="28.90" class="cut-line"/>
+    <line x1="6.00" y1="27.40" x2="6.00" y2="28.90" class="cut-line"/>
+    <line x1="7.50" y1="24.40" x2="9.00" y2="24.40" class="cut-line"/>
+    <line x1="7.50" y1="25.90" x2="9.00" y2="25.90" class="cut-line"/>
+    <line x1="7.50" y1="24.40" x2="7.50" y2="25.90" class="cut-line"/>
+    <line x1="6.00" y1="28.90" x2="7.50" y2="28.90" class="cut-line"/>
+    <line x1="6.00" y1="30.40" x2="7.50" y2="30.40" class="cut-line"/>
+    <line x1="6.00" y1="28.90" x2="6.00" y2="30.40" class="cut-line"/>
+    <line x1="7.50" y1="28.90" x2="7.50" y2="30.40" class="cut-line"/>
+    <line x1="9.00" y1="24.40" x2="10.50" y2="24.40" class="cut-line"/>
+    <line x1="9.00" y1="25.90" x2="10.50" y2="25.90" class="cut-line"/>
+    <line x1="10.50" y1="24.40" x2="10.50" y2="25.90" class="cut-line"/>
+    <line x1="7.50" y1="30.40" x2="9.00" y2="30.40" class="cut-line"/>
+    <line x1="7.50" y1="31.90" x2="9.00" y2="31.90" class="cut-line"/>
+    <line x1="7.50" y1="30.40" x2="7.50" y2="31.90" class="cut-line"/>
+    <line x1="10.50" y1="25.90" x2="12.00" y2="25.90" class="cut-line"/>
+    <line x1="10.50" y1="27.40" x2="12.00" y2="27.40" class="cut-line"/>
+    <line x1="10.50" y1="25.90" x2="10.50" y2="27.40" class="cut-line"/>
+    <line x1="9.00" y1="30.40" x2="10.50" y2="30.40" class="cut-line"/>
+    <line x1="10.50" y1="30.40" x2="10.50" y2="31.90" class="cut-line"/>
+    <line x1="9.00" y1="31.90" x2="9.00" y2="33.40" class="cut-line"/>
+    <line x1="10.50" y1="31.90" x2="10.50" y2="33.40" class="cut-line"/>
+    <line x1="9.00" y1="27.40" x2="10.50" y2="27.40" class="cut-line"/>
+    <line x1="9.00" y1="28.90" x2="10.50" y2="28.90" class="cut-line"/>
+    <line x1="9.00" y1="27.40" x2="9.00" y2="28.90" class="cut-line"/>
+    <line x1="10.50" y1="27.40" x2="10.50" y2="28.90" class="cut-line"/>
+    <line x1="12.00" y1="24.40" x2="13.50" y2="24.40" class="cut-line"/>
+    <line x1="12.00" y1="24.40" x2="12.00" y2="25.90" class="cut-line"/>
+    <line x1="13.50" y1="24.40" x2="13.50" y2="25.90" class="cut-line"/>
+    <line x1="13.50" y1="25.90" x2="13.50" y2="27.40" class="cut-line"/>
+    <line x1="12.00" y1="28.90" x2="13.50" y2="28.90" class="cut-line"/>
+    <line x1="12.00" y1="27.40" x2="12.00" y2="28.90" class="cut-line"/>
+    <line x1="10.50" y1="28.90" x2="12.00" y2="28.90" class="cut-line"/>
+    <line x1="10.50" y1="30.40" x2="12.00" y2="30.40" class="cut-line"/>
+    <line x1="10.50" y1="28.90" x2="10.50" y2="30.40" class="cut-line"/>
+    <line x1="12.00" y1="28.90" x2="12.00" y2="30.40" class="cut-line"/>
+    <line x1="9.00" y1="34.90" x2="10.50" y2="34.90" class="cut-line"/>
+    <line x1="9.00" y1="33.40" x2="9.00" y2="34.90" class="cut-line"/>
+    <line x1="10.50" y1="33.40" x2="12.00" y2="33.40" class="cut-line"/>
+    <line x1="10.50" y1="34.90" x2="12.00" y2="34.90" class="cut-line"/>
+    <line x1="13.50" y1="27.40" x2="15.00" y2="27.40" class="cut-line"/>
+    <line x1="13.50" y1="28.90" x2="15.00" y2="28.90" class="cut-line"/>
+    <line x1="15.00" y1="27.40" x2="15.00" y2="28.90" class="cut-line"/>
+    <line x1="7.50" y1="34.90" x2="9.00" y2="34.90" class="cut-line"/>
+    <line x1="9.00" y1="34.90" x2="9.00" y2="36.40" class="cut-line"/>
+    <line x1="12.00" y1="31.90" x2="13.50" y2="31.90" class="cut-line"/>
+    <line x1="12.00" y1="31.90" x2="12.00" y2="33.40" class="cut-line"/>
+    <line x1="13.50" y1="33.40" x2="13.50" y2="34.90" class="cut-line"/>
+    <line x1="12.00" y1="34.90" x2="12.00" y2="36.40" class="cut-line"/>
+    <line x1="13.50" y1="34.90" x2="13.50" y2="36.40" class="cut-line"/>
+    <line x1="6.00" y1="34.90" x2="7.50" y2="34.90" class="cut-line"/>
+    <line x1="6.00" y1="36.40" x2="7.50" y2="36.40" class="cut-line"/>
+    <line x1="6.00" y1="34.90" x2="6.00" y2="36.40" class="cut-line"/>
+    <line x1="7.50" y1="37.90" x2="9.00" y2="37.90" class="cut-line"/>
+    <line x1="7.50" y1="36.40" x2="7.50" y2="37.90" class="cut-line"/>
+    <line x1="9.00" y1="36.40" x2="10.50" y2="36.40" class="cut-line"/>
+    <line x1="9.00" y1="37.90" x2="10.50" y2="37.90" class="cut-line"/>
+    <line x1="10.50" y1="36.40" x2="10.50" y2="37.90" class="cut-line"/>
+    <line x1="13.50" y1="30.40" x2="15.00" y2="30.40" class="cut-line"/>
+    <line x1="13.50" y1="30.40" x2="13.50" y2="31.90" class="cut-line"/>
+    <line x1="15.00" y1="30.40" x2="15.00" y2="31.90" class="cut-line"/>
+    <line x1="13.50" y1="33.40" x2="15.00" y2="33.40" class="cut-line"/>
+    <line x1="15.00" y1="31.90" x2="15.00" y2="33.40" class="cut-line"/>
+    <line x1="12.00" y1="37.90" x2="13.50" y2="37.90" class="cut-line"/>
+    <line x1="12.00" y1="36.40" x2="12.00" y2="37.90" class="cut-line"/>
+    <line x1="13.50" y1="36.40" x2="13.50" y2="37.90" class="cut-line"/>
+    <line x1="4.50" y1="34.90" x2="6.00" y2="34.90" class="cut-line"/>
+    <line x1="4.50" y1="33.40" x2="4.50" y2="34.90" class="cut-line"/>
+    <line x1="6.00" y1="33.40" x2="6.00" y2="34.90" class="cut-line"/>
+    <line x1="4.50" y1="36.40" x2="6.00" y2="36.40" class="cut-line"/>
+    <line x1="4.50" y1="37.90" x2="6.00" y2="37.90" class="cut-line"/>
+    <line x1="4.50" y1="36.40" x2="4.50" y2="37.90" class="cut-line"/>
+    <line x1="6.00" y1="36.40" x2="6.00" y2="37.90" class="cut-line"/>
+    <line x1="6.00" y1="37.90" x2="7.50" y2="37.90" class="cut-line"/>
+    <line x1="6.00" y1="39.40" x2="7.50" y2="39.40" class="cut-line"/>
+    <line x1="6.00" y1="37.90" x2="6.00" y2="39.40" class="cut-line"/>
+    <line x1="7.50" y1="37.90" x2="7.50" y2="39.40" class="cut-line"/>
+    <line x1="10.50" y1="37.90" x2="12.00" y2="37.90" class="cut-line"/>
+    <line x1="10.50" y1="39.40" x2="12.00" y2="39.40" class="cut-line"/>
+    <line x1="10.50" y1="37.90" x2="10.50" y2="39.40" class="cut-line"/>
+    <line x1="12.00" y1="37.90" x2="12.00" y2="39.40" class="cut-line"/>
+    <line x1="13.50" y1="37.90" x2="15.00" y2="37.90" class="cut-line"/>
+    <line x1="13.50" y1="39.40" x2="15.00" y2="39.40" class="cut-line"/>
+    <line x1="13.50" y1="37.90" x2="13.50" y2="39.40" class="cut-line"/>
+    <line x1="15.00" y1="37.90" x2="15.00" y2="39.40" class="cut-line"/>
+    <line x1="3.00" y1="33.40" x2="4.50" y2="33.40" class="cut-line"/>
+    <line x1="3.00" y1="31.90" x2="3.00" y2="33.40" class="cut-line"/>
+    <line x1="3.00" y1="34.90" x2="4.50" y2="34.90" class="cut-line"/>
+    <line x1="3.00" y1="36.40" x2="4.50" y2="36.40" class="cut-line"/>
+    <line x1="3.00" y1="34.90" x2="3.00" y2="36.40" class="cut-line"/>
+    <line x1="4.50" y1="34.90" x2="4.50" y2="36.40" class="cut-line"/>
+    <line x1="4.50" y1="31.90" x2="6.00" y2="31.90" class="cut-line"/>
+    <line x1="6.00" y1="31.90" x2="6.00" y2="33.40" class="cut-line"/>
+    <line x1="3.00" y1="37.90" x2="4.50" y2="37.90" class="cut-line"/>
+    <line x1="3.00" y1="39.40" x2="4.50" y2="39.40" class="cut-line"/>
+    <line x1="3.00" y1="37.90" x2="3.00" y2="39.40" class="cut-line"/>
+    <line x1="4.50" y1="37.90" x2="4.50" y2="39.40" class="cut-line"/>
+    <line x1="4.50" y1="39.40" x2="6.00" y2="39.40" class="cut-line"/>
+    <line x1="4.50" y1="40.90" x2="6.00" y2="40.90" class="cut-line"/>
+    <line x1="4.50" y1="39.40" x2="4.50" y2="40.90" class="cut-line"/>
+    <line x1="6.00" y1="39.40" x2="6.00" y2="40.90" class="cut-line"/>
+    <line x1="7.50" y1="39.40" x2="9.00" y2="39.40" class="cut-line"/>
+    <line x1="7.50" y1="40.90" x2="9.00" y2="40.90" class="cut-line"/>
+    <line x1="7.50" y1="39.40" x2="7.50" y2="40.90" class="cut-line"/>
+    <line x1="9.00" y1="39.40" x2="10.50" y2="39.40" class="cut-line"/>
+    <line x1="9.00" y1="40.90" x2="10.50" y2="40.90" class="cut-line"/>
+    <line x1="10.50" y1="39.40" x2="10.50" y2="40.90" class="cut-line"/>
+    <line x1="12.00" y1="39.40" x2="13.50" y2="39.40" class="cut-line"/>
+    <line x1="12.00" y1="39.40" x2="12.00" y2="40.90" class="cut-line"/>
+    <line x1="13.50" y1="39.40" x2="13.50" y2="40.90" class="cut-line"/>
+    <line x1="3.00" y1="30.40" x2="4.50" y2="30.40" class="cut-line"/>
+    <line x1="3.00" y1="30.40" x2="3.00" y2="31.90" class="cut-line"/>
+    <line x1="4.50" y1="30.40" x2="4.50" y2="31.90" class="cut-line"/>
+    <line x1="3.00" y1="40.90" x2="4.50" y2="40.90" class="cut-line"/>
+    <line x1="3.00" y1="42.40" x2="4.50" y2="42.40" class="cut-line"/>
+    <line x1="3.00" y1="40.90" x2="3.00" y2="42.40" class="cut-line"/>
+    <line x1="4.50" y1="40.90" x2="4.50" y2="42.40" class="cut-line"/>
+    <line x1="6.00" y1="40.90" x2="7.50" y2="40.90" class="cut-line"/>
+    <line x1="6.00" y1="42.40" x2="7.50" y2="42.40" class="cut-line"/>
+    <line x1="6.00" y1="40.90" x2="6.00" y2="42.40" class="cut-line"/>
+    <line x1="7.50" y1="40.90" x2="7.50" y2="42.40" class="cut-line"/>
+    <line x1="10.50" y1="40.90" x2="12.00" y2="40.90" class="cut-line"/>
+    <line x1="10.50" y1="42.40" x2="12.00" y2="42.40" class="cut-line"/>
+    <line x1="10.50" y1="40.90" x2="10.50" y2="42.40" class="cut-line"/>
+    <line x1="12.00" y1="42.40" x2="13.50" y2="42.40" class="cut-line"/>
+    <line x1="13.50" y1="40.90" x2="15.00" y2="40.90" class="cut-line"/>
+    <line x1="13.50" y1="42.40" x2="15.00" y2="42.40" class="cut-line"/>
+    <line x1="15.00" y1="40.90" x2="15.00" y2="42.40" class="cut-line"/>
+    <text x="3.00" y="43.35" class="isl-label">BODY-F11 (F:0,0)</text>
+  </g>
+  <g>
+    <image x="17.00" y="24.40" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANUlEQVR4nGPklc/9z0BDwERLw0Fg1AKCYDSICILRICIIRoOIIBgNIoJgNIgIgtEgIghoHkQAXOsByOm+9hEAAAAASUVORK5CYII="/>
+    <line x1="17.00" y1="24.40" x2="18.50" y2="24.40" class="cut-line"/>
+    <line x1="17.00" y1="25.90" x2="18.50" y2="25.90" class="cut-line"/>
+    <line x1="17.00" y1="24.40" x2="17.00" y2="25.90" class="cut-line"/>
+    <line x1="18.50" y1="24.40" x2="18.50" y2="25.90" class="cut-line"/>
+    <text x="17.00" y="26.85" class="isl-label">BODY-B12 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="23.50" y="24.40" width="12.00" height="18.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAAEgCAYAAADi73wxAAAErElEQVR4nO3cvYpdVRiA4bMzx5kEMUiiQoRJpZBGvAILS4vYxDaNIAoWdl6EnYigIIKFpYVY2GllZyNYBBIs/MFCB0IiiZNkPN6BguErtu/ztIG111l7v7NSfctm5b789f5ucv2XLjyybFbM+fyzU//y7/C/JgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApG03K/fLsYadz3/n6yFNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIW848+epu8gE/Xnt/cvnNxzf3R9f/8LWPRtf/4avXl82K/XZ0d/T7uXjpzcnl3QC0+S8QaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANLGZ9Lcun1vdG7M2cf2R3/DxRfem93/uQuTy2++//yV0fO5eet49HweP3swun83AGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBEDa+Fyg3W43OjdmWZbx3zDp+StfjJ7Pd59dHj2f3crfrxuANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG358/hkdK7L6YO90bkub9/4a3T/7zxzatVzh9Z+Pn/ceTC6fzcAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQNr2YH/dDTx3dnRszLhzL34w+gPWfj6PntkbXX/dXz88JAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIG27LMsy+YBPjnajg2munp/d/7Tl6cPR9a8+tbfq97sMf59uANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYC07fQDDrejY2NW75srN0bXv/Tp6PKbtb9fNwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRA2vL7g5PRwS5PbPeWyfXPv/vT6P6P3joc3f+0tZ/Pz3fuj+7fDUCaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQNj7z5vq92blDz+7Pzh06/fVudP/L7ZPJ5Td3X96Ons/1lb9fNwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRA2nb6AW9cm517Mz+XZhmfnbTm87ny7br/hq579/CQBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmATdnfzlN+L4RL2UIAAAAASUVORK5CYII="/>
+    <line x1="26.50" y1="24.40" x2="28.00" y2="24.40" class="cut-line"/>
+    <line x1="26.50" y1="24.40" x2="26.50" y2="25.90" class="cut-line"/>
+    <line x1="28.00" y1="24.40" x2="28.00" y2="25.90" class="cut-line"/>
+    <line x1="26.50" y1="25.90" x2="26.50" y2="27.40" class="cut-line"/>
+    <line x1="28.00" y1="25.90" x2="28.00" y2="27.40" class="cut-line"/>
+    <line x1="25.00" y1="27.40" x2="26.50" y2="27.40" class="cut-line"/>
+    <line x1="26.50" y1="28.90" x2="28.00" y2="28.90" class="cut-line"/>
+    <line x1="28.00" y1="27.40" x2="29.50" y2="27.40" class="cut-line"/>
+    <line x1="29.50" y1="27.40" x2="29.50" y2="28.90" class="cut-line"/>
+    <line x1="23.50" y1="27.40" x2="25.00" y2="27.40" class="cut-line"/>
+    <line x1="23.50" y1="28.90" x2="25.00" y2="28.90" class="cut-line"/>
+    <line x1="23.50" y1="27.40" x2="23.50" y2="28.90" class="cut-line"/>
+    <line x1="25.00" y1="28.90" x2="25.00" y2="30.40" class="cut-line"/>
+    <line x1="26.50" y1="28.90" x2="26.50" y2="30.40" class="cut-line"/>
+    <line x1="28.00" y1="30.40" x2="29.50" y2="30.40" class="cut-line"/>
+    <line x1="28.00" y1="28.90" x2="28.00" y2="30.40" class="cut-line"/>
+    <line x1="29.50" y1="28.90" x2="31.00" y2="28.90" class="cut-line"/>
+    <line x1="31.00" y1="28.90" x2="31.00" y2="30.40" class="cut-line"/>
+    <line x1="25.00" y1="31.90" x2="26.50" y2="31.90" class="cut-line"/>
+    <line x1="25.00" y1="30.40" x2="25.00" y2="31.90" class="cut-line"/>
+    <line x1="26.50" y1="30.40" x2="26.50" y2="31.90" class="cut-line"/>
+    <line x1="29.50" y1="31.90" x2="31.00" y2="31.90" class="cut-line"/>
+    <line x1="29.50" y1="30.40" x2="29.50" y2="31.90" class="cut-line"/>
+    <line x1="31.00" y1="30.40" x2="31.00" y2="31.90" class="cut-line"/>
+    <line x1="23.50" y1="31.90" x2="25.00" y2="31.90" class="cut-line"/>
+    <line x1="23.50" y1="31.90" x2="23.50" y2="33.40" class="cut-line"/>
+    <line x1="25.00" y1="31.90" x2="25.00" y2="33.40" class="cut-line"/>
+    <line x1="26.50" y1="31.90" x2="28.00" y2="31.90" class="cut-line"/>
+    <line x1="26.50" y1="31.90" x2="26.50" y2="33.40" class="cut-line"/>
+    <line x1="28.00" y1="31.90" x2="28.00" y2="33.40" class="cut-line"/>
+    <line x1="31.00" y1="31.90" x2="32.50" y2="31.90" class="cut-line"/>
+    <line x1="31.00" y1="31.90" x2="31.00" y2="33.40" class="cut-line"/>
+    <line x1="32.50" y1="31.90" x2="32.50" y2="33.40" class="cut-line"/>
+    <line x1="23.50" y1="34.90" x2="25.00" y2="34.90" class="cut-line"/>
+    <line x1="23.50" y1="33.40" x2="23.50" y2="34.90" class="cut-line"/>
+    <line x1="25.00" y1="33.40" x2="25.00" y2="34.90" class="cut-line"/>
+    <line x1="26.50" y1="34.90" x2="28.00" y2="34.90" class="cut-line"/>
+    <line x1="26.50" y1="33.40" x2="26.50" y2="34.90" class="cut-line"/>
+    <line x1="28.00" y1="33.40" x2="28.00" y2="34.90" class="cut-line"/>
+    <line x1="29.50" y1="33.40" x2="31.00" y2="33.40" class="cut-line"/>
+    <line x1="29.50" y1="33.40" x2="29.50" y2="34.90" class="cut-line"/>
+    <line x1="31.00" y1="34.90" x2="32.50" y2="34.90" class="cut-line"/>
+    <line x1="32.50" y1="33.40" x2="32.50" y2="34.90" class="cut-line"/>
+    <line x1="32.50" y1="31.90" x2="34.00" y2="31.90" class="cut-line"/>
+    <line x1="32.50" y1="30.40" x2="32.50" y2="31.90" class="cut-line"/>
+    <line x1="34.00" y1="30.40" x2="34.00" y2="31.90" class="cut-line"/>
+    <line x1="25.00" y1="34.90" x2="26.50" y2="34.90" class="cut-line"/>
+    <line x1="25.00" y1="34.90" x2="25.00" y2="36.40" class="cut-line"/>
+    <line x1="26.50" y1="34.90" x2="26.50" y2="36.40" class="cut-line"/>
+    <line x1="29.50" y1="34.90" x2="29.50" y2="36.40" class="cut-line"/>
+    <line x1="31.00" y1="34.90" x2="31.00" y2="36.40" class="cut-line"/>
+    <line x1="32.50" y1="34.90" x2="34.00" y2="34.90" class="cut-line"/>
+    <line x1="32.50" y1="34.90" x2="32.50" y2="36.40" class="cut-line"/>
+    <line x1="34.00" y1="34.90" x2="34.00" y2="36.40" class="cut-line"/>
+    <line x1="32.50" y1="28.90" x2="32.50" y2="30.40" class="cut-line"/>
+    <line x1="34.00" y1="28.90" x2="34.00" y2="30.40" class="cut-line"/>
+    <line x1="34.00" y1="31.90" x2="35.50" y2="31.90" class="cut-line"/>
+    <line x1="34.00" y1="31.90" x2="34.00" y2="33.40" class="cut-line"/>
+    <line x1="35.50" y1="31.90" x2="35.50" y2="33.40" class="cut-line"/>
+    <line x1="25.00" y1="37.90" x2="26.50" y2="37.90" class="cut-line"/>
+    <line x1="25.00" y1="36.40" x2="25.00" y2="37.90" class="cut-line"/>
+    <line x1="26.50" y1="36.40" x2="26.50" y2="37.90" class="cut-line"/>
+    <line x1="29.50" y1="37.90" x2="31.00" y2="37.90" class="cut-line"/>
+    <line x1="29.50" y1="36.40" x2="29.50" y2="37.90" class="cut-line"/>
+    <line x1="31.00" y1="36.40" x2="31.00" y2="37.90" class="cut-line"/>
+    <line x1="32.50" y1="37.90" x2="34.00" y2="37.90" class="cut-line"/>
+    <line x1="32.50" y1="36.40" x2="32.50" y2="37.90" class="cut-line"/>
+    <line x1="34.00" y1="36.40" x2="34.00" y2="37.90" class="cut-line"/>
+    <line x1="34.00" y1="34.90" x2="35.50" y2="34.90" class="cut-line"/>
+    <line x1="34.00" y1="33.40" x2="34.00" y2="34.90" class="cut-line"/>
+    <line x1="35.50" y1="33.40" x2="35.50" y2="34.90" class="cut-line"/>
+    <line x1="32.50" y1="27.40" x2="34.00" y2="27.40" class="cut-line"/>
+    <line x1="32.50" y1="27.40" x2="32.50" y2="28.90" class="cut-line"/>
+    <line x1="34.00" y1="27.40" x2="35.50" y2="27.40" class="cut-line"/>
+    <line x1="34.00" y1="28.90" x2="35.50" y2="28.90" class="cut-line"/>
+    <line x1="35.50" y1="27.40" x2="35.50" y2="28.90" class="cut-line"/>
+    <line x1="23.50" y1="37.90" x2="25.00" y2="37.90" class="cut-line"/>
+    <line x1="23.50" y1="39.40" x2="25.00" y2="39.40" class="cut-line"/>
+    <line x1="23.50" y1="37.90" x2="23.50" y2="39.40" class="cut-line"/>
+    <line x1="25.00" y1="37.90" x2="25.00" y2="39.40" class="cut-line"/>
+    <line x1="26.50" y1="37.90" x2="28.00" y2="37.90" class="cut-line"/>
+    <line x1="26.50" y1="39.40" x2="28.00" y2="39.40" class="cut-line"/>
+    <line x1="26.50" y1="37.90" x2="26.50" y2="39.40" class="cut-line"/>
+    <line x1="28.00" y1="37.90" x2="28.00" y2="39.40" class="cut-line"/>
+    <line x1="31.00" y1="37.90" x2="32.50" y2="37.90" class="cut-line"/>
+    <line x1="31.00" y1="39.40" x2="32.50" y2="39.40" class="cut-line"/>
+    <line x1="31.00" y1="37.90" x2="31.00" y2="39.40" class="cut-line"/>
+    <line x1="32.50" y1="37.90" x2="32.50" y2="39.40" class="cut-line"/>
+    <line x1="34.00" y1="37.90" x2="35.50" y2="37.90" class="cut-line"/>
+    <line x1="34.00" y1="39.40" x2="35.50" y2="39.40" class="cut-line"/>
+    <line x1="34.00" y1="37.90" x2="34.00" y2="39.40" class="cut-line"/>
+    <line x1="35.50" y1="37.90" x2="35.50" y2="39.40" class="cut-line"/>
+    <line x1="31.00" y1="27.40" x2="32.50" y2="27.40" class="cut-line"/>
+    <line x1="31.00" y1="25.90" x2="31.00" y2="27.40" class="cut-line"/>
+    <line x1="32.50" y1="25.90" x2="32.50" y2="27.40" class="cut-line"/>
+    <line x1="25.00" y1="39.40" x2="26.50" y2="39.40" class="cut-line"/>
+    <line x1="25.00" y1="39.40" x2="25.00" y2="40.90" class="cut-line"/>
+    <line x1="26.50" y1="39.40" x2="26.50" y2="40.90" class="cut-line"/>
+    <line x1="28.00" y1="39.40" x2="29.50" y2="39.40" class="cut-line"/>
+    <line x1="28.00" y1="40.90" x2="29.50" y2="40.90" class="cut-line"/>
+    <line x1="28.00" y1="39.40" x2="28.00" y2="40.90" class="cut-line"/>
+    <line x1="29.50" y1="39.40" x2="31.00" y2="39.40" class="cut-line"/>
+    <line x1="29.50" y1="40.90" x2="31.00" y2="40.90" class="cut-line"/>
+    <line x1="31.00" y1="39.40" x2="31.00" y2="40.90" class="cut-line"/>
+    <line x1="32.50" y1="39.40" x2="34.00" y2="39.40" class="cut-line"/>
+    <line x1="32.50" y1="39.40" x2="32.50" y2="40.90" class="cut-line"/>
+    <line x1="34.00" y1="39.40" x2="34.00" y2="40.90" class="cut-line"/>
+    <line x1="31.00" y1="24.40" x2="32.50" y2="24.40" class="cut-line"/>
+    <line x1="31.00" y1="24.40" x2="31.00" y2="25.90" class="cut-line"/>
+    <line x1="32.50" y1="24.40" x2="32.50" y2="25.90" class="cut-line"/>
+    <line x1="25.00" y1="42.40" x2="26.50" y2="42.40" class="cut-line"/>
+    <line x1="25.00" y1="40.90" x2="25.00" y2="42.40" class="cut-line"/>
+    <line x1="26.50" y1="40.90" x2="28.00" y2="40.90" class="cut-line"/>
+    <line x1="26.50" y1="42.40" x2="28.00" y2="42.40" class="cut-line"/>
+    <line x1="28.00" y1="40.90" x2="28.00" y2="42.40" class="cut-line"/>
+    <line x1="31.00" y1="40.90" x2="32.50" y2="40.90" class="cut-line"/>
+    <line x1="31.00" y1="42.40" x2="32.50" y2="42.40" class="cut-line"/>
+    <line x1="31.00" y1="40.90" x2="31.00" y2="42.40" class="cut-line"/>
+    <line x1="32.50" y1="42.40" x2="34.00" y2="42.40" class="cut-line"/>
+    <line x1="34.00" y1="40.90" x2="34.00" y2="42.40" class="cut-line"/>
+    <text x="23.50" y="43.35" class="isl-label">BODY-B13 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="37.50" y="24.40" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANUlEQVR4nGPklc/9z0BDwERLw0Fg1AKCYDSICILRICIIRoOIIBgNIoJgNIgIgtEgIghoHkQAXOsByOm+9hEAAAAASUVORK5CYII="/>
+    <line x1="37.50" y1="24.40" x2="39.00" y2="24.40" class="cut-line"/>
+    <line x1="37.50" y1="25.90" x2="39.00" y2="25.90" class="cut-line"/>
+    <line x1="37.50" y1="24.40" x2="37.50" y2="25.90" class="cut-line"/>
+    <line x1="39.00" y1="24.40" x2="39.00" y2="25.90" class="cut-line"/>
+    <text x="37.50" y="26.85" class="isl-label">BODY-B14 (B:7,0)</text>
+  </g>
+  <g>
+    <image x="44.00" y="24.40" width="6.00" height="18.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAEgCAYAAABLt3bgAAADe0lEQVR4nO3dMWpUURhA4ZmYaEzESsXCTrC3t7GRgGLpAtyBKxC34hLEQtJYaGHtBmyCqEGLFEFI4rgEq5/DjN+3gPtm5sy91c+7y8Wau3rz+Wpy/e29/cnlF1ujq/NPAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgNhy/Al7B6NzO4vTd/PfYZAdEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLElqs/F6NzO8utS6NzO1duPBv9/FvLa5PL2wE1R1BMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIiNv2vn/sHr0bmd469fJpdfHH1+Ofob2QExAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQGy5df3p6NzOn5M3s7NHe+t9T5kdEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEtncu744+4GzN545Ww/es2QExAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmwKbfI7bu7/P5fW4uaKM5gmICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmwMbPBQ07Oj0bnTu6s7fjHrFN5giKCRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmACx7ekHvHj1YXRu5/vFev+H1vvTbwABYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZAbPn2/bfRuZ0nD2+Pvm/n8OfsPV939ydXtwNyjqCYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICbDp94gdfvwxOrfz6MGttb4LzQ6ICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAAvzf7ICYADEBYgLEBIgJEBMgJkBsubo4H53b+XVyPrn84tPx6PKLx/d2R+eO7ICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATYNH6C9x+R7TclDx8AAAAAElFTkSuQmCC"/>
+    <line x1="47.00" y1="24.40" x2="48.50" y2="24.40" class="cut-line"/>
+    <line x1="47.00" y1="25.90" x2="48.50" y2="25.90" class="cut-line"/>
+    <line x1="47.00" y1="24.40" x2="47.00" y2="25.90" class="cut-line"/>
+    <line x1="45.50" y1="25.90" x2="47.00" y2="25.90" class="cut-line"/>
+    <line x1="45.50" y1="27.40" x2="47.00" y2="27.40" class="cut-line"/>
+    <line x1="45.50" y1="25.90" x2="45.50" y2="27.40" class="cut-line"/>
+    <line x1="47.00" y1="25.90" x2="47.00" y2="27.40" class="cut-line"/>
+    <line x1="48.50" y1="24.40" x2="50.00" y2="24.40" class="cut-line"/>
+    <line x1="48.50" y1="25.90" x2="50.00" y2="25.90" class="cut-line"/>
+    <line x1="50.00" y1="24.40" x2="50.00" y2="25.90" class="cut-line"/>
+    <line x1="44.00" y1="27.40" x2="45.50" y2="27.40" class="cut-line"/>
+    <line x1="44.00" y1="28.90" x2="45.50" y2="28.90" class="cut-line"/>
+    <line x1="44.00" y1="27.40" x2="44.00" y2="28.90" class="cut-line"/>
+    <line x1="45.50" y1="27.40" x2="45.50" y2="28.90" class="cut-line"/>
+    <line x1="47.00" y1="27.40" x2="48.50" y2="27.40" class="cut-line"/>
+    <line x1="47.00" y1="27.40" x2="47.00" y2="28.90" class="cut-line"/>
+    <line x1="45.50" y1="28.90" x2="47.00" y2="28.90" class="cut-line"/>
+    <line x1="45.50" y1="30.40" x2="47.00" y2="30.40" class="cut-line"/>
+    <line x1="45.50" y1="28.90" x2="45.50" y2="30.40" class="cut-line"/>
+    <line x1="48.50" y1="28.90" x2="48.50" y2="30.40" class="cut-line"/>
+    <line x1="48.50" y1="27.40" x2="50.00" y2="27.40" class="cut-line"/>
+    <line x1="48.50" y1="28.90" x2="50.00" y2="28.90" class="cut-line"/>
+    <line x1="50.00" y1="27.40" x2="50.00" y2="28.90" class="cut-line"/>
+    <line x1="44.00" y1="30.40" x2="45.50" y2="30.40" class="cut-line"/>
+    <line x1="44.00" y1="30.40" x2="44.00" y2="31.90" class="cut-line"/>
+    <line x1="45.50" y1="30.40" x2="45.50" y2="31.90" class="cut-line"/>
+    <line x1="47.00" y1="31.90" x2="48.50" y2="31.90" class="cut-line"/>
+    <line x1="47.00" y1="30.40" x2="47.00" y2="31.90" class="cut-line"/>
+    <line x1="48.50" y1="30.40" x2="48.50" y2="31.90" class="cut-line"/>
+    <line x1="44.00" y1="33.40" x2="45.50" y2="33.40" class="cut-line"/>
+    <line x1="44.00" y1="31.90" x2="44.00" y2="33.40" class="cut-line"/>
+    <line x1="45.50" y1="31.90" x2="47.00" y2="31.90" class="cut-line"/>
+    <line x1="47.00" y1="31.90" x2="47.00" y2="33.40" class="cut-line"/>
+    <line x1="48.50" y1="31.90" x2="50.00" y2="31.90" class="cut-line"/>
+    <line x1="48.50" y1="31.90" x2="48.50" y2="33.40" class="cut-line"/>
+    <line x1="50.00" y1="31.90" x2="50.00" y2="33.40" class="cut-line"/>
+    <line x1="45.50" y1="34.90" x2="47.00" y2="34.90" class="cut-line"/>
+    <line x1="45.50" y1="33.40" x2="45.50" y2="34.90" class="cut-line"/>
+    <line x1="47.00" y1="33.40" x2="47.00" y2="34.90" class="cut-line"/>
+    <line x1="48.50" y1="34.90" x2="50.00" y2="34.90" class="cut-line"/>
+    <line x1="48.50" y1="33.40" x2="48.50" y2="34.90" class="cut-line"/>
+    <line x1="50.00" y1="33.40" x2="50.00" y2="34.90" class="cut-line"/>
+    <line x1="47.00" y1="34.90" x2="48.50" y2="34.90" class="cut-line"/>
+    <line x1="47.00" y1="34.90" x2="47.00" y2="36.40" class="cut-line"/>
+    <line x1="48.50" y1="34.90" x2="48.50" y2="36.40" class="cut-line"/>
+    <line x1="45.50" y1="36.40" x2="47.00" y2="36.40" class="cut-line"/>
+    <line x1="45.50" y1="37.90" x2="47.00" y2="37.90" class="cut-line"/>
+    <line x1="45.50" y1="36.40" x2="45.50" y2="37.90" class="cut-line"/>
+    <line x1="48.50" y1="36.40" x2="48.50" y2="37.90" class="cut-line"/>
+    <line x1="44.00" y1="37.90" x2="45.50" y2="37.90" class="cut-line"/>
+    <line x1="44.00" y1="39.40" x2="45.50" y2="39.40" class="cut-line"/>
+    <line x1="44.00" y1="37.90" x2="44.00" y2="39.40" class="cut-line"/>
+    <line x1="45.50" y1="37.90" x2="45.50" y2="39.40" class="cut-line"/>
+    <line x1="47.00" y1="39.40" x2="48.50" y2="39.40" class="cut-line"/>
+    <line x1="47.00" y1="37.90" x2="47.00" y2="39.40" class="cut-line"/>
+    <line x1="48.50" y1="37.90" x2="50.00" y2="37.90" class="cut-line"/>
+    <line x1="48.50" y1="39.40" x2="50.00" y2="39.40" class="cut-line"/>
+    <line x1="50.00" y1="37.90" x2="50.00" y2="39.40" class="cut-line"/>
+    <line x1="45.50" y1="39.40" x2="47.00" y2="39.40" class="cut-line"/>
+    <line x1="45.50" y1="39.40" x2="45.50" y2="40.90" class="cut-line"/>
+    <line x1="47.00" y1="39.40" x2="47.00" y2="40.90" class="cut-line"/>
+    <line x1="44.00" y1="40.90" x2="45.50" y2="40.90" class="cut-line"/>
+    <line x1="44.00" y1="42.40" x2="45.50" y2="42.40" class="cut-line"/>
+    <line x1="44.00" y1="40.90" x2="44.00" y2="42.40" class="cut-line"/>
+    <line x1="45.50" y1="42.40" x2="47.00" y2="42.40" class="cut-line"/>
+    <line x1="47.00" y1="40.90" x2="48.50" y2="40.90" class="cut-line"/>
+    <line x1="47.00" y1="42.40" x2="48.50" y2="42.40" class="cut-line"/>
+    <line x1="48.50" y1="40.90" x2="48.50" y2="42.40" class="cut-line"/>
+    <text x="44.00" y="43.35" class="isl-label">BODY-L15 (L:0,0)</text>
+  </g>
+  <g>
+    <image x="52.00" y="24.40" width="6.00" height="15.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAADwCAYAAAD//mF7AAAC60lEQVR4nO3dvW0UQQCA0T37HGAJROIEWUI0QB2OkGiAgISIImiEgJCE1F1QgTMnyA6wwGcMvjskehh92uW9AmZ/Ps1Eo5nV4+fv99NAD5vbkcNPd1cfV9OMHdQv8L8TICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxGa9p+af47Oh+5qmzfnQf2QGxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmACx1aOTt0P31ez2P0cOP91ffx66b2e/2w79P2ZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICbD084JOX34Yuq/m5NmLkcNPX8/fOC9oySxBMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBNg8feIzf2eryevnBe0ZJagmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQW42+J2t1cDh038766euh73+4Pho5vBlQswTFBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDY+n43zdrD77ux43//4h6xJbMExQSICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyApd8jdrn5M/Q8n9Pjo6Hf8O7Tzj1iS2YJigkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAsfXoB3zbzrvx9eWPoePP++8sgAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyC2vvi1HXoezsXtNGs3V2M/wAyICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAabWX8yvQEs3hzODAAAAAElFTkSuQmCC"/>
+    <line x1="52.00" y1="24.40" x2="53.50" y2="24.40" class="cut-line"/>
+    <line x1="52.00" y1="25.90" x2="53.50" y2="25.90" class="cut-line"/>
+    <line x1="52.00" y1="24.40" x2="52.00" y2="25.90" class="cut-line"/>
+    <line x1="53.50" y1="24.40" x2="55.00" y2="24.40" class="cut-line"/>
+    <line x1="53.50" y1="25.90" x2="55.00" y2="25.90" class="cut-line"/>
+    <line x1="55.00" y1="24.40" x2="55.00" y2="25.90" class="cut-line"/>
+    <line x1="55.00" y1="25.90" x2="56.50" y2="25.90" class="cut-line"/>
+    <line x1="55.00" y1="27.40" x2="56.50" y2="27.40" class="cut-line"/>
+    <line x1="55.00" y1="25.90" x2="55.00" y2="27.40" class="cut-line"/>
+    <line x1="56.50" y1="25.90" x2="56.50" y2="27.40" class="cut-line"/>
+    <line x1="53.50" y1="27.40" x2="55.00" y2="27.40" class="cut-line"/>
+    <line x1="55.00" y1="27.40" x2="55.00" y2="28.90" class="cut-line"/>
+    <line x1="56.50" y1="27.40" x2="58.00" y2="27.40" class="cut-line"/>
+    <line x1="56.50" y1="28.90" x2="58.00" y2="28.90" class="cut-line"/>
+    <line x1="56.50" y1="27.40" x2="56.50" y2="28.90" class="cut-line"/>
+    <line x1="58.00" y1="27.40" x2="58.00" y2="28.90" class="cut-line"/>
+    <line x1="52.00" y1="27.40" x2="53.50" y2="27.40" class="cut-line"/>
+    <line x1="52.00" y1="28.90" x2="53.50" y2="28.90" class="cut-line"/>
+    <line x1="52.00" y1="27.40" x2="52.00" y2="28.90" class="cut-line"/>
+    <line x1="53.50" y1="28.90" x2="53.50" y2="30.40" class="cut-line"/>
+    <line x1="55.00" y1="28.90" x2="56.50" y2="28.90" class="cut-line"/>
+    <line x1="55.00" y1="30.40" x2="56.50" y2="30.40" class="cut-line"/>
+    <line x1="56.50" y1="28.90" x2="56.50" y2="30.40" class="cut-line"/>
+    <line x1="53.50" y1="31.90" x2="55.00" y2="31.90" class="cut-line"/>
+    <line x1="53.50" y1="30.40" x2="53.50" y2="31.90" class="cut-line"/>
+    <line x1="55.00" y1="30.40" x2="55.00" y2="31.90" class="cut-line"/>
+    <line x1="56.50" y1="30.40" x2="58.00" y2="30.40" class="cut-line"/>
+    <line x1="56.50" y1="30.40" x2="56.50" y2="31.90" class="cut-line"/>
+    <line x1="58.00" y1="30.40" x2="58.00" y2="31.90" class="cut-line"/>
+    <line x1="52.00" y1="31.90" x2="53.50" y2="31.90" class="cut-line"/>
+    <line x1="52.00" y1="31.90" x2="52.00" y2="33.40" class="cut-line"/>
+    <line x1="53.50" y1="31.90" x2="53.50" y2="33.40" class="cut-line"/>
+    <line x1="55.00" y1="31.90" x2="56.50" y2="31.90" class="cut-line"/>
+    <line x1="55.00" y1="31.90" x2="55.00" y2="33.40" class="cut-line"/>
+    <line x1="56.50" y1="33.40" x2="58.00" y2="33.40" class="cut-line"/>
+    <line x1="58.00" y1="31.90" x2="58.00" y2="33.40" class="cut-line"/>
+    <line x1="52.00" y1="34.90" x2="53.50" y2="34.90" class="cut-line"/>
+    <line x1="52.00" y1="33.40" x2="52.00" y2="34.90" class="cut-line"/>
+    <line x1="53.50" y1="33.40" x2="53.50" y2="34.90" class="cut-line"/>
+    <line x1="55.00" y1="34.90" x2="56.50" y2="34.90" class="cut-line"/>
+    <line x1="55.00" y1="33.40" x2="55.00" y2="34.90" class="cut-line"/>
+    <line x1="56.50" y1="33.40" x2="56.50" y2="34.90" class="cut-line"/>
+    <line x1="53.50" y1="34.90" x2="55.00" y2="34.90" class="cut-line"/>
+    <line x1="53.50" y1="34.90" x2="53.50" y2="36.40" class="cut-line"/>
+    <line x1="55.00" y1="34.90" x2="55.00" y2="36.40" class="cut-line"/>
+    <line x1="56.50" y1="34.90" x2="58.00" y2="34.90" class="cut-line"/>
+    <line x1="56.50" y1="34.90" x2="56.50" y2="36.40" class="cut-line"/>
+    <line x1="58.00" y1="34.90" x2="58.00" y2="36.40" class="cut-line"/>
+    <line x1="53.50" y1="36.40" x2="53.50" y2="37.90" class="cut-line"/>
+    <line x1="55.00" y1="36.40" x2="55.00" y2="37.90" class="cut-line"/>
+    <line x1="56.50" y1="36.40" x2="56.50" y2="37.90" class="cut-line"/>
+    <line x1="58.00" y1="36.40" x2="58.00" y2="37.90" class="cut-line"/>
+    <line x1="52.00" y1="37.90" x2="53.50" y2="37.90" class="cut-line"/>
+    <line x1="52.00" y1="39.40" x2="53.50" y2="39.40" class="cut-line"/>
+    <line x1="52.00" y1="37.90" x2="52.00" y2="39.40" class="cut-line"/>
+    <line x1="53.50" y1="39.40" x2="55.00" y2="39.40" class="cut-line"/>
+    <line x1="55.00" y1="37.90" x2="55.00" y2="39.40" class="cut-line"/>
+    <line x1="56.50" y1="39.40" x2="58.00" y2="39.40" class="cut-line"/>
+    <line x1="56.50" y1="37.90" x2="56.50" y2="39.40" class="cut-line"/>
+    <line x1="58.00" y1="37.90" x2="58.00" y2="39.40" class="cut-line"/>
+    <text x="52.00" y="40.35" class="isl-label">BODY-R16 (R:0,0)</text>
+  </g>
+  <g>
+    <image x="60.00" y="24.40" width="4.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAAAY0lEQVR4nO3QsQ2AMBTE0A8FI7A7YpCIkTJDJGCDuLom8hvAhbe79a+CzuNN5ut6RrS/R+sLcBBwEHAQcBBwEHAQcBBwEHAQcBBwEHAQcBBwEHAQcBBwEHAQcBBwEHAQcFDN/RWkBtGvOSwrAAAAAElFTkSuQmCC"/>
+    <line x1="60.00" y1="24.40" x2="61.50" y2="24.40" class="cut-line"/>
+    <line x1="60.00" y1="25.90" x2="61.50" y2="25.90" class="cut-line"/>
+    <line x1="60.00" y1="24.40" x2="60.00" y2="25.90" class="cut-line"/>
+    <line x1="61.50" y1="24.40" x2="63.00" y2="24.40" class="cut-line"/>
+    <line x1="61.50" y1="25.90" x2="63.00" y2="25.90" class="cut-line"/>
+    <line x1="63.00" y1="24.40" x2="64.50" y2="24.40" class="cut-line"/>
+    <line x1="63.00" y1="25.90" x2="64.50" y2="25.90" class="cut-line"/>
+    <line x1="64.50" y1="24.40" x2="64.50" y2="25.90" class="cut-line"/>
+    <text x="60.00" y="26.85" class="isl-label">BODY-R17 (R:1,11)</text>
+  </g>
+  <g>
+    <image x="66.50" y="24.40" width="12.00" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABgCAYAAABLwH3pAAABlUlEQVR4nO3csUkEQRiAUU/O8AqQCyzDTC61B1swshSLMTWViy3AQEwEA1E4FBSL+NHze6+Amdmd/ZiNZrE6ufw6GPT6cL2YHP/m6WN0/efHR6Prn7bv72c1/H0eTg4Of50ASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZC2/Hx/G51ge/8yeq/L8+TgP/fSrC9G17/vtsP7e7a5mhzeCUCbXyDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApC2mJ7i9exy9N2Zzuh5/Bv7v/joBSBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANKW0xPsdrvpKfhFuz3fXycAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEwEHZN3RwKZRi1W7ZAAAAAElFTkSuQmCC"/>
+    <line x1="66.50" y1="24.40" x2="68.00" y2="24.40" class="cut-line"/>
+    <line x1="66.50" y1="24.40" x2="66.50" y2="25.90" class="cut-line"/>
+    <line x1="68.00" y1="24.40" x2="68.00" y2="25.90" class="cut-line"/>
+    <line x1="66.50" y1="27.40" x2="68.00" y2="27.40" class="cut-line"/>
+    <line x1="66.50" y1="25.90" x2="66.50" y2="27.40" class="cut-line"/>
+    <line x1="68.00" y1="25.90" x2="69.50" y2="25.90" class="cut-line"/>
+    <line x1="68.00" y1="27.40" x2="68.00" y2="28.90" class="cut-line"/>
+    <line x1="69.50" y1="27.40" x2="69.50" y2="28.90" class="cut-line"/>
+    <line x1="69.50" y1="24.40" x2="71.00" y2="24.40" class="cut-line"/>
+    <line x1="69.50" y1="24.40" x2="69.50" y2="25.90" class="cut-line"/>
+    <line x1="71.00" y1="24.40" x2="71.00" y2="25.90" class="cut-line"/>
+    <line x1="69.50" y1="27.40" x2="71.00" y2="27.40" class="cut-line"/>
+    <line x1="68.00" y1="30.40" x2="69.50" y2="30.40" class="cut-line"/>
+    <line x1="68.00" y1="28.90" x2="68.00" y2="30.40" class="cut-line"/>
+    <line x1="69.50" y1="28.90" x2="69.50" y2="30.40" class="cut-line"/>
+    <line x1="71.00" y1="25.90" x2="72.50" y2="25.90" class="cut-line"/>
+    <line x1="71.00" y1="27.40" x2="72.50" y2="27.40" class="cut-line"/>
+    <line x1="72.50" y1="25.90" x2="74.00" y2="25.90" class="cut-line"/>
+    <line x1="72.50" y1="27.40" x2="74.00" y2="27.40" class="cut-line"/>
+    <line x1="74.00" y1="24.40" x2="75.50" y2="24.40" class="cut-line"/>
+    <line x1="74.00" y1="24.40" x2="74.00" y2="25.90" class="cut-line"/>
+    <line x1="75.50" y1="24.40" x2="75.50" y2="25.90" class="cut-line"/>
+    <line x1="74.00" y1="27.40" x2="75.50" y2="27.40" class="cut-line"/>
+    <line x1="75.50" y1="25.90" x2="77.00" y2="25.90" class="cut-line"/>
+    <line x1="75.50" y1="27.40" x2="75.50" y2="28.90" class="cut-line"/>
+    <line x1="77.00" y1="27.40" x2="77.00" y2="28.90" class="cut-line"/>
+    <line x1="77.00" y1="24.40" x2="78.50" y2="24.40" class="cut-line"/>
+    <line x1="77.00" y1="24.40" x2="77.00" y2="25.90" class="cut-line"/>
+    <line x1="78.50" y1="24.40" x2="78.50" y2="25.90" class="cut-line"/>
+    <line x1="77.00" y1="27.40" x2="78.50" y2="27.40" class="cut-line"/>
+    <line x1="78.50" y1="25.90" x2="78.50" y2="27.40" class="cut-line"/>
+    <line x1="75.50" y1="30.40" x2="77.00" y2="30.40" class="cut-line"/>
+    <line x1="75.50" y1="28.90" x2="75.50" y2="30.40" class="cut-line"/>
+    <line x1="77.00" y1="28.90" x2="77.00" y2="30.40" class="cut-line"/>
+    <text x="66.50" y="31.35" class="isl-label">BODY-T18 (T:0,0)</text>
+  </g>
+  <g>
+    <image x="80.50" y="24.40" width="3.00" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAYCAYAAAC8/X7cAAAARElEQVR4nNXOMQ0AIADAsDH/DkEGP4jgIKuCjj3XIUziJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJM7fgVcXCwoD2jOg+C4AAAAASUVORK5CYII="/>
+    <line x1="80.50" y1="24.40" x2="82.00" y2="24.40" class="cut-line"/>
+    <line x1="80.50" y1="25.90" x2="82.00" y2="25.90" class="cut-line"/>
+    <line x1="80.50" y1="24.40" x2="80.50" y2="25.90" class="cut-line"/>
+    <line x1="82.00" y1="24.40" x2="83.50" y2="24.40" class="cut-line"/>
+    <line x1="82.00" y1="25.90" x2="83.50" y2="25.90" class="cut-line"/>
+    <line x1="83.50" y1="24.40" x2="83.50" y2="25.90" class="cut-line"/>
+    <text x="80.50" y="26.85" class="isl-label">BODY-T19 (T:3,3)</text>
+  </g>
+  <g>
+    <image x="87.00" y="24.40" width="12.00" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABgCAYAAABLwH3pAAABvUlEQVR4nO3cMWqUARCA0T+6iUYQiWKbRoSAkEK8h9fI5SwsLLfNCSyCkiZFBNsNQRaTeASrgSzfeweYYuBjutlbdtzF5eZhcv7Ju5d7yw67ur4d3c+bV6vJ8cuL509G589Oh0dOAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIW31d/xr9G/P26NnkeP5j83f2rdH25n50/tF2dr4LQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZC2+r2dbeDzx9ezj2mGrb9vRv8m7e/PrufD8eFO7//bjz+j+3cBSBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANLGf8acnj+M/nX58ul+cvzy/uDpTv/V+bm9G93/2cXd5PhlfXowun8XgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAmAp+wegZCkBS+NVdwAAAABJRU5ErkJggg=="/>
+    <line x1="90.00" y1="24.40" x2="91.50" y2="24.40" class="cut-line"/>
+    <line x1="90.00" y1="24.40" x2="90.00" y2="25.90" class="cut-line"/>
+    <line x1="91.50" y1="24.40" x2="91.50" y2="25.90" class="cut-line"/>
+    <line x1="88.50" y1="25.90" x2="90.00" y2="25.90" class="cut-line"/>
+    <line x1="88.50" y1="27.40" x2="90.00" y2="27.40" class="cut-line"/>
+    <line x1="90.00" y1="27.40" x2="91.50" y2="27.40" class="cut-line"/>
+    <line x1="91.50" y1="25.90" x2="91.50" y2="27.40" class="cut-line"/>
+    <line x1="87.00" y1="25.90" x2="88.50" y2="25.90" class="cut-line"/>
+    <line x1="87.00" y1="25.90" x2="87.00" y2="27.40" class="cut-line"/>
+    <line x1="87.00" y1="28.90" x2="88.50" y2="28.90" class="cut-line"/>
+    <line x1="87.00" y1="27.40" x2="87.00" y2="28.90" class="cut-line"/>
+    <line x1="88.50" y1="27.40" x2="88.50" y2="28.90" class="cut-line"/>
+    <line x1="91.50" y1="27.40" x2="93.00" y2="27.40" class="cut-line"/>
+    <line x1="91.50" y1="28.90" x2="93.00" y2="28.90" class="cut-line"/>
+    <line x1="91.50" y1="27.40" x2="91.50" y2="28.90" class="cut-line"/>
+    <line x1="88.50" y1="28.90" x2="90.00" y2="28.90" class="cut-line"/>
+    <line x1="88.50" y1="30.40" x2="90.00" y2="30.40" class="cut-line"/>
+    <line x1="88.50" y1="28.90" x2="88.50" y2="30.40" class="cut-line"/>
+    <line x1="90.00" y1="28.90" x2="91.50" y2="28.90" class="cut-line"/>
+    <line x1="90.00" y1="30.40" x2="91.50" y2="30.40" class="cut-line"/>
+    <line x1="91.50" y1="28.90" x2="91.50" y2="30.40" class="cut-line"/>
+    <line x1="93.00" y1="27.40" x2="94.50" y2="27.40" class="cut-line"/>
+    <line x1="93.00" y1="28.90" x2="94.50" y2="28.90" class="cut-line"/>
+    <line x1="94.50" y1="27.40" x2="94.50" y2="28.90" class="cut-line"/>
+    <line x1="94.50" y1="27.40" x2="96.00" y2="27.40" class="cut-line"/>
+    <line x1="94.50" y1="25.90" x2="94.50" y2="27.40" class="cut-line"/>
+    <line x1="94.50" y1="28.90" x2="96.00" y2="28.90" class="cut-line"/>
+    <line x1="94.50" y1="30.40" x2="96.00" y2="30.40" class="cut-line"/>
+    <line x1="94.50" y1="28.90" x2="94.50" y2="30.40" class="cut-line"/>
+    <line x1="94.50" y1="24.40" x2="96.00" y2="24.40" class="cut-line"/>
+    <line x1="94.50" y1="24.40" x2="94.50" y2="25.90" class="cut-line"/>
+    <line x1="96.00" y1="24.40" x2="97.50" y2="24.40" class="cut-line"/>
+    <line x1="96.00" y1="27.40" x2="97.50" y2="27.40" class="cut-line"/>
+    <line x1="96.00" y1="28.90" x2="97.50" y2="28.90" class="cut-line"/>
+    <line x1="96.00" y1="30.40" x2="97.50" y2="30.40" class="cut-line"/>
+    <line x1="97.50" y1="28.90" x2="97.50" y2="30.40" class="cut-line"/>
+    <line x1="97.50" y1="24.40" x2="99.00" y2="24.40" class="cut-line"/>
+    <line x1="99.00" y1="24.40" x2="99.00" y2="25.90" class="cut-line"/>
+    <line x1="99.00" y1="25.90" x2="99.00" y2="27.40" class="cut-line"/>
+    <line x1="97.50" y1="28.90" x2="99.00" y2="28.90" class="cut-line"/>
+    <line x1="97.50" y1="27.40" x2="97.50" y2="28.90" class="cut-line"/>
+    <line x1="99.00" y1="27.40" x2="99.00" y2="28.90" class="cut-line"/>
+    <text x="87.00" y="31.35" class="isl-label">BODY-B20 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="101.00" y="24.40" width="4.50" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABgCAYAAAC+EjQcAAABIUlEQVR4nO3ZoU1DURiG4XuRiIYZKhmEsEsNBoliiK7CAt2jCRZF2loIC/CqPw3keQb4xZtz1Lcuf9xm+/Q1ef9m8vh/IFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYHCev+wH92VLufT5PnleHheJ+97QUGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoChdFN6cfjy2V0d3t7vbWLXZMvFgQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoGvvYnfb3egu9vnxPnneCyq+WBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgZbffQOe/xG59Z+dggAAAABJRU5ErkJggg=="/>
+    <line x1="104.00" y1="24.40" x2="105.50" y2="24.40" class="cut-line"/>
+    <line x1="104.00" y1="25.90" x2="105.50" y2="25.90" class="cut-line"/>
+    <line x1="104.00" y1="24.40" x2="104.00" y2="25.90" class="cut-line"/>
+    <line x1="105.50" y1="24.40" x2="105.50" y2="25.90" class="cut-line"/>
+    <line x1="102.50" y1="25.90" x2="104.00" y2="25.90" class="cut-line"/>
+    <line x1="104.00" y1="25.90" x2="104.00" y2="27.40" class="cut-line"/>
+    <line x1="101.00" y1="25.90" x2="102.50" y2="25.90" class="cut-line"/>
+    <line x1="101.00" y1="27.40" x2="102.50" y2="27.40" class="cut-line"/>
+    <line x1="101.00" y1="25.90" x2="101.00" y2="27.40" class="cut-line"/>
+    <line x1="102.50" y1="27.40" x2="102.50" y2="28.90" class="cut-line"/>
+    <line x1="104.00" y1="27.40" x2="104.00" y2="28.90" class="cut-line"/>
+    <line x1="102.50" y1="30.40" x2="104.00" y2="30.40" class="cut-line"/>
+    <line x1="102.50" y1="28.90" x2="102.50" y2="30.40" class="cut-line"/>
+    <line x1="104.00" y1="28.90" x2="105.50" y2="28.90" class="cut-line"/>
+    <line x1="104.00" y1="30.40" x2="105.50" y2="30.40" class="cut-line"/>
+    <line x1="105.50" y1="28.90" x2="105.50" y2="30.40" class="cut-line"/>
+    <text x="101.00" y="31.35" class="isl-label">R_ARM-F21 (F:0,0)</text>
+  </g>
+  <g>
+    <image x="107.50" y="24.40" width="4.50" height="9.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAACQCAYAAACrgC0FAAABmUlEQVR4nO3dsUkEURRA0VkZMFCMNxJsQNDUGjYzsYQtwCqM7MPMGmzABgQjM0GXBSPtwBt9l5VzCnjB5U30+MxiGuzs6u575PyXp9vFyPkHI4f/BwIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAozNNgh0cn0z6zQUGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoChaFvrf7Czf3X0PdoNigIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoDBvnh+G3pWOz6+H3t4279uR421Q8YkFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBBo1+/FlqeroXe3t9dH/xfbJZ9YECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBwnxxuR56t/rcfkz7zAYFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCDT97gceIBelgoTh4gAAAABJRU5ErkJggg=="/>
+    <line x1="109.00" y1="24.40" x2="110.50" y2="24.40" class="cut-line"/>
+    <line x1="109.00" y1="24.40" x2="109.00" y2="25.90" class="cut-line"/>
+    <line x1="110.50" y1="24.40" x2="110.50" y2="25.90" class="cut-line"/>
+    <line x1="109.00" y1="27.40" x2="110.50" y2="27.40" class="cut-line"/>
+    <line x1="109.00" y1="25.90" x2="109.00" y2="27.40" class="cut-line"/>
+    <line x1="110.50" y1="25.90" x2="110.50" y2="27.40" class="cut-line"/>
+    <line x1="110.50" y1="27.40" x2="112.00" y2="27.40" class="cut-line"/>
+    <line x1="110.50" y1="27.40" x2="110.50" y2="28.90" class="cut-line"/>
+    <line x1="112.00" y1="27.40" x2="112.00" y2="28.90" class="cut-line"/>
+    <line x1="110.50" y1="30.40" x2="112.00" y2="30.40" class="cut-line"/>
+    <line x1="110.50" y1="28.90" x2="110.50" y2="30.40" class="cut-line"/>
+    <line x1="112.00" y1="28.90" x2="112.00" y2="30.40" class="cut-line"/>
+    <line x1="109.00" y1="30.40" x2="110.50" y2="30.40" class="cut-line"/>
+    <line x1="109.00" y1="30.40" x2="109.00" y2="31.90" class="cut-line"/>
+    <line x1="110.50" y1="30.40" x2="110.50" y2="31.90" class="cut-line"/>
+    <line x1="107.50" y1="28.90" x2="109.00" y2="28.90" class="cut-line"/>
+    <line x1="107.50" y1="30.40" x2="109.00" y2="30.40" class="cut-line"/>
+    <line x1="107.50" y1="28.90" x2="107.50" y2="30.40" class="cut-line"/>
+    <line x1="109.00" y1="28.90" x2="109.00" y2="30.40" class="cut-line"/>
+    <line x1="107.50" y1="31.90" x2="109.00" y2="31.90" class="cut-line"/>
+    <line x1="107.50" y1="33.40" x2="109.00" y2="33.40" class="cut-line"/>
+    <line x1="107.50" y1="31.90" x2="107.50" y2="33.40" class="cut-line"/>
+    <line x1="109.00" y1="33.40" x2="110.50" y2="33.40" class="cut-line"/>
+    <line x1="110.50" y1="31.90" x2="110.50" y2="33.40" class="cut-line"/>
+    <text x="107.50" y="34.35" class="isl-label">R_ARM-F22 (F:0,5)</text>
+  </g>
+  <g>
+    <image x="3.00" y="46.80" width="4.50" height="16.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAEICAYAAAD8wrKfAAACzklEQVR4nO3czapOYRiA4fXtVltkS7ZNSQxkJgMZOA/mSpk6AzkHGVGGRo7B0AEwFEMT7YmfSLs4A/dAT3x1XQfwttbds0ZP79rsX3nwaxl0+P7xZtliO//6Af53AgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECiM76wu3ng0unfbO3N+8ngTVHxiQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECuvxg3uje6tLN29PHr+8fnp9dLdngoJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECuvO3oll0ttXz5dtZoKCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBArrtw9PRu9bnb32cPQ+2pfJw01Q84kFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAorMuw3dMHyzYzQUGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoChfXT5x+j97lu3XmxbDMTFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQ2BweHY3uxfbXdfQ/jdNMUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAYf3+c3QtNu7rm5ejL2CCgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQK43e5Lly9P7q3+vju2eg7mKAgUBAoCBQECgIFgYJAQSCB/o4JCgIFgYJAQaAgUBAoCBQECgIFgYJAQaCwOXf57uje6tTJdfL4Ze/Y7uj5JigIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoOXPfgPzEiiJbb47FQAAAABJRU5ErkJggg=="/>
+    <line x1="3.00" y1="46.80" x2="4.50" y2="46.80" class="cut-line"/>
+    <line x1="3.00" y1="48.30" x2="4.50" y2="48.30" class="cut-line"/>
+    <line x1="3.00" y1="46.80" x2="3.00" y2="48.30" class="cut-line"/>
+    <line x1="4.50" y1="46.80" x2="4.50" y2="48.30" class="cut-line"/>
+    <line x1="4.50" y1="48.30" x2="6.00" y2="48.30" class="cut-line"/>
+    <line x1="4.50" y1="48.30" x2="4.50" y2="49.80" class="cut-line"/>
+    <line x1="3.00" y1="49.80" x2="4.50" y2="49.80" class="cut-line"/>
+    <line x1="3.00" y1="49.80" x2="3.00" y2="51.30" class="cut-line"/>
+    <line x1="6.00" y1="49.80" x2="6.00" y2="51.30" class="cut-line"/>
+    <line x1="6.00" y1="48.30" x2="7.50" y2="48.30" class="cut-line"/>
+    <line x1="6.00" y1="49.80" x2="7.50" y2="49.80" class="cut-line"/>
+    <line x1="7.50" y1="48.30" x2="7.50" y2="49.80" class="cut-line"/>
+    <line x1="3.00" y1="52.80" x2="4.50" y2="52.80" class="cut-line"/>
+    <line x1="3.00" y1="51.30" x2="3.00" y2="52.80" class="cut-line"/>
+    <line x1="6.00" y1="51.30" x2="6.00" y2="52.80" class="cut-line"/>
+    <line x1="4.50" y1="52.80" x2="4.50" y2="54.30" class="cut-line"/>
+    <line x1="6.00" y1="52.80" x2="6.00" y2="54.30" class="cut-line"/>
+    <line x1="4.50" y1="54.30" x2="4.50" y2="55.80" class="cut-line"/>
+    <line x1="6.00" y1="54.30" x2="6.00" y2="55.80" class="cut-line"/>
+    <line x1="3.00" y1="55.80" x2="4.50" y2="55.80" class="cut-line"/>
+    <line x1="3.00" y1="55.80" x2="3.00" y2="57.30" class="cut-line"/>
+    <line x1="4.50" y1="57.30" x2="6.00" y2="57.30" class="cut-line"/>
+    <line x1="6.00" y1="55.80" x2="6.00" y2="57.30" class="cut-line"/>
+    <line x1="3.00" y1="57.30" x2="3.00" y2="58.80" class="cut-line"/>
+    <line x1="4.50" y1="57.30" x2="4.50" y2="58.80" class="cut-line"/>
+    <line x1="3.00" y1="60.30" x2="4.50" y2="60.30" class="cut-line"/>
+    <line x1="3.00" y1="58.80" x2="3.00" y2="60.30" class="cut-line"/>
+    <line x1="4.50" y1="58.80" x2="4.50" y2="60.30" class="cut-line"/>
+    <line x1="4.50" y1="60.30" x2="6.00" y2="60.30" class="cut-line"/>
+    <line x1="4.50" y1="60.30" x2="4.50" y2="61.80" class="cut-line"/>
+    <line x1="6.00" y1="60.30" x2="6.00" y2="61.80" class="cut-line"/>
+    <line x1="3.00" y1="61.80" x2="4.50" y2="61.80" class="cut-line"/>
+    <line x1="3.00" y1="63.30" x2="4.50" y2="63.30" class="cut-line"/>
+    <line x1="3.00" y1="61.80" x2="3.00" y2="63.30" class="cut-line"/>
+    <line x1="4.50" y1="63.30" x2="6.00" y2="63.30" class="cut-line"/>
+    <line x1="6.00" y1="58.80" x2="7.50" y2="58.80" class="cut-line"/>
+    <line x1="6.00" y1="60.30" x2="7.50" y2="60.30" class="cut-line"/>
+    <line x1="6.00" y1="58.80" x2="6.00" y2="60.30" class="cut-line"/>
+    <line x1="7.50" y1="58.80" x2="7.50" y2="60.30" class="cut-line"/>
+    <line x1="6.00" y1="61.80" x2="7.50" y2="61.80" class="cut-line"/>
+    <line x1="6.00" y1="63.30" x2="7.50" y2="63.30" class="cut-line"/>
+    <line x1="7.50" y1="61.80" x2="7.50" y2="63.30" class="cut-line"/>
+    <text x="3.00" y="64.25" class="isl-label">R_ARM-B23 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="9.50" y="46.80" width="6.00" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAYCAYAAAAF6fiUAAAAaElEQVR4nO3RsQ2DQADAwCeioSE7MCGrp0qDBCOkelmR7gZw42U/zntMdH0/45+t23tq/zW1zk8GxAyIGRAzIGZAzICYATEDYgbEDIgZEDMgZkDMgJgBMQNiBsQMiBkQMyBmQMyA0XoAGokEzzC5Qr4AAAAASUVORK5CYII="/>
+    <line x1="9.50" y1="46.80" x2="11.00" y2="46.80" class="cut-line"/>
+    <line x1="9.50" y1="48.30" x2="11.00" y2="48.30" class="cut-line"/>
+    <line x1="9.50" y1="46.80" x2="9.50" y2="48.30" class="cut-line"/>
+    <line x1="11.00" y1="46.80" x2="12.50" y2="46.80" class="cut-line"/>
+    <line x1="11.00" y1="48.30" x2="12.50" y2="48.30" class="cut-line"/>
+    <line x1="12.50" y1="46.80" x2="14.00" y2="46.80" class="cut-line"/>
+    <line x1="12.50" y1="48.30" x2="14.00" y2="48.30" class="cut-line"/>
+    <line x1="14.00" y1="46.80" x2="15.50" y2="46.80" class="cut-line"/>
+    <line x1="14.00" y1="48.30" x2="15.50" y2="48.30" class="cut-line"/>
+    <line x1="15.50" y1="46.80" x2="15.50" y2="48.30" class="cut-line"/>
+    <text x="9.50" y="49.25" class="isl-label">R_ARM-L24 (L:0,0)</text>
+  </g>
+  <g>
+    <image x="17.50" y="46.80" width="6.00" height="13.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAADYCAYAAAAUAeYgAAACmUlEQVR4nO3dK65TYRSA0dP23JZnchMIDonFolEoBIaEUTAFJPZOAYNEoJgIhhmAIAHCy8AQUDtfzmWtAew0/bKrdv7ulo073nr6Z3L+YX9jcvyyH53OPwkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFi67Jxh+PV0fm7syuj821ATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRDbLRv35t2H0feCnjy6N/od2YCYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRAT4LK/F3T7/ovRu53z89n3fKbZgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBPgst8FrevZ6PyHD+6Ovufz6cvP0bsmGxATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxNZnF79G715ePz9t+r/K9tdmT6dsQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQW799/r5s2ftXL0fvmn78Hh1vA2p+gmICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQGz8LZ+bdx6PHtZ8/fh22+8R1R/gfydATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASIbf4uaH+4Pjl+OR1Po/NtQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAmwtP4C7RggIeXUtGoAAAAASUVORK5CYII="/>
+    <line x1="20.50" y1="46.80" x2="22.00" y2="46.80" class="cut-line"/>
+    <line x1="20.50" y1="46.80" x2="20.50" y2="48.30" class="cut-line"/>
+    <line x1="20.50" y1="48.30" x2="20.50" y2="49.80" class="cut-line"/>
+    <line x1="22.00" y1="46.80" x2="23.50" y2="46.80" class="cut-line"/>
+    <line x1="23.50" y1="46.80" x2="23.50" y2="48.30" class="cut-line"/>
+    <line x1="22.00" y1="49.80" x2="23.50" y2="49.80" class="cut-line"/>
+    <line x1="23.50" y1="48.30" x2="23.50" y2="49.80" class="cut-line"/>
+    <line x1="20.50" y1="49.80" x2="20.50" y2="51.30" class="cut-line"/>
+    <line x1="22.00" y1="49.80" x2="22.00" y2="51.30" class="cut-line"/>
+    <line x1="19.00" y1="51.30" x2="20.50" y2="51.30" class="cut-line"/>
+    <line x1="19.00" y1="51.30" x2="19.00" y2="52.80" class="cut-line"/>
+    <line x1="20.50" y1="52.80" x2="22.00" y2="52.80" class="cut-line"/>
+    <line x1="22.00" y1="51.30" x2="22.00" y2="52.80" class="cut-line"/>
+    <line x1="19.00" y1="54.30" x2="20.50" y2="54.30" class="cut-line"/>
+    <line x1="19.00" y1="52.80" x2="19.00" y2="54.30" class="cut-line"/>
+    <line x1="20.50" y1="52.80" x2="20.50" y2="54.30" class="cut-line"/>
+    <line x1="22.00" y1="52.80" x2="23.50" y2="52.80" class="cut-line"/>
+    <line x1="22.00" y1="52.80" x2="22.00" y2="54.30" class="cut-line"/>
+    <line x1="23.50" y1="52.80" x2="23.50" y2="54.30" class="cut-line"/>
+    <line x1="17.50" y1="54.30" x2="19.00" y2="54.30" class="cut-line"/>
+    <line x1="17.50" y1="54.30" x2="17.50" y2="55.80" class="cut-line"/>
+    <line x1="19.00" y1="54.30" x2="19.00" y2="55.80" class="cut-line"/>
+    <line x1="22.00" y1="54.30" x2="22.00" y2="55.80" class="cut-line"/>
+    <line x1="23.50" y1="54.30" x2="23.50" y2="55.80" class="cut-line"/>
+    <line x1="17.50" y1="57.30" x2="19.00" y2="57.30" class="cut-line"/>
+    <line x1="17.50" y1="55.80" x2="17.50" y2="57.30" class="cut-line"/>
+    <line x1="19.00" y1="55.80" x2="19.00" y2="57.30" class="cut-line"/>
+    <line x1="20.50" y1="55.80" x2="22.00" y2="55.80" class="cut-line"/>
+    <line x1="20.50" y1="57.30" x2="22.00" y2="57.30" class="cut-line"/>
+    <line x1="20.50" y1="55.80" x2="20.50" y2="57.30" class="cut-line"/>
+    <line x1="22.00" y1="57.30" x2="23.50" y2="57.30" class="cut-line"/>
+    <line x1="23.50" y1="55.80" x2="23.50" y2="57.30" class="cut-line"/>
+    <line x1="19.00" y1="57.30" x2="20.50" y2="57.30" class="cut-line"/>
+    <line x1="19.00" y1="57.30" x2="19.00" y2="58.80" class="cut-line"/>
+    <line x1="20.50" y1="57.30" x2="20.50" y2="58.80" class="cut-line"/>
+    <line x1="19.00" y1="60.30" x2="20.50" y2="60.30" class="cut-line"/>
+    <line x1="19.00" y1="58.80" x2="19.00" y2="60.30" class="cut-line"/>
+    <line x1="20.50" y1="58.80" x2="22.00" y2="58.80" class="cut-line"/>
+    <line x1="20.50" y1="60.30" x2="22.00" y2="60.30" class="cut-line"/>
+    <line x1="22.00" y1="58.80" x2="23.50" y2="58.80" class="cut-line"/>
+    <line x1="22.00" y1="60.30" x2="23.50" y2="60.30" class="cut-line"/>
+    <line x1="23.50" y1="58.80" x2="23.50" y2="60.30" class="cut-line"/>
+    <text x="17.50" y="61.25" class="isl-label">R_ARM-L25 (L:0,2)</text>
+  </g>
+  <g>
+    <image x="25.50" y="46.80" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANUlEQVR4nGNk4vP7z0BDwERLw0Fg1AKCYDSICILRICIIRoOIIBgNIoJgNIgIgtEgIghoHkQARM8BjVIZM+kAAAAASUVORK5CYII="/>
+    <line x1="25.50" y1="46.80" x2="27.00" y2="46.80" class="cut-line"/>
+    <line x1="25.50" y1="48.30" x2="27.00" y2="48.30" class="cut-line"/>
+    <line x1="25.50" y1="46.80" x2="25.50" y2="48.30" class="cut-line"/>
+    <line x1="27.00" y1="46.80" x2="27.00" y2="48.30" class="cut-line"/>
+    <text x="25.50" y="49.25" class="isl-label">R_ARM-L26 (L:0,3)</text>
+  </g>
+  <g>
+    <image x="32.00" y="46.80" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAABB0lEQVR4nO3aoW2CARCA0R/SpIKAqGOFalJfQzpDU9l5sIyBresIjMEYNJ0AdfnMewOcuC/nbvV6PN+XQc+b7eT45Xr5Wk3On97PenI4jwkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFioz81/24/p9G/mt3LbnL8snn7Ht2RC4gJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYk+Hz9/Rv539x/v479Gk6f24gJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBNgaf0BJhcP0sdknwkAAAAASUVORK5CYII="/>
+    <line x1="32.00" y1="46.80" x2="33.50" y2="46.80" class="cut-line"/>
+    <line x1="32.00" y1="48.30" x2="33.50" y2="48.30" class="cut-line"/>
+    <line x1="32.00" y1="46.80" x2="32.00" y2="48.30" class="cut-line"/>
+    <line x1="33.50" y1="46.80" x2="35.00" y2="46.80" class="cut-line"/>
+    <line x1="35.00" y1="46.80" x2="35.00" y2="48.30" class="cut-line"/>
+    <line x1="33.50" y1="49.80" x2="35.00" y2="49.80" class="cut-line"/>
+    <line x1="33.50" y1="48.30" x2="33.50" y2="49.80" class="cut-line"/>
+    <line x1="35.00" y1="48.30" x2="36.50" y2="48.30" class="cut-line"/>
+    <line x1="35.00" y1="49.80" x2="36.50" y2="49.80" class="cut-line"/>
+    <line x1="36.50" y1="48.30" x2="36.50" y2="49.80" class="cut-line"/>
+    <line x1="32.00" y1="49.80" x2="33.50" y2="49.80" class="cut-line"/>
+    <line x1="32.00" y1="51.30" x2="33.50" y2="51.30" class="cut-line"/>
+    <line x1="32.00" y1="49.80" x2="32.00" y2="51.30" class="cut-line"/>
+    <line x1="33.50" y1="49.80" x2="33.50" y2="51.30" class="cut-line"/>
+    <line x1="36.50" y1="46.80" x2="38.00" y2="46.80" class="cut-line"/>
+    <line x1="36.50" y1="48.30" x2="38.00" y2="48.30" class="cut-line"/>
+    <line x1="36.50" y1="46.80" x2="36.50" y2="48.30" class="cut-line"/>
+    <line x1="38.00" y1="46.80" x2="38.00" y2="48.30" class="cut-line"/>
+    <line x1="36.50" y1="49.80" x2="38.00" y2="49.80" class="cut-line"/>
+    <line x1="36.50" y1="51.30" x2="38.00" y2="51.30" class="cut-line"/>
+    <line x1="36.50" y1="49.80" x2="36.50" y2="51.30" class="cut-line"/>
+    <line x1="38.00" y1="49.80" x2="38.00" y2="51.30" class="cut-line"/>
+    <text x="32.00" y="52.25" class="isl-label">R_ARM-R27 (R:0,1)</text>
+  </g>
+  <g>
+    <image x="40.00" y="46.80" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAAA7UlEQVR4nO3cwQkCQRAAwTvxpxiKqLGIOZibYC6GIudbQ/C1tEJVAMMyzXx3Xh639zTQdn+epz+2DN7PauRwvhMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLE1ofLvX7DTxu9HxcQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsTm4+k69D+c3WYz/bPn6zV0vguICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAabWB77DDzfKQ1ZNAAAAAElFTkSuQmCC"/>
+    <line x1="40.00" y1="46.80" x2="41.50" y2="46.80" class="cut-line"/>
+    <line x1="40.00" y1="46.80" x2="40.00" y2="48.30" class="cut-line"/>
+    <line x1="41.50" y1="46.80" x2="41.50" y2="48.30" class="cut-line"/>
+    <line x1="40.00" y1="48.30" x2="40.00" y2="49.80" class="cut-line"/>
+    <line x1="41.50" y1="48.30" x2="41.50" y2="49.80" class="cut-line"/>
+    <line x1="40.00" y1="51.30" x2="41.50" y2="51.30" class="cut-line"/>
+    <line x1="40.00" y1="49.80" x2="40.00" y2="51.30" class="cut-line"/>
+    <line x1="41.50" y1="49.80" x2="43.00" y2="49.80" class="cut-line"/>
+    <line x1="41.50" y1="51.30" x2="43.00" y2="51.30" class="cut-line"/>
+    <line x1="43.00" y1="49.80" x2="44.50" y2="49.80" class="cut-line"/>
+    <line x1="43.00" y1="51.30" x2="44.50" y2="51.30" class="cut-line"/>
+    <line x1="44.50" y1="48.30" x2="44.50" y2="49.80" class="cut-line"/>
+    <line x1="46.00" y1="48.30" x2="46.00" y2="49.80" class="cut-line"/>
+    <line x1="44.50" y1="51.30" x2="46.00" y2="51.30" class="cut-line"/>
+    <line x1="46.00" y1="49.80" x2="46.00" y2="51.30" class="cut-line"/>
+    <line x1="44.50" y1="46.80" x2="46.00" y2="46.80" class="cut-line"/>
+    <line x1="44.50" y1="46.80" x2="44.50" y2="48.30" class="cut-line"/>
+    <line x1="46.00" y1="46.80" x2="46.00" y2="48.30" class="cut-line"/>
+    <text x="40.00" y="52.25" class="isl-label">R_ARM-R28 (R:0,8)</text>
+  </g>
+  <g>
+    <image x="48.00" y="46.80" width="1.50" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAABgCAYAAAAHBrJUAAAAgUlEQVR4nO3YsQ2AMBAEwcdyQgI9UCGtE5EggahgnZwg2CngT1pnnpZtvyuoJY+/HEAmQiZCJkImQiZCJvo+Ub/OIzrQotfLgQG+ATIRMhEyETIRMhEyETIRMhEyETIRMhEyETLRD/6L+rxGB1r0ejkwwDdAJkImQiZCJkImQvFED+DKBWPsFk+ZAAAAAElFTkSuQmCC"/>
+    <line x1="48.00" y1="46.80" x2="49.50" y2="46.80" class="cut-line"/>
+    <line x1="48.00" y1="46.80" x2="48.00" y2="48.30" class="cut-line"/>
+    <line x1="49.50" y1="46.80" x2="49.50" y2="48.30" class="cut-line"/>
+    <line x1="48.00" y1="48.30" x2="48.00" y2="49.80" class="cut-line"/>
+    <line x1="49.50" y1="48.30" x2="49.50" y2="49.80" class="cut-line"/>
+    <line x1="48.00" y1="49.80" x2="48.00" y2="51.30" class="cut-line"/>
+    <line x1="49.50" y1="49.80" x2="49.50" y2="51.30" class="cut-line"/>
+    <line x1="48.00" y1="52.80" x2="49.50" y2="52.80" class="cut-line"/>
+    <line x1="48.00" y1="51.30" x2="48.00" y2="52.80" class="cut-line"/>
+    <line x1="49.50" y1="51.30" x2="49.50" y2="52.80" class="cut-line"/>
+    <text x="48.00" y="53.75" class="isl-label">R_ARM-T29 (T:2,0)</text>
+  </g>
+  <g>
+    <image x="54.50" y="46.80" width="4.50" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABgCAYAAAC+EjQcAAABI0lEQVR4nO3ZsU3DQACGUTtliFzRRopYgwVSMQsLUFHSpGEXpskMEQUt2SBfdXIivTfAyf50V/3z8vL+Pw30ez7N0wPbrP0B906gIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCheGb1eH1a+jutn3ajTzeDSqeWBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgdbexY4ff0N3sZ/P7dB/cIOCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBArzZnkbulstz/uRx0+X87ddbE2eWBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgabbrglLDsMgQqq+AAAAAElFTkSuQmCC"/>
+    <line x1="54.50" y1="46.80" x2="56.00" y2="46.80" class="cut-line"/>
+    <line x1="54.50" y1="48.30" x2="56.00" y2="48.30" class="cut-line"/>
+    <line x1="54.50" y1="46.80" x2="54.50" y2="48.30" class="cut-line"/>
+    <line x1="56.00" y1="46.80" x2="56.00" y2="48.30" class="cut-line"/>
+    <line x1="56.00" y1="48.30" x2="57.50" y2="48.30" class="cut-line"/>
+    <line x1="56.00" y1="48.30" x2="56.00" y2="49.80" class="cut-line"/>
+    <line x1="56.00" y1="49.80" x2="56.00" y2="51.30" class="cut-line"/>
+    <line x1="57.50" y1="49.80" x2="57.50" y2="51.30" class="cut-line"/>
+    <line x1="57.50" y1="48.30" x2="59.00" y2="48.30" class="cut-line"/>
+    <line x1="57.50" y1="49.80" x2="59.00" y2="49.80" class="cut-line"/>
+    <line x1="59.00" y1="48.30" x2="59.00" y2="49.80" class="cut-line"/>
+    <line x1="54.50" y1="51.30" x2="56.00" y2="51.30" class="cut-line"/>
+    <line x1="54.50" y1="52.80" x2="56.00" y2="52.80" class="cut-line"/>
+    <line x1="54.50" y1="51.30" x2="54.50" y2="52.80" class="cut-line"/>
+    <line x1="56.00" y1="52.80" x2="57.50" y2="52.80" class="cut-line"/>
+    <line x1="57.50" y1="51.30" x2="57.50" y2="52.80" class="cut-line"/>
+    <text x="54.50" y="53.75" class="isl-label">L_ARM-F30 (F:0,0)</text>
+  </g>
+  <g>
+    <image x="61.00" y="46.80" width="4.50" height="9.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAACQCAYAAACrgC0FAAABl0lEQVR4nO3dsUkEURRA0VlZVh3UeCNB2MBQMLQGK7AOGzC1FTNrMDSxAcHIAsy1A2/0HVbOKeAFlzfRY2ZW02AXN4/fI+e/v9yvRs4/GDn8PxAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAYb29ehh6t9rMJ6/THrNBQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgKF9eF8PI20OZqvpz1mg4JAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECkO/QfgXvt6ehr7vZoOCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBFr6LrY9vx16t/r8ePZ/sSV5xIJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCLT0XWx3eTf0LnY6n40cb4OKRywIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkDT734AQ3IRdKT8RNUAAAAASUVORK5CYII="/>
+    <line x1="62.50" y1="46.80" x2="64.00" y2="46.80" class="cut-line"/>
+    <line x1="62.50" y1="46.80" x2="62.50" y2="48.30" class="cut-line"/>
+    <line x1="64.00" y1="46.80" x2="64.00" y2="48.30" class="cut-line"/>
+    <line x1="61.00" y1="48.30" x2="62.50" y2="48.30" class="cut-line"/>
+    <line x1="61.00" y1="48.30" x2="61.00" y2="49.80" class="cut-line"/>
+    <line x1="64.00" y1="48.30" x2="64.00" y2="49.80" class="cut-line"/>
+    <line x1="61.00" y1="51.30" x2="62.50" y2="51.30" class="cut-line"/>
+    <line x1="61.00" y1="49.80" x2="61.00" y2="51.30" class="cut-line"/>
+    <line x1="62.50" y1="51.30" x2="64.00" y2="51.30" class="cut-line"/>
+    <line x1="64.00" y1="49.80" x2="64.00" y2="51.30" class="cut-line"/>
+    <line x1="64.00" y1="51.30" x2="65.50" y2="51.30" class="cut-line"/>
+    <line x1="64.00" y1="52.80" x2="65.50" y2="52.80" class="cut-line"/>
+    <line x1="64.00" y1="51.30" x2="64.00" y2="52.80" class="cut-line"/>
+    <line x1="65.50" y1="51.30" x2="65.50" y2="52.80" class="cut-line"/>
+    <line x1="62.50" y1="52.80" x2="64.00" y2="52.80" class="cut-line"/>
+    <line x1="62.50" y1="52.80" x2="62.50" y2="54.30" class="cut-line"/>
+    <line x1="64.00" y1="52.80" x2="64.00" y2="54.30" class="cut-line"/>
+    <line x1="62.50" y1="55.80" x2="64.00" y2="55.80" class="cut-line"/>
+    <line x1="62.50" y1="54.30" x2="62.50" y2="55.80" class="cut-line"/>
+    <line x1="64.00" y1="54.30" x2="65.50" y2="54.30" class="cut-line"/>
+    <line x1="64.00" y1="55.80" x2="65.50" y2="55.80" class="cut-line"/>
+    <line x1="65.50" y1="54.30" x2="65.50" y2="55.80" class="cut-line"/>
+    <text x="61.00" y="56.75" class="isl-label">L_ARM-F31 (F:0,5)</text>
+  </g>
+  <g>
+    <image x="67.50" y="46.80" width="4.50" height="16.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAEICAYAAAD8wrKfAAACyklEQVR4nO3dO2pVYRSA0XMl+CIRGxtL0cJG0NLaITgFBTunIE4glY1TEJyJQrCzFUF8FElADZcoTsCvkM0hstYANsnH/qtNTjbLGXflxtNfk/PPTQ7/HwgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgsLn94MXoXeno26fJ8cuHN882k/NtUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAYfSm9Mf9xwejd7e3r/cnx9ug4okFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBBo7bvY3s3Z7xyenm4nx9ug4okFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAo7CzDLlzcG53/5d1z31FckycWBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgte9i569eW84yGxQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAg0Np3sUuXd0fnfz78MfqdRhsUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgINDa/19s2tft1l1sTZ5YECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBws7xwavRu9LunYejt7fvJ6M/vg0qnlgQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYHW/nux67cejR6uPr5/Ofo72KAgUBAoCBQECgIFgYJAQSCB/o0NCgIFgYJAQaAgUBAoCBQECgIFgYJAQaCwuXvvyejd6ujnyeT45fB4OzrfBgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgItPzdb6PLMK2n4aG5AAAAAElFTkSuQmCC"/>
+    <line x1="70.50" y1="46.80" x2="72.00" y2="46.80" class="cut-line"/>
+    <line x1="70.50" y1="48.30" x2="72.00" y2="48.30" class="cut-line"/>
+    <line x1="70.50" y1="46.80" x2="70.50" y2="48.30" class="cut-line"/>
+    <line x1="72.00" y1="46.80" x2="72.00" y2="48.30" class="cut-line"/>
+    <line x1="69.00" y1="48.30" x2="70.50" y2="48.30" class="cut-line"/>
+    <line x1="70.50" y1="48.30" x2="70.50" y2="49.80" class="cut-line"/>
+    <line x1="67.50" y1="48.30" x2="69.00" y2="48.30" class="cut-line"/>
+    <line x1="67.50" y1="49.80" x2="69.00" y2="49.80" class="cut-line"/>
+    <line x1="67.50" y1="48.30" x2="67.50" y2="49.80" class="cut-line"/>
+    <line x1="69.00" y1="49.80" x2="69.00" y2="51.30" class="cut-line"/>
+    <line x1="70.50" y1="49.80" x2="72.00" y2="49.80" class="cut-line"/>
+    <line x1="72.00" y1="49.80" x2="72.00" y2="51.30" class="cut-line"/>
+    <line x1="69.00" y1="51.30" x2="69.00" y2="52.80" class="cut-line"/>
+    <line x1="70.50" y1="52.80" x2="72.00" y2="52.80" class="cut-line"/>
+    <line x1="72.00" y1="51.30" x2="72.00" y2="52.80" class="cut-line"/>
+    <line x1="69.00" y1="52.80" x2="69.00" y2="54.30" class="cut-line"/>
+    <line x1="70.50" y1="52.80" x2="70.50" y2="54.30" class="cut-line"/>
+    <line x1="69.00" y1="54.30" x2="69.00" y2="55.80" class="cut-line"/>
+    <line x1="70.50" y1="54.30" x2="70.50" y2="55.80" class="cut-line"/>
+    <line x1="69.00" y1="57.30" x2="70.50" y2="57.30" class="cut-line"/>
+    <line x1="69.00" y1="55.80" x2="69.00" y2="57.30" class="cut-line"/>
+    <line x1="70.50" y1="55.80" x2="72.00" y2="55.80" class="cut-line"/>
+    <line x1="72.00" y1="55.80" x2="72.00" y2="57.30" class="cut-line"/>
+    <line x1="70.50" y1="57.30" x2="70.50" y2="58.80" class="cut-line"/>
+    <line x1="72.00" y1="57.30" x2="72.00" y2="58.80" class="cut-line"/>
+    <line x1="70.50" y1="60.30" x2="72.00" y2="60.30" class="cut-line"/>
+    <line x1="70.50" y1="58.80" x2="70.50" y2="60.30" class="cut-line"/>
+    <line x1="72.00" y1="58.80" x2="72.00" y2="60.30" class="cut-line"/>
+    <line x1="69.00" y1="60.30" x2="70.50" y2="60.30" class="cut-line"/>
+    <line x1="69.00" y1="60.30" x2="69.00" y2="61.80" class="cut-line"/>
+    <line x1="70.50" y1="60.30" x2="70.50" y2="61.80" class="cut-line"/>
+    <line x1="67.50" y1="58.80" x2="69.00" y2="58.80" class="cut-line"/>
+    <line x1="67.50" y1="60.30" x2="69.00" y2="60.30" class="cut-line"/>
+    <line x1="67.50" y1="58.80" x2="67.50" y2="60.30" class="cut-line"/>
+    <line x1="69.00" y1="58.80" x2="69.00" y2="60.30" class="cut-line"/>
+    <line x1="67.50" y1="61.80" x2="69.00" y2="61.80" class="cut-line"/>
+    <line x1="67.50" y1="63.30" x2="69.00" y2="63.30" class="cut-line"/>
+    <line x1="67.50" y1="61.80" x2="67.50" y2="63.30" class="cut-line"/>
+    <line x1="69.00" y1="63.30" x2="70.50" y2="63.30" class="cut-line"/>
+    <line x1="70.50" y1="61.80" x2="72.00" y2="61.80" class="cut-line"/>
+    <line x1="70.50" y1="63.30" x2="72.00" y2="63.30" class="cut-line"/>
+    <line x1="72.00" y1="61.80" x2="72.00" y2="63.30" class="cut-line"/>
+    <text x="67.50" y="64.25" class="isl-label">L_ARM-B32 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="74.00" y="46.80" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAABDklEQVR4nO3aoU2DURSA0b+kjglYAUfS4DGktpYNalkGg+wUNXgGYAxEmwpUCROgbj5zzgA3L/fLc3d1//x2XQZ9HferyfkPu8Po+38u58nxy83odP4lQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiI3e7Py5fL6P3u2cvk+T45e77evojvyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyC23rx8jN7t3D4+jd8eTZrejx8QEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAiytXwqEFbLnD8j5AAAAAElFTkSuQmCC"/>
+    <line x1="74.00" y1="46.80" x2="75.50" y2="46.80" class="cut-line"/>
+    <line x1="74.00" y1="48.30" x2="75.50" y2="48.30" class="cut-line"/>
+    <line x1="74.00" y1="46.80" x2="74.00" y2="48.30" class="cut-line"/>
+    <line x1="75.50" y1="46.80" x2="75.50" y2="48.30" class="cut-line"/>
+    <line x1="75.50" y1="48.30" x2="77.00" y2="48.30" class="cut-line"/>
+    <line x1="75.50" y1="49.80" x2="77.00" y2="49.80" class="cut-line"/>
+    <line x1="75.50" y1="48.30" x2="75.50" y2="49.80" class="cut-line"/>
+    <line x1="74.00" y1="49.80" x2="75.50" y2="49.80" class="cut-line"/>
+    <line x1="74.00" y1="51.30" x2="75.50" y2="51.30" class="cut-line"/>
+    <line x1="74.00" y1="49.80" x2="74.00" y2="51.30" class="cut-line"/>
+    <line x1="75.50" y1="49.80" x2="75.50" y2="51.30" class="cut-line"/>
+    <line x1="77.00" y1="46.80" x2="78.50" y2="46.80" class="cut-line"/>
+    <line x1="77.00" y1="46.80" x2="77.00" y2="48.30" class="cut-line"/>
+    <line x1="77.00" y1="49.80" x2="78.50" y2="49.80" class="cut-line"/>
+    <line x1="78.50" y1="48.30" x2="78.50" y2="49.80" class="cut-line"/>
+    <line x1="78.50" y1="46.80" x2="80.00" y2="46.80" class="cut-line"/>
+    <line x1="78.50" y1="48.30" x2="80.00" y2="48.30" class="cut-line"/>
+    <line x1="80.00" y1="46.80" x2="80.00" y2="48.30" class="cut-line"/>
+    <line x1="78.50" y1="49.80" x2="80.00" y2="49.80" class="cut-line"/>
+    <line x1="78.50" y1="51.30" x2="80.00" y2="51.30" class="cut-line"/>
+    <line x1="78.50" y1="49.80" x2="78.50" y2="51.30" class="cut-line"/>
+    <line x1="80.00" y1="49.80" x2="80.00" y2="51.30" class="cut-line"/>
+    <text x="74.00" y="52.25" class="isl-label">L_ARM-L33 (L:0,1)</text>
+  </g>
+  <g>
+    <image x="82.00" y="46.80" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAAA7UlEQVR4nO3cwQkCQRAAwTvxpxiKqLGIOZibYC6GIudbQ/C1tEJVAMMyzXx3Xh639zTQdn+epz+2DN7PauRwvhMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLE1ofLvX7DTxu9HxcQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsTm4+k69D+c3WYz/bPn6zV0vguICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAabWB77DDzfKQ1ZNAAAAAElFTkSuQmCC"/>
+    <line x1="82.00" y1="46.80" x2="83.50" y2="46.80" class="cut-line"/>
+    <line x1="82.00" y1="46.80" x2="82.00" y2="48.30" class="cut-line"/>
+    <line x1="83.50" y1="46.80" x2="83.50" y2="48.30" class="cut-line"/>
+    <line x1="82.00" y1="48.30" x2="82.00" y2="49.80" class="cut-line"/>
+    <line x1="83.50" y1="48.30" x2="83.50" y2="49.80" class="cut-line"/>
+    <line x1="82.00" y1="51.30" x2="83.50" y2="51.30" class="cut-line"/>
+    <line x1="82.00" y1="49.80" x2="82.00" y2="51.30" class="cut-line"/>
+    <line x1="83.50" y1="49.80" x2="85.00" y2="49.80" class="cut-line"/>
+    <line x1="83.50" y1="51.30" x2="85.00" y2="51.30" class="cut-line"/>
+    <line x1="85.00" y1="49.80" x2="86.50" y2="49.80" class="cut-line"/>
+    <line x1="85.00" y1="51.30" x2="86.50" y2="51.30" class="cut-line"/>
+    <line x1="86.50" y1="48.30" x2="86.50" y2="49.80" class="cut-line"/>
+    <line x1="88.00" y1="48.30" x2="88.00" y2="49.80" class="cut-line"/>
+    <line x1="86.50" y1="51.30" x2="88.00" y2="51.30" class="cut-line"/>
+    <line x1="88.00" y1="49.80" x2="88.00" y2="51.30" class="cut-line"/>
+    <line x1="86.50" y1="46.80" x2="88.00" y2="46.80" class="cut-line"/>
+    <line x1="86.50" y1="46.80" x2="86.50" y2="48.30" class="cut-line"/>
+    <line x1="88.00" y1="46.80" x2="88.00" y2="48.30" class="cut-line"/>
+    <text x="82.00" y="52.25" class="isl-label">L_ARM-L34 (L:0,8)</text>
+  </g>
+  <g>
+    <image x="90.00" y="46.80" width="6.00" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAYCAYAAAAF6fiUAAAAaElEQVR4nO3RsQ2DQADAwCeioSE7MCGrp0qDBCOkelmR7gZw42U/zntMdH0/45+t23tq/zW1zk8GxAyIGRAzIGZAzICYATEDYgbEDIgZEDMgZkDMgJgBMQNiBsQMiBkQMyBmQMyA0XoAGokEzzC5Qr4AAAAASUVORK5CYII="/>
+    <line x1="90.00" y1="46.80" x2="91.50" y2="46.80" class="cut-line"/>
+    <line x1="90.00" y1="48.30" x2="91.50" y2="48.30" class="cut-line"/>
+    <line x1="90.00" y1="46.80" x2="90.00" y2="48.30" class="cut-line"/>
+    <line x1="91.50" y1="46.80" x2="93.00" y2="46.80" class="cut-line"/>
+    <line x1="91.50" y1="48.30" x2="93.00" y2="48.30" class="cut-line"/>
+    <line x1="93.00" y1="46.80" x2="94.50" y2="46.80" class="cut-line"/>
+    <line x1="93.00" y1="48.30" x2="94.50" y2="48.30" class="cut-line"/>
+    <line x1="94.50" y1="46.80" x2="96.00" y2="46.80" class="cut-line"/>
+    <line x1="94.50" y1="48.30" x2="96.00" y2="48.30" class="cut-line"/>
+    <line x1="96.00" y1="46.80" x2="96.00" y2="48.30" class="cut-line"/>
+    <text x="90.00" y="49.25" class="isl-label">L_ARM-R35 (R:0,0)</text>
+  </g>
+  <g>
+    <image x="98.00" y="46.80" width="6.00" height="13.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAADYCAYAAAAUAeYgAAACsklEQVR4nO3dLW4VURiA4RkY0QpIE2iDq6pBIJBsAIVgA5CwCmQNinQjhKQCxTawWBRQU35Cf+6FsAWSkzcTnmcB507mzXfVlzPz7v6L39NAm+33kcdPl2dv5mnFbtQP8L8TICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxJZ5d2foD9y82gw9f+1MQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQG37Xzun7j0PvI3r6+Mh9Qfw7f0ExAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyC2jP6Bvb2x9xHdfXA8dO/o64fjoXtHJiAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiM1fzn8N3avZv70zdK/m3sNXQ59/2o79DpoJiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFi89n19dC9mjvLsurvfB0+ej30/ZiAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyA2f/p5NXTv5fztycjjp/vPXq5678gExASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmACxVe/U/HXr4MnQvaZvn98NfUcmICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASILQeHz4fu1VxcXow8ftpufkxrZgJiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgKn1B7YPMwEvHYCCAAAAAElFTkSuQmCC"/>
+    <line x1="98.00" y1="46.80" x2="99.50" y2="46.80" class="cut-line"/>
+    <line x1="98.00" y1="46.80" x2="98.00" y2="48.30" class="cut-line"/>
+    <line x1="98.00" y1="49.80" x2="99.50" y2="49.80" class="cut-line"/>
+    <line x1="98.00" y1="48.30" x2="98.00" y2="49.80" class="cut-line"/>
+    <line x1="99.50" y1="46.80" x2="101.00" y2="46.80" class="cut-line"/>
+    <line x1="101.00" y1="46.80" x2="101.00" y2="48.30" class="cut-line"/>
+    <line x1="101.00" y1="48.30" x2="101.00" y2="49.80" class="cut-line"/>
+    <line x1="99.50" y1="49.80" x2="99.50" y2="51.30" class="cut-line"/>
+    <line x1="101.00" y1="49.80" x2="101.00" y2="51.30" class="cut-line"/>
+    <line x1="99.50" y1="52.80" x2="101.00" y2="52.80" class="cut-line"/>
+    <line x1="99.50" y1="51.30" x2="99.50" y2="52.80" class="cut-line"/>
+    <line x1="101.00" y1="51.30" x2="102.50" y2="51.30" class="cut-line"/>
+    <line x1="102.50" y1="51.30" x2="102.50" y2="52.80" class="cut-line"/>
+    <line x1="98.00" y1="52.80" x2="99.50" y2="52.80" class="cut-line"/>
+    <line x1="98.00" y1="52.80" x2="98.00" y2="54.30" class="cut-line"/>
+    <line x1="99.50" y1="52.80" x2="99.50" y2="54.30" class="cut-line"/>
+    <line x1="101.00" y1="54.30" x2="102.50" y2="54.30" class="cut-line"/>
+    <line x1="101.00" y1="52.80" x2="101.00" y2="54.30" class="cut-line"/>
+    <line x1="102.50" y1="52.80" x2="104.00" y2="52.80" class="cut-line"/>
+    <line x1="104.00" y1="52.80" x2="104.00" y2="54.30" class="cut-line"/>
+    <line x1="98.00" y1="54.30" x2="98.00" y2="55.80" class="cut-line"/>
+    <line x1="99.50" y1="54.30" x2="99.50" y2="55.80" class="cut-line"/>
+    <line x1="102.50" y1="55.80" x2="104.00" y2="55.80" class="cut-line"/>
+    <line x1="102.50" y1="54.30" x2="102.50" y2="55.80" class="cut-line"/>
+    <line x1="104.00" y1="54.30" x2="104.00" y2="55.80" class="cut-line"/>
+    <line x1="98.00" y1="57.30" x2="99.50" y2="57.30" class="cut-line"/>
+    <line x1="98.00" y1="55.80" x2="98.00" y2="57.30" class="cut-line"/>
+    <line x1="99.50" y1="55.80" x2="101.00" y2="55.80" class="cut-line"/>
+    <line x1="99.50" y1="57.30" x2="101.00" y2="57.30" class="cut-line"/>
+    <line x1="101.00" y1="55.80" x2="101.00" y2="57.30" class="cut-line"/>
+    <line x1="101.00" y1="57.30" x2="102.50" y2="57.30" class="cut-line"/>
+    <line x1="101.00" y1="57.30" x2="101.00" y2="58.80" class="cut-line"/>
+    <line x1="102.50" y1="57.30" x2="102.50" y2="58.80" class="cut-line"/>
+    <line x1="99.50" y1="58.80" x2="101.00" y2="58.80" class="cut-line"/>
+    <line x1="99.50" y1="60.30" x2="101.00" y2="60.30" class="cut-line"/>
+    <line x1="101.00" y1="60.30" x2="102.50" y2="60.30" class="cut-line"/>
+    <line x1="102.50" y1="58.80" x2="102.50" y2="60.30" class="cut-line"/>
+    <line x1="98.00" y1="58.80" x2="99.50" y2="58.80" class="cut-line"/>
+    <line x1="98.00" y1="60.30" x2="99.50" y2="60.30" class="cut-line"/>
+    <line x1="98.00" y1="58.80" x2="98.00" y2="60.30" class="cut-line"/>
+    <text x="98.00" y="61.25" class="isl-label">L_ARM-R36 (R:0,2)</text>
+  </g>
+  <g>
+    <image x="106.00" y="46.80" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANUlEQVR4nGNk4vP7z0BDwERLw0Fg1AKCYDSICILRICIIRoOIIBgNIoJgNIgIgtEgIghoHkQARM8BjVIZM+kAAAAASUVORK5CYII="/>
+    <line x1="106.00" y1="46.80" x2="107.50" y2="46.80" class="cut-line"/>
+    <line x1="106.00" y1="48.30" x2="107.50" y2="48.30" class="cut-line"/>
+    <line x1="106.00" y1="46.80" x2="106.00" y2="48.30" class="cut-line"/>
+    <line x1="107.50" y1="46.80" x2="107.50" y2="48.30" class="cut-line"/>
+    <text x="106.00" y="49.25" class="isl-label">L_ARM-R37 (R:3,3)</text>
+  </g>
+  <g>
+    <image x="3.00" y="67.70" width="1.50" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAABgCAYAAAAHBrJUAAAAgUlEQVR4nO3YsQ2AMBAEwcdyQgI9UCGtE5EggahgnZwg2CngT1pnnpZtvyuoJY+/HEAmQiZCJkImQiZCJvo+Ub/OIzrQotfLgQG+ATIRMhEyETIRMhEyETIRMhEyETIRMhEyETLRD/6L+rxGB1r0ejkwwDdAJkImQiZCJkImQvFED+DKBWPsFk+ZAAAAAElFTkSuQmCC"/>
+    <line x1="3.00" y1="67.70" x2="4.50" y2="67.70" class="cut-line"/>
+    <line x1="3.00" y1="67.70" x2="3.00" y2="69.20" class="cut-line"/>
+    <line x1="4.50" y1="67.70" x2="4.50" y2="69.20" class="cut-line"/>
+    <line x1="3.00" y1="69.20" x2="3.00" y2="70.70" class="cut-line"/>
+    <line x1="4.50" y1="69.20" x2="4.50" y2="70.70" class="cut-line"/>
+    <line x1="3.00" y1="70.70" x2="3.00" y2="72.20" class="cut-line"/>
+    <line x1="4.50" y1="70.70" x2="4.50" y2="72.20" class="cut-line"/>
+    <line x1="3.00" y1="73.70" x2="4.50" y2="73.70" class="cut-line"/>
+    <line x1="3.00" y1="72.20" x2="3.00" y2="73.70" class="cut-line"/>
+    <line x1="4.50" y1="72.20" x2="4.50" y2="73.70" class="cut-line"/>
+    <text x="3.00" y="74.65" class="isl-label">L_ARM-T38 (T:0,0)</text>
+  </g>
+  <g>
+    <image x="9.50" y="67.70" width="4.50" height="16.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAEICAYAAAD8wrKfAAACwElEQVR4nO3csY1TQRRA0f9ZB2YJySAGkW3mAqiAgASJDmiHEggJqINsm7CESFiQkNk1WjrgBujJWDqngPH46v1oNLPurl7fL4M+X39clzP24NQb+N8JFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoDB+ZnXY70fP3e6+/5hc3gQVn1gQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYHCZhl2sd3O/sDdr9HlTVAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQKc+F1sfzp6LrbeH0fVNUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAp35H8Xj4OfqO4mZ7OfofTFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQCe/L3a8Xc6ZCQoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKKz3v4+j97nWi83ofa7p/ZugIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYHCZv/lZjln++H9m6AgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgcLm6ZPHo/e5drt3o/e5pvdvgoJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECuvVqw+j51bXn96Onls9f/neO4qn5BMLAgWBgkBBoCBQECgIJNC/MUFBoCBQECgIFAQKAgWBgkBBoCBQECgIFNZnL96Mnitdbh9NLr98u/k6ur4JCgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBBo+bs/Ch0xI0vV3CEAAAAASUVORK5CYII="/>
+    <line x1="9.50" y1="67.70" x2="11.00" y2="67.70" class="cut-line"/>
+    <line x1="9.50" y1="69.20" x2="11.00" y2="69.20" class="cut-line"/>
+    <line x1="9.50" y1="67.70" x2="9.50" y2="69.20" class="cut-line"/>
+    <line x1="11.00" y1="67.70" x2="11.00" y2="69.20" class="cut-line"/>
+    <line x1="11.00" y1="69.20" x2="12.50" y2="69.20" class="cut-line"/>
+    <line x1="11.00" y1="69.20" x2="11.00" y2="70.70" class="cut-line"/>
+    <line x1="11.00" y1="70.70" x2="11.00" y2="72.20" class="cut-line"/>
+    <line x1="12.50" y1="69.20" x2="14.00" y2="69.20" class="cut-line"/>
+    <line x1="14.00" y1="69.20" x2="14.00" y2="70.70" class="cut-line"/>
+    <line x1="14.00" y1="70.70" x2="14.00" y2="72.20" class="cut-line"/>
+    <line x1="11.00" y1="72.20" x2="11.00" y2="73.70" class="cut-line"/>
+    <line x1="12.50" y1="73.70" x2="14.00" y2="73.70" class="cut-line"/>
+    <line x1="14.00" y1="72.20" x2="14.00" y2="73.70" class="cut-line"/>
+    <line x1="11.00" y1="73.70" x2="11.00" y2="75.20" class="cut-line"/>
+    <line x1="12.50" y1="73.70" x2="12.50" y2="75.20" class="cut-line"/>
+    <line x1="11.00" y1="76.70" x2="12.50" y2="76.70" class="cut-line"/>
+    <line x1="11.00" y1="75.20" x2="11.00" y2="76.70" class="cut-line"/>
+    <line x1="12.50" y1="75.20" x2="12.50" y2="76.70" class="cut-line"/>
+    <line x1="9.50" y1="76.70" x2="11.00" y2="76.70" class="cut-line"/>
+    <line x1="9.50" y1="76.70" x2="9.50" y2="78.20" class="cut-line"/>
+    <line x1="11.00" y1="76.70" x2="11.00" y2="78.20" class="cut-line"/>
+    <line x1="12.50" y1="76.70" x2="14.00" y2="76.70" class="cut-line"/>
+    <line x1="12.50" y1="76.70" x2="12.50" y2="78.20" class="cut-line"/>
+    <line x1="14.00" y1="76.70" x2="14.00" y2="78.20" class="cut-line"/>
+    <line x1="9.50" y1="79.70" x2="11.00" y2="79.70" class="cut-line"/>
+    <line x1="9.50" y1="78.20" x2="9.50" y2="79.70" class="cut-line"/>
+    <line x1="11.00" y1="78.20" x2="11.00" y2="79.70" class="cut-line"/>
+    <line x1="12.50" y1="79.70" x2="14.00" y2="79.70" class="cut-line"/>
+    <line x1="12.50" y1="78.20" x2="12.50" y2="79.70" class="cut-line"/>
+    <line x1="14.00" y1="78.20" x2="14.00" y2="79.70" class="cut-line"/>
+    <line x1="11.00" y1="79.70" x2="12.50" y2="79.70" class="cut-line"/>
+    <line x1="11.00" y1="81.20" x2="12.50" y2="81.20" class="cut-line"/>
+    <line x1="11.00" y1="79.70" x2="11.00" y2="81.20" class="cut-line"/>
+    <line x1="12.50" y1="79.70" x2="12.50" y2="81.20" class="cut-line"/>
+    <line x1="9.50" y1="81.20" x2="11.00" y2="81.20" class="cut-line"/>
+    <line x1="9.50" y1="81.20" x2="9.50" y2="82.70" class="cut-line"/>
+    <line x1="11.00" y1="81.20" x2="11.00" y2="82.70" class="cut-line"/>
+    <line x1="12.50" y1="81.20" x2="14.00" y2="81.20" class="cut-line"/>
+    <line x1="12.50" y1="81.20" x2="12.50" y2="82.70" class="cut-line"/>
+    <line x1="14.00" y1="81.20" x2="14.00" y2="82.70" class="cut-line"/>
+    <line x1="9.50" y1="84.20" x2="11.00" y2="84.20" class="cut-line"/>
+    <line x1="9.50" y1="82.70" x2="9.50" y2="84.20" class="cut-line"/>
+    <line x1="11.00" y1="82.70" x2="12.50" y2="82.70" class="cut-line"/>
+    <line x1="11.00" y1="84.20" x2="12.50" y2="84.20" class="cut-line"/>
+    <line x1="12.50" y1="84.20" x2="14.00" y2="84.20" class="cut-line"/>
+    <line x1="14.00" y1="82.70" x2="14.00" y2="84.20" class="cut-line"/>
+    <text x="9.50" y="85.15" class="isl-label">R_LEG-F39 (F:0,1)</text>
+  </g>
+  <g>
+    <image x="16.00" y="67.70" width="6.00" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAwCAYAAADuFn/PAAAAtElEQVR4nO3awYkCARBFwZlFDMZ09qYpGI5gHiYlghGIoiF4ah5CVQD/8uhbr/v7670Mut5G55f/3Tq6fz5cRvf/Rtf5SoCYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRBbT4/n6OPOcbuZfdz5cS4gJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBFhaH4w2DJJcH6HCAAAAAElFTkSuQmCC"/>
+    <line x1="16.00" y1="67.70" x2="17.50" y2="67.70" class="cut-line"/>
+    <line x1="16.00" y1="67.70" x2="16.00" y2="69.20" class="cut-line"/>
+    <line x1="16.00" y1="70.70" x2="17.50" y2="70.70" class="cut-line"/>
+    <line x1="16.00" y1="69.20" x2="16.00" y2="70.70" class="cut-line"/>
+    <line x1="17.50" y1="69.20" x2="17.50" y2="70.70" class="cut-line"/>
+    <line x1="17.50" y1="67.70" x2="19.00" y2="67.70" class="cut-line"/>
+    <line x1="17.50" y1="69.20" x2="19.00" y2="69.20" class="cut-line"/>
+    <line x1="19.00" y1="67.70" x2="20.50" y2="67.70" class="cut-line"/>
+    <line x1="19.00" y1="69.20" x2="20.50" y2="69.20" class="cut-line"/>
+    <line x1="20.50" y1="67.70" x2="22.00" y2="67.70" class="cut-line"/>
+    <line x1="20.50" y1="69.20" x2="22.00" y2="69.20" class="cut-line"/>
+    <line x1="22.00" y1="67.70" x2="22.00" y2="69.20" class="cut-line"/>
+    <text x="16.00" y="71.65" class="isl-label">R_LEG-B40 (B:0,1)</text>
+  </g>
+  <g>
+    <image x="24.00" y="67.70" width="3.00" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAh0lEQVR4nNXYQQ3CYBQE4fknqRNEIIJzbeCr56qohnoBEeSFzCdgs8nedj1ex4dB97mvyXyJkziJkziJkziJkziJkziJkziJkziJkziJkziJkziJkziJW8/3NfoLbW6T8eQXkDiJkziJkziJkziJkziJkziJkziJkziJkziJkziJkzj/XeBXX819BtvofYGxAAAAAElFTkSuQmCC"/>
+    <line x1="24.00" y1="67.70" x2="25.50" y2="67.70" class="cut-line"/>
+    <line x1="24.00" y1="67.70" x2="24.00" y2="69.20" class="cut-line"/>
+    <line x1="25.50" y1="67.70" x2="25.50" y2="69.20" class="cut-line"/>
+    <line x1="24.00" y1="70.70" x2="25.50" y2="70.70" class="cut-line"/>
+    <line x1="24.00" y1="69.20" x2="24.00" y2="70.70" class="cut-line"/>
+    <line x1="25.50" y1="69.20" x2="27.00" y2="69.20" class="cut-line"/>
+    <line x1="25.50" y1="70.70" x2="27.00" y2="70.70" class="cut-line"/>
+    <line x1="27.00" y1="69.20" x2="27.00" y2="70.70" class="cut-line"/>
+    <text x="24.00" y="71.65" class="isl-label">R_LEG-B41 (B:2,3)</text>
+  </g>
+  <g>
+    <image x="30.50" y="67.70" width="6.00" height="12.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAADACAYAAAD7hGbWAAACTUlEQVR4nO3dMU4UURzA4VkYILghFhQmEDobT2DlBWgtLCz0AjZeQRo0oeEUFLZ7BxtKaDiGmFhpOMTLt7v8vgO8eZNf/q96mVlc/3z4Nw305f3rxcj1N92O3sBzVwCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoDNb84O9R6etSYAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcDmk5f7eg9r7d2n1dDvKTUBWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwA2n75a6j2staPj46HrNwFYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArADbv7e1Om+z866+h3/NZXb1djFy/CcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsKF3Xp78efw79N7Oi+XB0Hf4eHHXf8S2WUcQVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXA5tEP+Pz9ftpk3z70H7Gt1hGEFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAG2/V7Q7c2PaZNdrn4PXb8JwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAEm6z/4XhpuCFBqRAAAAABJRU5ErkJggg=="/>
+    <line x1="30.50" y1="67.70" x2="32.00" y2="67.70" class="cut-line"/>
+    <line x1="30.50" y1="67.70" x2="30.50" y2="69.20" class="cut-line"/>
+    <line x1="32.00" y1="67.70" x2="32.00" y2="69.20" class="cut-line"/>
+    <line x1="30.50" y1="69.20" x2="30.50" y2="70.70" class="cut-line"/>
+    <line x1="32.00" y1="69.20" x2="32.00" y2="70.70" class="cut-line"/>
+    <line x1="30.50" y1="70.70" x2="30.50" y2="72.20" class="cut-line"/>
+    <line x1="32.00" y1="70.70" x2="32.00" y2="72.20" class="cut-line"/>
+    <line x1="30.50" y1="72.20" x2="30.50" y2="73.70" class="cut-line"/>
+    <line x1="32.00" y1="72.20" x2="32.00" y2="73.70" class="cut-line"/>
+    <line x1="30.50" y1="75.20" x2="32.00" y2="75.20" class="cut-line"/>
+    <line x1="30.50" y1="73.70" x2="30.50" y2="75.20" class="cut-line"/>
+    <line x1="32.00" y1="73.70" x2="32.00" y2="75.20" class="cut-line"/>
+    <line x1="32.00" y1="75.20" x2="33.50" y2="75.20" class="cut-line"/>
+    <line x1="32.00" y1="75.20" x2="32.00" y2="76.70" class="cut-line"/>
+    <line x1="33.50" y1="75.20" x2="33.50" y2="76.70" class="cut-line"/>
+    <line x1="32.00" y1="76.70" x2="32.00" y2="78.20" class="cut-line"/>
+    <line x1="33.50" y1="76.70" x2="33.50" y2="78.20" class="cut-line"/>
+    <line x1="33.50" y1="73.70" x2="35.00" y2="73.70" class="cut-line"/>
+    <line x1="33.50" y1="75.20" x2="35.00" y2="75.20" class="cut-line"/>
+    <line x1="33.50" y1="73.70" x2="33.50" y2="75.20" class="cut-line"/>
+    <line x1="35.00" y1="73.70" x2="35.00" y2="75.20" class="cut-line"/>
+    <line x1="32.00" y1="79.70" x2="33.50" y2="79.70" class="cut-line"/>
+    <line x1="32.00" y1="78.20" x2="32.00" y2="79.70" class="cut-line"/>
+    <line x1="33.50" y1="78.20" x2="33.50" y2="79.70" class="cut-line"/>
+    <line x1="35.00" y1="73.70" x2="36.50" y2="73.70" class="cut-line"/>
+    <line x1="35.00" y1="72.20" x2="35.00" y2="73.70" class="cut-line"/>
+    <line x1="36.50" y1="72.20" x2="36.50" y2="73.70" class="cut-line"/>
+    <line x1="35.00" y1="75.20" x2="36.50" y2="75.20" class="cut-line"/>
+    <line x1="35.00" y1="75.20" x2="35.00" y2="76.70" class="cut-line"/>
+    <line x1="36.50" y1="75.20" x2="36.50" y2="76.70" class="cut-line"/>
+    <line x1="35.00" y1="70.70" x2="36.50" y2="70.70" class="cut-line"/>
+    <line x1="35.00" y1="70.70" x2="35.00" y2="72.20" class="cut-line"/>
+    <line x1="36.50" y1="70.70" x2="36.50" y2="72.20" class="cut-line"/>
+    <line x1="35.00" y1="76.70" x2="35.00" y2="78.20" class="cut-line"/>
+    <line x1="36.50" y1="76.70" x2="36.50" y2="78.20" class="cut-line"/>
+    <line x1="35.00" y1="79.70" x2="36.50" y2="79.70" class="cut-line"/>
+    <line x1="35.00" y1="78.20" x2="35.00" y2="79.70" class="cut-line"/>
+    <line x1="36.50" y1="78.20" x2="36.50" y2="79.70" class="cut-line"/>
+    <text x="30.50" y="80.65" class="isl-label">R_LEG-B42 (B:0,4)</text>
+  </g>
+  <g>
+    <image x="38.50" y="67.70" width="1.50" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAwCAYAAAALiLqjAAAAUklEQVR4nO3WsQkAIAwAQRVrB3IU9y9dQRQn+CqI8DdAAp8mecy1U6ASOfxyATIRMhEyETIRMhEy0ftEtbfQtyh5ZGQiZCJkImQiZCJkIvR/ogNjRgTrEPQ8tAAAAABJRU5ErkJggg=="/>
+    <line x1="38.50" y1="67.70" x2="40.00" y2="67.70" class="cut-line"/>
+    <line x1="38.50" y1="67.70" x2="38.50" y2="69.20" class="cut-line"/>
+    <line x1="40.00" y1="67.70" x2="40.00" y2="69.20" class="cut-line"/>
+    <line x1="38.50" y1="70.70" x2="40.00" y2="70.70" class="cut-line"/>
+    <line x1="38.50" y1="69.20" x2="38.50" y2="70.70" class="cut-line"/>
+    <line x1="40.00" y1="69.20" x2="40.00" y2="70.70" class="cut-line"/>
+    <text x="38.50" y="71.65" class="isl-label">R_LEG-L43 (L:3,1)</text>
+  </g>
+  <g>
+    <image x="45.00" y="67.70" width="1.50" height="7.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAB4CAYAAADogzKiAAAAqElEQVR4nO3ZsQ2DQBAF0eUMSI6cW6IA6nUd7ogi7MSpLTfAXPIFwbwCdqVZAqQbHs/tW0EtOfzPBchEyETIRMhEyETIRMcnGtflGl3QotPLBR28ATIRMhEyETIRMtEJ/ovutzm6oEWnlws6eANkImQiZCJkImSi4xMN79fHd7RdfqbIRMhEyETIRMhEyERonKZLJbXo9HJBB2+ATIRMhEyETIRMhOKJfqJrCHH7pKSZAAAAAElFTkSuQmCC"/>
+    <line x1="45.00" y1="67.70" x2="46.50" y2="67.70" class="cut-line"/>
+    <line x1="45.00" y1="67.70" x2="45.00" y2="69.20" class="cut-line"/>
+    <line x1="46.50" y1="67.70" x2="46.50" y2="69.20" class="cut-line"/>
+    <line x1="45.00" y1="69.20" x2="45.00" y2="70.70" class="cut-line"/>
+    <line x1="46.50" y1="69.20" x2="46.50" y2="70.70" class="cut-line"/>
+    <line x1="45.00" y1="70.70" x2="45.00" y2="72.20" class="cut-line"/>
+    <line x1="46.50" y1="70.70" x2="46.50" y2="72.20" class="cut-line"/>
+    <line x1="45.00" y1="72.20" x2="45.00" y2="73.70" class="cut-line"/>
+    <line x1="46.50" y1="72.20" x2="46.50" y2="73.70" class="cut-line"/>
+    <line x1="45.00" y1="75.20" x2="46.50" y2="75.20" class="cut-line"/>
+    <line x1="45.00" y1="73.70" x2="45.00" y2="75.20" class="cut-line"/>
+    <line x1="46.50" y1="73.70" x2="46.50" y2="75.20" class="cut-line"/>
+    <text x="45.00" y="76.15" class="isl-label">R_LEG-L44 (L:3,4)</text>
+  </g>
+  <g>
+    <image x="51.50" y="67.70" width="1.50" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAABICAYAAADs+TUPAAAAcElEQVR4nO3WMQqAMBQE0W/w/qfUTpAgFlaKJ5g0ixbzDvAXJk2mddnuCmrJ4y8HkImQiZCJkImQiZCJvk807/2MDrTo9XJggG+ATIRMhEyETIRM9IN/UT+u6ECLXi8HBvgGyETIRMhEyETIRCie6AGGZwn6yYXygAAAAABJRU5ErkJggg=="/>
+    <line x1="51.50" y1="67.70" x2="53.00" y2="67.70" class="cut-line"/>
+    <line x1="51.50" y1="67.70" x2="51.50" y2="69.20" class="cut-line"/>
+    <line x1="53.00" y1="67.70" x2="53.00" y2="69.20" class="cut-line"/>
+    <line x1="51.50" y1="69.20" x2="51.50" y2="70.70" class="cut-line"/>
+    <line x1="53.00" y1="69.20" x2="53.00" y2="70.70" class="cut-line"/>
+    <line x1="51.50" y1="72.20" x2="53.00" y2="72.20" class="cut-line"/>
+    <line x1="51.50" y1="70.70" x2="51.50" y2="72.20" class="cut-line"/>
+    <line x1="53.00" y1="70.70" x2="53.00" y2="72.20" class="cut-line"/>
+    <text x="51.50" y="73.15" class="isl-label">R_LEG-L45 (L:1,7)</text>
+  </g>
+  <g>
+    <image x="58.00" y="67.70" width="6.00" height="18.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAEgCAYAAABLt3bgAAADiUlEQVR4nO3dP6uOcRjA8efoGY5/KUfqUEzKomRwBllMFpNJqTPKYKCU8gaUOotBduUd6Ew2AwOTUjaDPyMz8RJMl28Pn88L+N2/+nbd09V9r504//DXYtDH13fXJs9/9fjW6P23bj4avf+eycP5MwFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBsub7v0OgD9h44u9J7O2fPXB+9vwmICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWKjOzV/w+fdndG9nc3Ld3wv6F/mFRQTICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWLL6Qdsbb8Y3tu5tNK7TSYgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIitXbjxanRv5+WTrZXe25lmAmICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyA2PjOzrlru6N7R2+eXV7pvSMTEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLElhe3n4/u7RzZPDx5/OLNYrWZgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgtjy4sTH6gKObs+dP+/Xzx+jelAmICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWLL5ztbo//hevD0w+hezbRPX7+Nnm8CYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDY8ur9t6N7O/eunxrdO9p98W70/sePbYze3wTEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYALG1U6evje7VfHj/bHSvZtrp87f9R+xf5hUUEyAmQEyAmAAxAWICxASICRATICZATICYAAL830xATICYADEBYgLEBIgJEBMgtty3vn+xyo6fvDK6t/Pz+5fJ401AzSsoJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgIsWr8BI/s+D3BNrBYAAAAASUVORK5CYII="/>
+    <line x1="58.00" y1="67.70" x2="59.50" y2="67.70" class="cut-line"/>
+    <line x1="58.00" y1="67.70" x2="58.00" y2="69.20" class="cut-line"/>
+    <line x1="59.50" y1="67.70" x2="59.50" y2="69.20" class="cut-line"/>
+    <line x1="58.00" y1="70.70" x2="59.50" y2="70.70" class="cut-line"/>
+    <line x1="58.00" y1="69.20" x2="58.00" y2="70.70" class="cut-line"/>
+    <line x1="59.50" y1="69.20" x2="61.00" y2="69.20" class="cut-line"/>
+    <line x1="59.50" y1="70.70" x2="61.00" y2="70.70" class="cut-line"/>
+    <line x1="61.00" y1="69.20" x2="61.00" y2="70.70" class="cut-line"/>
+    <line x1="61.00" y1="67.70" x2="62.50" y2="67.70" class="cut-line"/>
+    <line x1="61.00" y1="69.20" x2="62.50" y2="69.20" class="cut-line"/>
+    <line x1="61.00" y1="67.70" x2="61.00" y2="69.20" class="cut-line"/>
+    <line x1="62.50" y1="67.70" x2="62.50" y2="69.20" class="cut-line"/>
+    <line x1="61.00" y1="70.70" x2="62.50" y2="70.70" class="cut-line"/>
+    <line x1="61.00" y1="72.20" x2="62.50" y2="72.20" class="cut-line"/>
+    <line x1="61.00" y1="70.70" x2="61.00" y2="72.20" class="cut-line"/>
+    <line x1="62.50" y1="70.70" x2="62.50" y2="72.20" class="cut-line"/>
+    <line x1="62.50" y1="69.20" x2="64.00" y2="69.20" class="cut-line"/>
+    <line x1="62.50" y1="70.70" x2="64.00" y2="70.70" class="cut-line"/>
+    <line x1="62.50" y1="69.20" x2="62.50" y2="70.70" class="cut-line"/>
+    <line x1="64.00" y1="69.20" x2="64.00" y2="70.70" class="cut-line"/>
+    <line x1="59.50" y1="72.20" x2="61.00" y2="72.20" class="cut-line"/>
+    <line x1="59.50" y1="73.70" x2="61.00" y2="73.70" class="cut-line"/>
+    <line x1="59.50" y1="72.20" x2="59.50" y2="73.70" class="cut-line"/>
+    <line x1="61.00" y1="72.20" x2="61.00" y2="73.70" class="cut-line"/>
+    <line x1="58.00" y1="73.70" x2="59.50" y2="73.70" class="cut-line"/>
+    <line x1="58.00" y1="75.20" x2="59.50" y2="75.20" class="cut-line"/>
+    <line x1="58.00" y1="73.70" x2="58.00" y2="75.20" class="cut-line"/>
+    <line x1="59.50" y1="73.70" x2="59.50" y2="75.20" class="cut-line"/>
+    <line x1="59.50" y1="75.20" x2="61.00" y2="75.20" class="cut-line"/>
+    <line x1="59.50" y1="75.20" x2="59.50" y2="76.70" class="cut-line"/>
+    <line x1="61.00" y1="75.20" x2="61.00" y2="76.70" class="cut-line"/>
+    <line x1="58.00" y1="76.70" x2="59.50" y2="76.70" class="cut-line"/>
+    <line x1="58.00" y1="76.70" x2="58.00" y2="78.20" class="cut-line"/>
+    <line x1="61.00" y1="76.70" x2="61.00" y2="78.20" class="cut-line"/>
+    <line x1="58.00" y1="79.70" x2="59.50" y2="79.70" class="cut-line"/>
+    <line x1="58.00" y1="78.20" x2="58.00" y2="79.70" class="cut-line"/>
+    <line x1="61.00" y1="78.20" x2="61.00" y2="79.70" class="cut-line"/>
+    <line x1="59.50" y1="81.20" x2="61.00" y2="81.20" class="cut-line"/>
+    <line x1="59.50" y1="79.70" x2="59.50" y2="81.20" class="cut-line"/>
+    <line x1="61.00" y1="79.70" x2="61.00" y2="81.20" class="cut-line"/>
+    <line x1="58.00" y1="81.20" x2="59.50" y2="81.20" class="cut-line"/>
+    <line x1="58.00" y1="81.20" x2="58.00" y2="82.70" class="cut-line"/>
+    <line x1="59.50" y1="81.20" x2="59.50" y2="82.70" class="cut-line"/>
+    <line x1="61.00" y1="81.20" x2="62.50" y2="81.20" class="cut-line"/>
+    <line x1="61.00" y1="82.70" x2="62.50" y2="82.70" class="cut-line"/>
+    <line x1="61.00" y1="81.20" x2="61.00" y2="82.70" class="cut-line"/>
+    <line x1="62.50" y1="81.20" x2="62.50" y2="82.70" class="cut-line"/>
+    <line x1="58.00" y1="82.70" x2="58.00" y2="84.20" class="cut-line"/>
+    <line x1="59.50" y1="82.70" x2="59.50" y2="84.20" class="cut-line"/>
+    <line x1="62.50" y1="81.20" x2="64.00" y2="81.20" class="cut-line"/>
+    <line x1="62.50" y1="79.70" x2="62.50" y2="81.20" class="cut-line"/>
+    <line x1="64.00" y1="79.70" x2="64.00" y2="81.20" class="cut-line"/>
+    <line x1="62.50" y1="82.70" x2="64.00" y2="82.70" class="cut-line"/>
+    <line x1="62.50" y1="82.70" x2="62.50" y2="84.20" class="cut-line"/>
+    <line x1="64.00" y1="82.70" x2="64.00" y2="84.20" class="cut-line"/>
+    <line x1="58.00" y1="85.70" x2="59.50" y2="85.70" class="cut-line"/>
+    <line x1="58.00" y1="84.20" x2="58.00" y2="85.70" class="cut-line"/>
+    <line x1="59.50" y1="84.20" x2="59.50" y2="85.70" class="cut-line"/>
+    <line x1="62.50" y1="78.20" x2="64.00" y2="78.20" class="cut-line"/>
+    <line x1="62.50" y1="78.20" x2="62.50" y2="79.70" class="cut-line"/>
+    <line x1="64.00" y1="78.20" x2="64.00" y2="79.70" class="cut-line"/>
+    <line x1="61.00" y1="84.20" x2="62.50" y2="84.20" class="cut-line"/>
+    <line x1="61.00" y1="85.70" x2="62.50" y2="85.70" class="cut-line"/>
+    <line x1="61.00" y1="84.20" x2="61.00" y2="85.70" class="cut-line"/>
+    <line x1="62.50" y1="85.70" x2="64.00" y2="85.70" class="cut-line"/>
+    <line x1="64.00" y1="84.20" x2="64.00" y2="85.70" class="cut-line"/>
+    <text x="58.00" y="86.65" class="isl-label">R_LEG-R46 (R:0,0)</text>
+  </g>
+  <g>
+    <image x="66.00" y="67.70" width="4.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAAAZUlEQVR4nO3QMRWAMBTF0A+GMIIVJsRUE2I6dGYAB830lp5cARmyPe36Kug472S+3j6i/T1aX4CDgIOAg4CDgIOAg4CDgIOAg4CDgIOAg4CDgIOAg4CDgIOAg4CDgIOAg4CDau4HQ4wGw3k4PlAAAAAASUVORK5CYII="/>
+    <line x1="66.00" y1="67.70" x2="67.50" y2="67.70" class="cut-line"/>
+    <line x1="66.00" y1="69.20" x2="67.50" y2="69.20" class="cut-line"/>
+    <line x1="66.00" y1="67.70" x2="66.00" y2="69.20" class="cut-line"/>
+    <line x1="67.50" y1="67.70" x2="69.00" y2="67.70" class="cut-line"/>
+    <line x1="67.50" y1="69.20" x2="69.00" y2="69.20" class="cut-line"/>
+    <line x1="69.00" y1="67.70" x2="70.50" y2="67.70" class="cut-line"/>
+    <line x1="69.00" y1="69.20" x2="70.50" y2="69.20" class="cut-line"/>
+    <line x1="70.50" y1="67.70" x2="70.50" y2="69.20" class="cut-line"/>
+    <text x="66.00" y="70.15" class="isl-label">R_LEG-T47 (T:0,2)</text>
+  </g>
+  <g>
+    <image x="72.50" y="67.70" width="4.50" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAwCAYAAACynDzrAAAAoklEQVR4nO3SQQqBUQCF0UcGYh3Klux/qET+KAbswDd6E52zgDv4uqvD8fQZE+22+5nz43o7T91fT13/AwIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAobB7PZcz0er+m7t+Xy9R9DwoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQaPz2BT0lDZX/1pwGAAAAAElFTkSuQmCC"/>
+    <line x1="72.50" y1="67.70" x2="74.00" y2="67.70" class="cut-line"/>
+    <line x1="72.50" y1="67.70" x2="72.50" y2="69.20" class="cut-line"/>
+    <line x1="72.50" y1="70.70" x2="74.00" y2="70.70" class="cut-line"/>
+    <line x1="72.50" y1="69.20" x2="72.50" y2="70.70" class="cut-line"/>
+    <line x1="74.00" y1="67.70" x2="75.50" y2="67.70" class="cut-line"/>
+    <line x1="74.00" y1="70.70" x2="75.50" y2="70.70" class="cut-line"/>
+    <line x1="75.50" y1="67.70" x2="77.00" y2="67.70" class="cut-line"/>
+    <line x1="77.00" y1="67.70" x2="77.00" y2="69.20" class="cut-line"/>
+    <line x1="75.50" y1="70.70" x2="77.00" y2="70.70" class="cut-line"/>
+    <line x1="77.00" y1="69.20" x2="77.00" y2="70.70" class="cut-line"/>
+    <text x="72.50" y="71.65" class="isl-label">R_LEG-B48 (B:0,0)</text>
+  </g>
+  <g>
+    <image x="79.00" y="67.70" width="4.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAAAWklEQVR4nO3QIRGAQAAAQSALgk70L4B5CQ049QJmN8CJW/fjvJcPG+Oa2t+m1n/AoGBQMCgYFAwKBgWDgkHBoGBQMCgYFAwKBgWDgkHBoGBQMCgYFAwKBi3vHgfhBLZfzr4BAAAAAElFTkSuQmCC"/>
+    <line x1="79.00" y1="67.70" x2="80.50" y2="67.70" class="cut-line"/>
+    <line x1="79.00" y1="69.20" x2="80.50" y2="69.20" class="cut-line"/>
+    <line x1="79.00" y1="67.70" x2="79.00" y2="69.20" class="cut-line"/>
+    <line x1="80.50" y1="67.70" x2="82.00" y2="67.70" class="cut-line"/>
+    <line x1="80.50" y1="69.20" x2="82.00" y2="69.20" class="cut-line"/>
+    <line x1="82.00" y1="67.70" x2="83.50" y2="67.70" class="cut-line"/>
+    <line x1="82.00" y1="69.20" x2="83.50" y2="69.20" class="cut-line"/>
+    <line x1="83.50" y1="67.70" x2="83.50" y2="69.20" class="cut-line"/>
+    <text x="79.00" y="70.15" class="isl-label">R_LEG-B49 (B:0,3)</text>
+  </g>
+  <g>
+    <image x="85.50" y="67.70" width="4.50" height="16.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAEICAYAAAD8wrKfAAACvklEQVR4nO3czWlWQRSA4XvNjfki+APiJi7EjdvsUoAN6MIutBxLSB3WoRYQcCliCBKJ2IDvQg7hC89TwDC8nFkNM+uy585O391Mrn9vcvG7QKAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgKF9cfnL6P3SoePHk4uv+xOTtbJ9U1QECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBhOzy+v0w62O2WfWaCgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQK23p0tExaj92L3WmOWBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgcLoH4R/XV9djv7TuO0e+EfxNjliQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECtsybL3+tewzExQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUFhvfl+PvudaD7bR91zT+zdBQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgKF7eLb92WfXQzv3wQFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBS25ydPR99znZ29H33PNb1/ExQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUFhfvf44em/19dOH0Xur07fn/lG8TY5YECgIFAQKAgWBgkBBIIH+jwkKAgWBgkBBoCBQECgIFAQKAgWBgkBBoLC+ePlm9F7pyeNnk8svl1c/R9c3QUGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCBYGCQEGgIFAQKAgUBAoCLf/2B5RTKLIVDtFTAAAAAElFTkSuQmCC"/>
+    <line x1="88.50" y1="67.70" x2="90.00" y2="67.70" class="cut-line"/>
+    <line x1="88.50" y1="69.20" x2="90.00" y2="69.20" class="cut-line"/>
+    <line x1="88.50" y1="67.70" x2="88.50" y2="69.20" class="cut-line"/>
+    <line x1="90.00" y1="67.70" x2="90.00" y2="69.20" class="cut-line"/>
+    <line x1="87.00" y1="69.20" x2="88.50" y2="69.20" class="cut-line"/>
+    <line x1="88.50" y1="69.20" x2="88.50" y2="70.70" class="cut-line"/>
+    <line x1="85.50" y1="69.20" x2="87.00" y2="69.20" class="cut-line"/>
+    <line x1="85.50" y1="69.20" x2="85.50" y2="70.70" class="cut-line"/>
+    <line x1="85.50" y1="70.70" x2="85.50" y2="72.20" class="cut-line"/>
+    <line x1="88.50" y1="70.70" x2="88.50" y2="72.20" class="cut-line"/>
+    <line x1="85.50" y1="73.70" x2="87.00" y2="73.70" class="cut-line"/>
+    <line x1="85.50" y1="72.20" x2="85.50" y2="73.70" class="cut-line"/>
+    <line x1="88.50" y1="72.20" x2="88.50" y2="73.70" class="cut-line"/>
+    <line x1="87.00" y1="73.70" x2="87.00" y2="75.20" class="cut-line"/>
+    <line x1="88.50" y1="73.70" x2="88.50" y2="75.20" class="cut-line"/>
+    <line x1="87.00" y1="76.70" x2="88.50" y2="76.70" class="cut-line"/>
+    <line x1="87.00" y1="75.20" x2="87.00" y2="76.70" class="cut-line"/>
+    <line x1="88.50" y1="75.20" x2="88.50" y2="76.70" class="cut-line"/>
+    <line x1="85.50" y1="76.70" x2="87.00" y2="76.70" class="cut-line"/>
+    <line x1="85.50" y1="76.70" x2="85.50" y2="78.20" class="cut-line"/>
+    <line x1="87.00" y1="76.70" x2="87.00" y2="78.20" class="cut-line"/>
+    <line x1="88.50" y1="76.70" x2="90.00" y2="76.70" class="cut-line"/>
+    <line x1="88.50" y1="76.70" x2="88.50" y2="78.20" class="cut-line"/>
+    <line x1="90.00" y1="76.70" x2="90.00" y2="78.20" class="cut-line"/>
+    <line x1="85.50" y1="79.70" x2="87.00" y2="79.70" class="cut-line"/>
+    <line x1="85.50" y1="78.20" x2="85.50" y2="79.70" class="cut-line"/>
+    <line x1="87.00" y1="78.20" x2="87.00" y2="79.70" class="cut-line"/>
+    <line x1="88.50" y1="79.70" x2="90.00" y2="79.70" class="cut-line"/>
+    <line x1="88.50" y1="78.20" x2="88.50" y2="79.70" class="cut-line"/>
+    <line x1="90.00" y1="78.20" x2="90.00" y2="79.70" class="cut-line"/>
+    <line x1="87.00" y1="79.70" x2="88.50" y2="79.70" class="cut-line"/>
+    <line x1="87.00" y1="81.20" x2="88.50" y2="81.20" class="cut-line"/>
+    <line x1="87.00" y1="79.70" x2="87.00" y2="81.20" class="cut-line"/>
+    <line x1="88.50" y1="79.70" x2="88.50" y2="81.20" class="cut-line"/>
+    <line x1="85.50" y1="81.20" x2="87.00" y2="81.20" class="cut-line"/>
+    <line x1="85.50" y1="81.20" x2="85.50" y2="82.70" class="cut-line"/>
+    <line x1="87.00" y1="81.20" x2="87.00" y2="82.70" class="cut-line"/>
+    <line x1="88.50" y1="81.20" x2="90.00" y2="81.20" class="cut-line"/>
+    <line x1="88.50" y1="81.20" x2="88.50" y2="82.70" class="cut-line"/>
+    <line x1="90.00" y1="81.20" x2="90.00" y2="82.70" class="cut-line"/>
+    <line x1="85.50" y1="84.20" x2="87.00" y2="84.20" class="cut-line"/>
+    <line x1="85.50" y1="82.70" x2="85.50" y2="84.20" class="cut-line"/>
+    <line x1="87.00" y1="82.70" x2="88.50" y2="82.70" class="cut-line"/>
+    <line x1="87.00" y1="84.20" x2="88.50" y2="84.20" class="cut-line"/>
+    <line x1="88.50" y1="84.20" x2="90.00" y2="84.20" class="cut-line"/>
+    <line x1="90.00" y1="82.70" x2="90.00" y2="84.20" class="cut-line"/>
+    <text x="85.50" y="85.15" class="isl-label">L_LEG-F50 (F:1,1)</text>
+  </g>
+  <g>
+    <image x="92.00" y="67.70" width="3.00" height="6.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABgCAYAAABbjPFwAAAA30lEQVR4nO3aQQ1CUQwF0XkTNhhhiQCkoAIp2MAIUlhhgXxEkIYM4Qi4bdKumi6GHe/bNpkvcRIncRIncRIncRIncRIncRIncRIncRIncRIncRIncRIncbvL7TF6t7me1prMlziJkziJkziJkziJkziJkziJkziJkziJkziJkziJkziJk7g1XeD8fP3/hX56hSRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRO4iRuN13gsB89C5GfgMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMRJnMT57QY+9QbfggvvYuuY9gAAAABJRU5ErkJggg=="/>
+    <line x1="93.50" y1="67.70" x2="95.00" y2="67.70" class="cut-line"/>
+    <line x1="93.50" y1="69.20" x2="95.00" y2="69.20" class="cut-line"/>
+    <line x1="93.50" y1="67.70" x2="93.50" y2="69.20" class="cut-line"/>
+    <line x1="95.00" y1="67.70" x2="95.00" y2="69.20" class="cut-line"/>
+    <line x1="92.00" y1="69.20" x2="93.50" y2="69.20" class="cut-line"/>
+    <line x1="92.00" y1="70.70" x2="93.50" y2="70.70" class="cut-line"/>
+    <line x1="92.00" y1="69.20" x2="92.00" y2="70.70" class="cut-line"/>
+    <line x1="93.50" y1="69.20" x2="93.50" y2="70.70" class="cut-line"/>
+    <line x1="93.50" y1="70.70" x2="95.00" y2="70.70" class="cut-line"/>
+    <line x1="93.50" y1="70.70" x2="93.50" y2="72.20" class="cut-line"/>
+    <line x1="95.00" y1="70.70" x2="95.00" y2="72.20" class="cut-line"/>
+    <line x1="93.50" y1="73.70" x2="95.00" y2="73.70" class="cut-line"/>
+    <line x1="93.50" y1="72.20" x2="93.50" y2="73.70" class="cut-line"/>
+    <line x1="95.00" y1="72.20" x2="95.00" y2="73.70" class="cut-line"/>
+    <text x="92.00" y="74.65" class="isl-label">L_LEG-B51 (B:2,0)</text>
+  </g>
+  <g>
+    <image x="98.50" y="67.70" width="6.00" height="16.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAEICAYAAACgSPG7AAADQUlEQVR4nO3dz4qNYRzA8XPMKRr/ziRNadjYocbCRmRjY6OsbWwociGuQLkAXICVjZSSvZDCblKTNFbKn4lcxNO343w+F/Cc5/Tt965+ve/0wYsvfyYD3b50dDry/EW3p77AshMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEZicO1FdYbiYgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIjN5itDXxc02d7+dnLk+evr80+TBWYCYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDY8G987Xz9PnTxaO3I6kJ/p8wExASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmACx2fFz94bu7czX9o48fuGZgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgNtt3cD70B6Z7Voa+z+fz1s7QvaZjG2tD728CYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDY7MPzO0P3Xi7cejl0b+fQ4dXJIjMBMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBs9ubd1tC9nTOnNobuHV3d/3ro/UczAQIsNxMQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAsaE7O/88fvp26N7O9Sunh/6Hy3dfDb2/CYgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYrOLN54s9N7O5rWHQ+//7P75ofc3ATEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZAbLp59ubQvZofv36OPH7ye3d36Pkf3z+yF/Q/8wiKCRATICZATICYADEBYgLEBIgJEBMgJkBMAAGWmwmICRATICZATICYADEBYgJMWn8Bo0g3dp5aOhYAAAAASUVORK5CYII="/>
+    <line x1="98.50" y1="67.70" x2="100.00" y2="67.70" class="cut-line"/>
+    <line x1="98.50" y1="67.70" x2="98.50" y2="69.20" class="cut-line"/>
+    <line x1="100.00" y1="67.70" x2="100.00" y2="69.20" class="cut-line"/>
+    <line x1="98.50" y1="69.20" x2="98.50" y2="70.70" class="cut-line"/>
+    <line x1="100.00" y1="69.20" x2="100.00" y2="70.70" class="cut-line"/>
+    <line x1="98.50" y1="72.20" x2="100.00" y2="72.20" class="cut-line"/>
+    <line x1="98.50" y1="70.70" x2="98.50" y2="72.20" class="cut-line"/>
+    <line x1="100.00" y1="70.70" x2="101.50" y2="70.70" class="cut-line"/>
+    <line x1="101.50" y1="70.70" x2="101.50" y2="72.20" class="cut-line"/>
+    <line x1="100.00" y1="72.20" x2="100.00" y2="73.70" class="cut-line"/>
+    <line x1="101.50" y1="72.20" x2="101.50" y2="73.70" class="cut-line"/>
+    <line x1="98.50" y1="73.70" x2="100.00" y2="73.70" class="cut-line"/>
+    <line x1="98.50" y1="73.70" x2="98.50" y2="75.20" class="cut-line"/>
+    <line x1="100.00" y1="75.20" x2="101.50" y2="75.20" class="cut-line"/>
+    <line x1="101.50" y1="73.70" x2="101.50" y2="75.20" class="cut-line"/>
+    <line x1="98.50" y1="76.70" x2="100.00" y2="76.70" class="cut-line"/>
+    <line x1="98.50" y1="75.20" x2="98.50" y2="76.70" class="cut-line"/>
+    <line x1="100.00" y1="75.20" x2="100.00" y2="76.70" class="cut-line"/>
+    <line x1="101.50" y1="75.20" x2="103.00" y2="75.20" class="cut-line"/>
+    <line x1="101.50" y1="75.20" x2="101.50" y2="76.70" class="cut-line"/>
+    <line x1="103.00" y1="75.20" x2="103.00" y2="76.70" class="cut-line"/>
+    <line x1="100.00" y1="76.70" x2="101.50" y2="76.70" class="cut-line"/>
+    <line x1="100.00" y1="78.20" x2="101.50" y2="78.20" class="cut-line"/>
+    <line x1="100.00" y1="76.70" x2="100.00" y2="78.20" class="cut-line"/>
+    <line x1="103.00" y1="76.70" x2="103.00" y2="78.20" class="cut-line"/>
+    <line x1="98.50" y1="78.20" x2="100.00" y2="78.20" class="cut-line"/>
+    <line x1="98.50" y1="79.70" x2="100.00" y2="79.70" class="cut-line"/>
+    <line x1="98.50" y1="78.20" x2="98.50" y2="79.70" class="cut-line"/>
+    <line x1="100.00" y1="78.20" x2="100.00" y2="79.70" class="cut-line"/>
+    <line x1="101.50" y1="79.70" x2="103.00" y2="79.70" class="cut-line"/>
+    <line x1="101.50" y1="78.20" x2="101.50" y2="79.70" class="cut-line"/>
+    <line x1="103.00" y1="78.20" x2="103.00" y2="79.70" class="cut-line"/>
+    <line x1="100.00" y1="79.70" x2="101.50" y2="79.70" class="cut-line"/>
+    <line x1="100.00" y1="81.20" x2="101.50" y2="81.20" class="cut-line"/>
+    <line x1="100.00" y1="79.70" x2="100.00" y2="81.20" class="cut-line"/>
+    <line x1="101.50" y1="79.70" x2="101.50" y2="81.20" class="cut-line"/>
+    <line x1="103.00" y1="79.70" x2="104.50" y2="79.70" class="cut-line"/>
+    <line x1="103.00" y1="81.20" x2="104.50" y2="81.20" class="cut-line"/>
+    <line x1="103.00" y1="79.70" x2="103.00" y2="81.20" class="cut-line"/>
+    <line x1="104.50" y1="79.70" x2="104.50" y2="81.20" class="cut-line"/>
+    <line x1="98.50" y1="81.20" x2="100.00" y2="81.20" class="cut-line"/>
+    <line x1="98.50" y1="81.20" x2="98.50" y2="82.70" class="cut-line"/>
+    <line x1="100.00" y1="81.20" x2="100.00" y2="82.70" class="cut-line"/>
+    <line x1="101.50" y1="81.20" x2="103.00" y2="81.20" class="cut-line"/>
+    <line x1="101.50" y1="81.20" x2="101.50" y2="82.70" class="cut-line"/>
+    <line x1="103.00" y1="81.20" x2="103.00" y2="82.70" class="cut-line"/>
+    <line x1="98.50" y1="84.20" x2="100.00" y2="84.20" class="cut-line"/>
+    <line x1="98.50" y1="82.70" x2="98.50" y2="84.20" class="cut-line"/>
+    <line x1="100.00" y1="82.70" x2="101.50" y2="82.70" class="cut-line"/>
+    <line x1="100.00" y1="84.20" x2="101.50" y2="84.20" class="cut-line"/>
+    <line x1="101.50" y1="84.20" x2="103.00" y2="84.20" class="cut-line"/>
+    <line x1="103.00" y1="82.70" x2="103.00" y2="84.20" class="cut-line"/>
+    <text x="98.50" y="85.15" class="isl-label">L_LEG-B52 (B:0,1)</text>
+  </g>
+  <g>
+    <image x="106.50" y="67.70" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAABDklEQVR4nO3csUmDURSA0USCrRPYJLUoCOIwgUxhaZVJsoSVA4hFwDksxF6IOIHV5UM5Z4DL+/n4X3V5y8Ww18PjaXL+3W6/nJz/8Pwxev6zyeH8ToCYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRBb3Vxt//TezvrydvT8m/OvyfH+gJorKCZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxEZ3dn5cv3yO7u283V+MfsPT8d17Qf+ZKygmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAixa36zOFIXI0pOSAAAAAElFTkSuQmCC"/>
+    <line x1="108.00" y1="67.70" x2="109.50" y2="67.70" class="cut-line"/>
+    <line x1="108.00" y1="69.20" x2="109.50" y2="69.20" class="cut-line"/>
+    <line x1="108.00" y1="67.70" x2="108.00" y2="69.20" class="cut-line"/>
+    <line x1="109.50" y1="67.70" x2="109.50" y2="69.20" class="cut-line"/>
+    <line x1="106.50" y1="69.20" x2="108.00" y2="69.20" class="cut-line"/>
+    <line x1="106.50" y1="70.70" x2="108.00" y2="70.70" class="cut-line"/>
+    <line x1="106.50" y1="69.20" x2="106.50" y2="70.70" class="cut-line"/>
+    <line x1="108.00" y1="69.20" x2="108.00" y2="70.70" class="cut-line"/>
+    <line x1="109.50" y1="69.20" x2="111.00" y2="69.20" class="cut-line"/>
+    <line x1="109.50" y1="70.70" x2="111.00" y2="70.70" class="cut-line"/>
+    <line x1="109.50" y1="69.20" x2="109.50" y2="70.70" class="cut-line"/>
+    <line x1="108.00" y1="70.70" x2="109.50" y2="70.70" class="cut-line"/>
+    <line x1="108.00" y1="72.20" x2="109.50" y2="72.20" class="cut-line"/>
+    <line x1="108.00" y1="70.70" x2="108.00" y2="72.20" class="cut-line"/>
+    <line x1="109.50" y1="70.70" x2="109.50" y2="72.20" class="cut-line"/>
+    <line x1="111.00" y1="67.70" x2="112.50" y2="67.70" class="cut-line"/>
+    <line x1="111.00" y1="67.70" x2="111.00" y2="69.20" class="cut-line"/>
+    <line x1="112.50" y1="67.70" x2="112.50" y2="69.20" class="cut-line"/>
+    <line x1="112.50" y1="69.20" x2="112.50" y2="70.70" class="cut-line"/>
+    <line x1="111.00" y1="72.20" x2="112.50" y2="72.20" class="cut-line"/>
+    <line x1="111.00" y1="70.70" x2="111.00" y2="72.20" class="cut-line"/>
+    <line x1="112.50" y1="70.70" x2="112.50" y2="72.20" class="cut-line"/>
+    <text x="106.50" y="73.15" class="isl-label">L_LEG-L53 (L:0,0)</text>
+  </g>
+  <g>
+    <image x="3.00" y="90.10" width="1.50" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAwCAYAAAALiLqjAAAAVUlEQVR4nO3RwQnAIBQEUSMJiIXYSKq0WkMqGC+Ll3kF/IX513jnKkE1efznADIRMhEyETIRMhEy0flE99N6dKBGrxcHNvgDZCJkImQiZCJkIhRP9AHMagJ6ixu5eQAAAABJRU5ErkJggg=="/>
+    <line x1="3.00" y1="90.10" x2="4.50" y2="90.10" class="cut-line"/>
+    <line x1="3.00" y1="90.10" x2="3.00" y2="91.60" class="cut-line"/>
+    <line x1="4.50" y1="90.10" x2="4.50" y2="91.60" class="cut-line"/>
+    <line x1="3.00" y1="93.10" x2="4.50" y2="93.10" class="cut-line"/>
+    <line x1="3.00" y1="91.60" x2="3.00" y2="93.10" class="cut-line"/>
+    <line x1="4.50" y1="91.60" x2="4.50" y2="93.10" class="cut-line"/>
+    <text x="3.00" y="94.05" class="isl-label">L_LEG-L54 (L:3,4)</text>
+  </g>
+  <g>
+    <image x="9.50" y="90.10" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANklEQVR4nGP89eLJfwYaAiZaGg4CoxYQBKNBRBCMBhFBMBpEBMFoEBEEo0FEEIwGEUFA8yACACNrA/WhRXJ9AAAAAElFTkSuQmCC"/>
+    <line x1="9.50" y1="90.10" x2="11.00" y2="90.10" class="cut-line"/>
+    <line x1="9.50" y1="91.60" x2="11.00" y2="91.60" class="cut-line"/>
+    <line x1="9.50" y1="90.10" x2="9.50" y2="91.60" class="cut-line"/>
+    <line x1="11.00" y1="90.10" x2="11.00" y2="91.60" class="cut-line"/>
+    <text x="9.50" y="92.55" class="isl-label">L_LEG-L55 (L:1,5)</text>
+  </g>
+  <g>
+    <image x="16.00" y="90.10" width="6.00" height="7.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAB4CAYAAAANHffOAAABl0lEQVR4nO3dO0pDQQBA0cRkFxaChVjYCYqNO3AxFq7MVVi4BcHCT4rgB0GUhLgEq+EaOWcB8x5zmamGmelmvdpMBprO5tPJFntavA6dn52Rg/M7AWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQGz+uHir/+FPWy4/ho5vBcQEiAkQEyAmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAseF3+dzc3g29b+frezVy+Mn52cHQObICYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICxASICRATICZATIDY/PDkcui5ndPj/a1+R+zo7Mo7Yv+ZLSgmQEyAmAAxAWICxASICRATICZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsTm6/fnoR/Y3bsYeq7m4f566Lmj2efLyOGtgJotKCZATICYADEBYgLEBIgJEBMgJkBMgJgAMQFiAsQEiAkQEyAmQEyAmAAxAWICTFo/Bv0iNn7jVDIAAAAASUVORK5CYII="/>
+    <line x1="16.00" y1="90.10" x2="17.50" y2="90.10" class="cut-line"/>
+    <line x1="16.00" y1="90.10" x2="16.00" y2="91.60" class="cut-line"/>
+    <line x1="17.50" y1="90.10" x2="17.50" y2="91.60" class="cut-line"/>
+    <line x1="16.00" y1="93.10" x2="17.50" y2="93.10" class="cut-line"/>
+    <line x1="16.00" y1="91.60" x2="16.00" y2="93.10" class="cut-line"/>
+    <line x1="17.50" y1="91.60" x2="17.50" y2="93.10" class="cut-line"/>
+    <line x1="17.50" y1="93.10" x2="19.00" y2="93.10" class="cut-line"/>
+    <line x1="17.50" y1="94.60" x2="19.00" y2="94.60" class="cut-line"/>
+    <line x1="17.50" y1="93.10" x2="17.50" y2="94.60" class="cut-line"/>
+    <line x1="16.00" y1="94.60" x2="17.50" y2="94.60" class="cut-line"/>
+    <line x1="16.00" y1="94.60" x2="16.00" y2="96.10" class="cut-line"/>
+    <line x1="17.50" y1="94.60" x2="17.50" y2="96.10" class="cut-line"/>
+    <line x1="19.00" y1="93.10" x2="20.50" y2="93.10" class="cut-line"/>
+    <line x1="19.00" y1="94.60" x2="20.50" y2="94.60" class="cut-line"/>
+    <line x1="20.50" y1="93.10" x2="20.50" y2="94.60" class="cut-line"/>
+    <line x1="16.00" y1="97.60" x2="17.50" y2="97.60" class="cut-line"/>
+    <line x1="16.00" y1="96.10" x2="16.00" y2="97.60" class="cut-line"/>
+    <line x1="17.50" y1="96.10" x2="19.00" y2="96.10" class="cut-line"/>
+    <line x1="17.50" y1="97.60" x2="19.00" y2="97.60" class="cut-line"/>
+    <line x1="19.00" y1="96.10" x2="19.00" y2="97.60" class="cut-line"/>
+    <line x1="20.50" y1="93.10" x2="22.00" y2="93.10" class="cut-line"/>
+    <line x1="20.50" y1="91.60" x2="20.50" y2="93.10" class="cut-line"/>
+    <line x1="22.00" y1="91.60" x2="22.00" y2="93.10" class="cut-line"/>
+    <line x1="20.50" y1="94.60" x2="22.00" y2="94.60" class="cut-line"/>
+    <line x1="20.50" y1="94.60" x2="20.50" y2="96.10" class="cut-line"/>
+    <line x1="22.00" y1="94.60" x2="22.00" y2="96.10" class="cut-line"/>
+    <line x1="20.50" y1="90.10" x2="22.00" y2="90.10" class="cut-line"/>
+    <line x1="20.50" y1="90.10" x2="20.50" y2="91.60" class="cut-line"/>
+    <line x1="22.00" y1="90.10" x2="22.00" y2="91.60" class="cut-line"/>
+    <line x1="20.50" y1="97.60" x2="22.00" y2="97.60" class="cut-line"/>
+    <line x1="20.50" y1="96.10" x2="20.50" y2="97.60" class="cut-line"/>
+    <line x1="22.00" y1="96.10" x2="22.00" y2="97.60" class="cut-line"/>
+    <text x="16.00" y="98.55" class="isl-label">L_LEG-L56 (L:0,7)</text>
+  </g>
+  <g>
+    <image x="24.00" y="90.10" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANklEQVR4nGPUO/b/PwMNARMtDQeBUQsIgtEgIghGg4ggGA0igmA0iAiC0SAiCEaDiCCgeRABAKTqAyLwFv9pAAAAAElFTkSuQmCC"/>
+    <line x1="24.00" y1="90.10" x2="25.50" y2="90.10" class="cut-line"/>
+    <line x1="24.00" y1="91.60" x2="25.50" y2="91.60" class="cut-line"/>
+    <line x1="24.00" y1="90.10" x2="24.00" y2="91.60" class="cut-line"/>
+    <line x1="25.50" y1="90.10" x2="25.50" y2="91.60" class="cut-line"/>
+    <text x="24.00" y="92.55" class="isl-label">L_LEG-R57 (R:0,0)</text>
+  </g>
+  <g>
+    <image x="30.50" y="90.10" width="3.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAABICAYAAACwc3YrAAAArElEQVR4nNXYsQ3CYBQD4fuPNPTMwFAMyDYoi9AwACJDRE/ovgFs116P9/fHoOftsibzJU7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJE7iJG67X0dvoXESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESJ3ESt6YLPq999HiSOImTOImTOImTOImTOImTOImTOImTOImTOImTOImTOInz3wPOOgAQdQlLuq/yIgAAAABJRU5ErkJggg=="/>
+    <line x1="30.50" y1="90.10" x2="32.00" y2="90.10" class="cut-line"/>
+    <line x1="30.50" y1="90.10" x2="30.50" y2="91.60" class="cut-line"/>
+    <line x1="32.00" y1="90.10" x2="32.00" y2="91.60" class="cut-line"/>
+    <line x1="30.50" y1="93.10" x2="32.00" y2="93.10" class="cut-line"/>
+    <line x1="30.50" y1="91.60" x2="30.50" y2="93.10" class="cut-line"/>
+    <line x1="32.00" y1="91.60" x2="32.00" y2="93.10" class="cut-line"/>
+    <line x1="32.00" y1="93.10" x2="33.50" y2="93.10" class="cut-line"/>
+    <line x1="32.00" y1="94.60" x2="33.50" y2="94.60" class="cut-line"/>
+    <line x1="32.00" y1="93.10" x2="32.00" y2="94.60" class="cut-line"/>
+    <line x1="33.50" y1="93.10" x2="33.50" y2="94.60" class="cut-line"/>
+    <text x="30.50" y="95.55" class="isl-label">L_LEG-R58 (R:0,2)</text>
+  </g>
+  <g>
+    <image x="37.00" y="90.10" width="1.50" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAABICAYAAADs+TUPAAAAa0lEQVR4nO3WMQ6AIAxA0Uq4/y0xJsDmrvECfpZGh/8O0CYfhm5tn1ckKpnDHy5AJkImQiZCJkImQib6PlE9+pm6oKRODxcs8A2QiZCJkImQiZCJfnAXjeld9M5vikyETIRMhEyETIRMFOQGSD8J3yTqWx4AAAAASUVORK5CYII="/>
+    <line x1="37.00" y1="90.10" x2="38.50" y2="90.10" class="cut-line"/>
+    <line x1="37.00" y1="90.10" x2="37.00" y2="91.60" class="cut-line"/>
+    <line x1="38.50" y1="90.10" x2="38.50" y2="91.60" class="cut-line"/>
+    <line x1="37.00" y1="91.60" x2="37.00" y2="93.10" class="cut-line"/>
+    <line x1="38.50" y1="91.60" x2="38.50" y2="93.10" class="cut-line"/>
+    <line x1="37.00" y1="94.60" x2="38.50" y2="94.60" class="cut-line"/>
+    <line x1="37.00" y1="93.10" x2="37.00" y2="94.60" class="cut-line"/>
+    <line x1="38.50" y1="93.10" x2="38.50" y2="94.60" class="cut-line"/>
+    <text x="37.00" y="95.55" class="isl-label">L_LEG-R59 (R:2,7)</text>
+  </g>
+  <g>
+    <image x="43.50" y="90.10" width="1.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAANUlEQVR4nGN0zj7+n4GGgImWhoPAqAUEwWgQEQSjQUQQjAYRQTAaRATBaBARBKNBRBDQPIgALCcCpC8DiBsAAAAASUVORK5CYII="/>
+    <line x1="43.50" y1="90.10" x2="45.00" y2="90.10" class="cut-line"/>
+    <line x1="43.50" y1="91.60" x2="45.00" y2="91.60" class="cut-line"/>
+    <line x1="43.50" y1="90.10" x2="43.50" y2="91.60" class="cut-line"/>
+    <line x1="45.00" y1="90.10" x2="45.00" y2="91.60" class="cut-line"/>
+    <text x="43.50" y="92.55" class="isl-label">L_LEG-R60 (R:0,9)</text>
+  </g>
+  <g>
+    <image x="50.00" y="90.10" width="6.00" height="4.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAYAAAAJZ/BjAAAA9UlEQVR4nO3asYlCURBA0f9FYwPLWLAAe7Sbzc2MdVsxFq1iOOjeU8DweJfJZj1eX69l0N9pXSfnf7qNfsB/VwCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoCN3+xM3x0d9s/J8cvlZzv6R20AVgCsAFgBsAJgBcAKgBUAKwBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACvDtd0GP2330Lmh32E+OX+6/59H5bQBWAKwAWAGwAmAFwAqAFQArAFYArABYAbACYAXACoAVACsAVgCsAFgBsAJgBcAKsFhvqoQPWs3CEcwAAAAASUVORK5CYII="/>
+    <line x1="50.00" y1="90.10" x2="51.50" y2="90.10" class="cut-line"/>
+    <line x1="50.00" y1="91.60" x2="51.50" y2="91.60" class="cut-line"/>
+    <line x1="50.00" y1="90.10" x2="50.00" y2="91.60" class="cut-line"/>
+    <line x1="51.50" y1="90.10" x2="51.50" y2="91.60" class="cut-line"/>
+    <line x1="51.50" y1="91.60" x2="53.00" y2="91.60" class="cut-line"/>
+    <line x1="51.50" y1="91.60" x2="51.50" y2="93.10" class="cut-line"/>
+    <line x1="51.50" y1="94.60" x2="53.00" y2="94.60" class="cut-line"/>
+    <line x1="51.50" y1="93.10" x2="51.50" y2="94.60" class="cut-line"/>
+    <line x1="53.00" y1="91.60" x2="54.50" y2="91.60" class="cut-line"/>
+    <line x1="54.50" y1="91.60" x2="54.50" y2="93.10" class="cut-line"/>
+    <line x1="53.00" y1="94.60" x2="54.50" y2="94.60" class="cut-line"/>
+    <line x1="54.50" y1="93.10" x2="56.00" y2="93.10" class="cut-line"/>
+    <line x1="54.50" y1="94.60" x2="56.00" y2="94.60" class="cut-line"/>
+    <line x1="56.00" y1="93.10" x2="56.00" y2="94.60" class="cut-line"/>
+    <text x="50.00" y="95.55" class="isl-label">L_LEG-T61 (T:0,0)</text>
+  </g>
+  <g>
+    <image x="58.00" y="90.10" width="4.50" height="3.00" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAwCAYAAACynDzrAAAAoUlEQVR4nO3SuwkCUQBE0eeyuSbGYkX234SJH0QWtANv9BI5p4AJLrM7nS+fMdFhf5w5P56vx9T9Zer6HxAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAQaAgUBAoCBQECgIFgYJAYb3dr2OqZZ06v23vqfseFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCBQECgIFAQKAgWBgkBBoCDQ+O0L+DcK1MeTXvMAAAAASUVORK5CYII="/>
+    <line x1="58.00" y1="90.10" x2="59.50" y2="90.10" class="cut-line"/>
+    <line x1="58.00" y1="90.10" x2="58.00" y2="91.60" class="cut-line"/>
+    <line x1="58.00" y1="93.10" x2="59.50" y2="93.10" class="cut-line"/>
+    <line x1="58.00" y1="91.60" x2="58.00" y2="93.10" class="cut-line"/>
+    <line x1="59.50" y1="90.10" x2="61.00" y2="90.10" class="cut-line"/>
+    <line x1="59.50" y1="93.10" x2="61.00" y2="93.10" class="cut-line"/>
+    <line x1="61.00" y1="90.10" x2="62.50" y2="90.10" class="cut-line"/>
+    <line x1="62.50" y1="90.10" x2="62.50" y2="91.60" class="cut-line"/>
+    <line x1="61.00" y1="93.10" x2="62.50" y2="93.10" class="cut-line"/>
+    <line x1="62.50" y1="91.60" x2="62.50" y2="93.10" class="cut-line"/>
+    <text x="58.00" y="94.05" class="isl-label">L_LEG-B62 (B:1,0)</text>
+  </g>
+  <g>
+    <image x="64.50" y="90.10" width="4.50" height="1.50" image-rendering="pixelated" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAAAYCAYAAABZY7uwAAAAWklEQVR4nO3QsQ1AUAAA0U+nsYDCRPYfhw1cJUjem+By07Yf53jQsqzjz+a3A77OoGBQMCgYFAwKBgWDgkHBoGBQMCgYFAwKBgWDgkHBoGBQMCgYFAwKBo17F0AoAda8K7bEAAAAAElFTkSuQmCC"/>
+    <line x1="64.50" y1="90.10" x2="66.00" y2="90.10" class="cut-line"/>
+    <line x1="64.50" y1="91.60" x2="66.00" y2="91.60" class="cut-line"/>
+    <line x1="64.50" y1="90.10" x2="64.50" y2="91.60" class="cut-line"/>
+    <line x1="66.00" y1="90.10" x2="67.50" y2="90.10" class="cut-line"/>
+    <line x1="66.00" y1="91.60" x2="67.50" y2="91.60" class="cut-line"/>
+    <line x1="67.50" y1="90.10" x2="69.00" y2="90.10" class="cut-line"/>
+    <line x1="67.50" y1="91.60" x2="69.00" y2="91.60" class="cut-line"/>
+    <line x1="69.00" y1="90.10" x2="69.00" y2="91.60" class="cut-line"/>
+    <text x="64.50" y="92.55" class="isl-label">L_LEG-B63 (B:1,3)</text>
+  </g>
+</svg>

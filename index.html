@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- Top Header & 5-Stage Stepper -->
+    <header class="hud-top">
+      <div class="brand">
+        <div class="brand-badge">KT·3D</div>
+        <div>
+          <h1>Minecraft 定制 KT板 3D 复刻工作室</h1>
+          <p class="brand-sub">Alex 纤细模型 (64×64) · 从拆分、裁剪、V槽折叠到总装全流程演示</p>
+        </div>
+      </div>
+
+      <nav class="stage-stepper" id="stage-stepper">
+        <button class="stage-btn active" data-stage="0" data-progress="0.06">
+          <span class="stage-num">1</span>
+          <span class="stage-label">整板原图</span>
+        </button>
+        <div class="stage-sep"></div>
+        <button class="stage-btn" data-stage="1" data-progress="0.28">
+          <span class="stage-num">2</span>
+          <span class="stage-label">板材拆分</span>
+        </button>
+        <div class="stage-sep"></div>
+        <button class="stage-btn" data-stage="2" data-progress="0.50">
+          <span class="stage-num">3</span>
+          <span class="stage-label">裁剪去废</span>
+        </button>
+        <div class="stage-sep"></div>
+        <button class="stage-btn" data-stage="3" data-progress="0.74">
+          <span class="stage-num">4</span>
+          <span class="stage-label">折叠成盒</span>
+        </button>
+        <div class="stage-sep"></div>
+        <button class="stage-btn" data-stage="4" data-progress="1.00">
+          <span class="stage-num">5</span>
+          <span class="stage-label">总装成品</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button id="btn-blueprint-modal" class="btn-primary">
+          📐 工程制图 &amp; 导出图纸
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Engineering Panel -->
+    <aside class="hud-left" id="hud-left">
+      <div class="panel-section">
+        <div class="panel-title">当前工艺阶段</div>
+        <div class="stage-card" id="stage-info-card">
+          <div class="stage-card-title" id="stage-title">1. 整版定制 KT 图案板</div>
+          <div class="stage-card-desc" id="stage-desc">
+            120×90 cm 标准 5mm KT板整版喷绘，包含 6 大主体展开图及外层立体浮雕贴片。
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">现实制作参数设定</div>
+        <label class="ctrl-row">
+          <span>比例尺 (1像素)</span>
+          <select id="select-scale">
+            <option value="1.0">1.0 cm (成品高 32cm · 桌面迷你)</option>
+            <option value="1.5" selected>1.5 cm (成品高 48cm · 推荐120×90板)</option>
+            <option value="2.0">2.0 cm (成品高 64cm · 展柜大号)</option>
+            <option value="3.0">3.0 cm (成品高 96cm · 半身立牌)</option>
+            <option value="5.0">5.0 cm (成品高 160cm · 等身手办)</option>
+          </select>
+        </label>
+        <label class="ctrl-row">
+          <span>KT板厚度</span>
+          <select id="select-thickness">
+            <option value="3">3 mm (轻便易折)</option>
+            <option value="5" selected>5 mm (标准硬挺KT板)</option>
+            <option value="8">8 mm (加厚承重板)</option>
+          </select>
+        </label>
+        <label class="ctrl-row">
+          <span>外层立体工艺</span>
+          <select id="select-outer-mode">
+            <option value="relief" selected>独立KT浮雕贴片 (真实3D层次)</option>
+            <option value="merged">一体平印合并 (单板简化制作)</option>
+            <option value="inner">仅显示内层主体</option>
+          </select>
+        </label>
+        <label class="ctrl-row">
+          <span>立体叠层质感</span>
+          <select id="select-relief-depth">
+            <option value="sculpted" selected>三层加强叠贴 (发饰/领结二次加厚)</option>
+            <option value="standard">标准双层浮雕 (单层5mm贴片)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">视图与辅助显示</div>
+        <div class="toggle-grid">
+          <label class="chk-row"><input type="checkbox" id="chk-guides" checked /> 刀模裁切线 &amp; V槽折痕</label>
+          <label class="chk-row"><input type="checkbox" id="chk-tabs" checked /> 内折粘合舌边</label>
+          <label class="chk-row"><input type="checkbox" id="chk-pose" checked /> 成品微动态/关节展示</label>
+          <label class="chk-row"><input type="checkbox" id="chk-explode" /> 成品爆炸分解间距</label>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <div class="panel-title">部件检查 (点击聚焦)</div>
+        <div class="parts-list" id="parts-list"></div>
+      </div>
+    </aside>
+
+    <!-- Right Quick Stats / Texture Preview -->
+    <aside class="hud-right">
+      <div class="panel-section">
+        <div class="panel-title">原图纹理与规格</div>
+        <div class="skin-preview-wrap">
+          <canvas id="skin-preview-canvas" width="128" height="128"></canvas>
+          <div class="skin-meta">
+            <div>模型：<strong>Alex (3px 纤细臂)</strong></div>
+            <div>总高：<strong id="stat-height">48.0 cm</strong></div>
+            <div>板厚：<strong id="stat-thick">5 mm</strong></div>
+            <div>浮雕件：<strong id="stat-islands">63 块</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-section">
+        <div class="panel-title">视角快捷切换</div>
+        <div class="cam-btns">
+          <button class="btn-chip" data-cam="auto">自动跟随</button>
+          <button class="btn-chip" data-cam="top">俯视排版</button>
+          <button class="btn-chip" data-cam="iso">45° 立体</button>
+          <button class="btn-chip" data-cam="front">正面成品</button>
+          <button class="btn-chip" data-cam="back">背面细节</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Playback Timeline -->
+    <footer class="hud-bottom">
+      <button id="btn-play" class="btn-play" title="播放 / 暂停">▶ 演示全流程</button>
+      <button id="btn-reset" class="btn-icon" title="回到起点">⏮</button>
+      <div class="timeline-wrap">
+        <input id="timeline-slider" type="range" min="0" max="1000" value="0" />
+        <div class="timeline-ticks">
+          <span>0% 整板</span>
+          <span>20% 拆分</span>
+          <span>42% 裁剪</span>
+          <span>65% 折叠</span>
+          <span>86% 贴片总装</span>
+          <span>100% 完成</span>
+        </div>
+      </div>
+      <div class="speed-group">
+        <button class="speed-btn" data-speed="0.5">0.5×</button>
+        <button class="speed-btn active" data-speed="1">1×</button>
+        <button class="speed-btn" data-speed="2">2×</button>
+      </div>
+      <div class="progress-readout" id="progress-readout">0%</div>
+    </footer>
+
+    <!-- Blueprint Export & CAD Sheet Modal -->
+    <div class="modal-backdrop hidden" id="blueprint-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2>KT板 1:1 工程制图与印刷刀模导出</h2>
+            <p id="modal-spec-sub">当前比例 1px = 1.5 cm · 成品高 48.0 cm · 板厚 5 mm</p>
+          </div>
+          <button id="btn-close-modal" class="btn-close">✕</button>
+        </div>
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-sheet="main">Sheet 1 主盒体展开刀模图</button>
+          <button class="tab-btn" data-sheet="outer">Sheet 2 外层立体浮雕贴片</button>
+          <button class="tab-btn" data-sheet="merged">一体平印简化版 (单张)</button>
+          <button class="tab-btn" data-sheet="bom">尺寸与加工BOM清单</button>
+        </div>
+        <div class="modal-body">
+          <div class="sheet-preview-box" id="sheet-preview-box">
+            <canvas id="blueprint-preview-canvas"></canvas>
+          </div>
+          <div class="bom-box hidden" id="bom-box"></div>
+        </div>
+        <div class="modal-footer">
+          <div class="legend-inline">
+            <span class="dot red"></span>红实线：全穿裁切
+            <span class="dot blue"></span>蓝虚线：背面45°开V槽向后折90°
+            <span class="dot gray"></span>灰舌边：内折热熔胶粘合边
+          </div>
+          <div class="export-actions">
+            <button id="btn-dl-png" class="btn-secondary">⬇ 下载高清 PNG 印刷图</button>
+            <button id="btn-dl-svg" class="btn-primary">⬇ 下载 1:1 矢量 SVG 刀模</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
