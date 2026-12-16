@@ -488,6 +488,9 @@ export class KTBoardScene {
   rebuildModel() {
     this._clearModel();
     this.modelRoot = new THREE.Group();
+    // Scale 3D model physically relative to the fixed 120x90cm A0 cutting mat (1.5 cm/px = 1.0, 1.0 cm/px = 0.667)
+    this.physicalScale = this.pxCm / 1.5;
+    this.modelRoot.scale.setScalar(this.physicalScale);
     this.scene.add(this.modelRoot);
 
     const t = Math.max(0.16, this.boardThickMm / (this.pxCm * 10));
@@ -977,10 +980,11 @@ export class KTBoardScene {
         const segNext = (segI + 1) % pts.length;
         const segSub = segF - Math.floor(segF);
         const lp = new THREE.Vector3().lerpVectors(pts[segI], pts[segNext], segSub);
+        const ps = this.physicalScale || 1;
         this.cutterGroup.position.set(
-          rig.splitFrontPos.x + lp.x,
-          t + 0.05,
-          rig.splitFrontPos.z - lp.y
+          (rig.splitFrontPos.x + lp.x) * ps,
+          (t + 0.05) * ps,
+          (rig.splitFrontPos.z - lp.y) * ps
         );
       }
     } else {
@@ -1119,24 +1123,25 @@ export class KTBoardScene {
 
     if (this.cameraMode === 'auto') {
       const p = this.progress;
+      const ps = this.physicalScale || 1;
       let goalPos, goalTarget;
       if (p < 0.16) {
         goalTarget = new THREE.Vector3(0, 0, 0);
         goalPos = new THREE.Vector3(0, 78, 52);
       } else if (p < 0.44) {
-        goalTarget = new THREE.Vector3(0, 1, 0);
+        goalTarget = new THREE.Vector3(0, 1 * ps, 0);
         goalPos = new THREE.Vector3(0, 74, 58);
       } else if (p < 0.60) {
-        goalTarget = new THREE.Vector3(0, 3, 2);
+        goalTarget = new THREE.Vector3(0, 3 * ps, 2 * ps);
         goalPos = new THREE.Vector3(22, 46, 56);
       } else if (p < 0.855) {
         // Stage 5 Airborne 360° Mounting: frame all 6 hovering boxes head-on with slight elevation!
-        goalTarget = new THREE.Vector3(0, 17, 1);
-        goalPos = new THREE.Vector3(4, 23, 56);
+        goalTarget = new THREE.Vector3(0, 17 * ps, 1 * ps);
+        goalPos = new THREE.Vector3(4 * ps, lerp(18, 23, ps), lerp(44, 56, ps));
       } else {
         const a = smoothstep(0.855, 1.0, p);
-        goalTarget = new THREE.Vector3(0, lerp(17, 16, a), 0);
-        goalPos = new THREE.Vector3(lerp(4, 24, a), lerp(23, 26, a), lerp(56, 38, a));
+        goalTarget = new THREE.Vector3(0, lerp(17 * ps, 16 * ps, a), 0);
+        goalPos = new THREE.Vector3(lerp(4 * ps, 22 * ps + 4, a), lerp(lerp(18, 23, ps), 24 * ps + 4, a), lerp(lerp(44, 56, ps), 34 * ps + 6, a));
       }
       this.camera.position.lerp(goalPos, 1 - Math.exp(-3.8 * dt));
       this.controls.target.lerp(goalTarget, 1 - Math.exp(-3.8 * dt));

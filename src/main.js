@@ -93,7 +93,7 @@ export const STANDARD_AGENT_PROMPT = `你是一位专业的 Minecraft 实体 KT 
 请现在开始分析我附上的皮肤图片，并直接交付可用的 .ktpack.json 文件！`;
 
 async function bootstrap() {
-  const initialSkin = await loadSkinImage('/skin.png');
+  const initialSkin = await loadSkinImage('./skin.png');
 
   const state = {
     projectName: 'MOON (默认皮肤)',
@@ -201,7 +201,7 @@ async function bootstrap() {
       `骨架：${modelText} · 比例 1px=${state.pxCm}cm (总高 ${(32 * state.pxCm).toFixed(1)}cm) · 共 ${derived.pieces.length} 块精简浮雕件` +
       (state.craftNotes ? ` · ${state.craftNotes}` : '');
     selectModelType.value = state.modelType;
-    selectScale.value = String(state.pxCm);
+    selectScale.value = Math.abs(state.pxCm - 1) < 0.25 ? '1' : '1.5';
     selectThickness.value = String(state.boardThickMm);
     refreshPreviewCanvas();
     renderPartsList();
@@ -320,7 +320,8 @@ async function bootstrap() {
     updateStats();
   });
   selectScale.addEventListener('change', (e) => {
-    state.pxCm = Number(e.target.value);
+    const val = Number(e.target.value);
+    state.pxCm = Math.abs(val - 1) < 0.25 ? 1 : 1.5;
     ktScene.setParams({ pxCm: state.pxCm });
     updateStats();
   });
@@ -371,7 +372,7 @@ async function bootstrap() {
       state.projectName = payload.projectName;
       state.plaqueText = payload.plaqueText;
       state.modelType = payload.modelType;
-      state.pxCm = payload.pxCm;
+      state.pxCm = Math.abs((payload.pxCm ?? 1.5) - 1) < 0.25 ? 1 : 1.5;
       state.boardThickMm = payload.boardThickMm;
       state.minReliefPixels = payload.minReliefPixels;
       state.eyeProtectRect = payload.eyeProtectRect;
@@ -642,7 +643,46 @@ async function bootstrap() {
   setProgress(0);
 }
 
-if (document.documentElement.dataset.mobileDevice !== 'true') {
+function detectMobileDevice() {
+  const flag = document.documentElement.dataset.mobileDevice;
+  if (flag === 'true') return true;
+  if (flag === 'false') return false;
+
+  const nav = window.navigator || {};
+  const ua = nav.userAgent || '';
+  if (nav.userAgentData?.mobile === true) return true;
+  if (
+    !/WindowsWechat|MacWechat/i.test(ua) &&
+    /iPhone|iPod|Android|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini|webOS|HarmonyOS|OpenHarmony|ArkWeb|\bMobile\b/i.test(ua)
+  ) {
+    return true;
+  }
+  if (/Macintosh/i.test(ua) && (nav.maxTouchPoints || 0) > 1) return true;
+  if (typeof window.matchMedia === 'function') {
+    const coarsePrimary = window.matchMedia('(pointer: coarse)').matches;
+    const noHover = window.matchMedia('(hover: none)').matches;
+    const noFinePointer = !window.matchMedia('(any-pointer: fine)').matches;
+    if (coarsePrimary && (noHover || noFinePointer)) {
+      const isWindowsPC = /Windows NT/i.test(ua);
+      const shortestViewport = Math.min(
+        window.innerWidth || screen.width || 9999,
+        window.innerHeight || screen.height || 9999
+      );
+      if (!isWindowsPC || shortestViewport <= 768) return true;
+    }
+  }
+  return false;
+}
+
+const isMobileBlocked = detectMobileDevice();
+document.documentElement.dataset.mobileDevice = isMobileBlocked ? 'true' : 'false';
+const mobileNoticeEl = document.getElementById('mobile-notice') || document.querySelector('.mobile-notice');
+
+if (isMobileBlocked) {
+  mobileNoticeEl?.removeAttribute('hidden');
+  document.getElementById('app')?.remove();
+} else {
+  mobileNoticeEl?.setAttribute('hidden', '');
   bootstrap().catch(err => {
     console.error(err);
   });

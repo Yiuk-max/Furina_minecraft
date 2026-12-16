@@ -94,18 +94,47 @@ code {
   display: none;
 }
 
+html:not([data-mobile-device="true"]) .mobile-notice {
+  display: none !important;
+}
+
 html[data-mobile-device="true"] #app {
-  display: none;
+  display: none !important;
 }
 
 html[data-mobile-device="true"] .mobile-notice {
-  display: flex;
+  display: flex !important;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
   min-height: 100%;
   padding: 24px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  background: var(--bg-dark);
+  color: var(--text-main);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html:not([data-mobile-device="false"]) #app {
+    display: none !important;
+  }
+  html:not([data-mobile-device="false"]) .mobile-notice {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    min-height: 100%;
+    padding: 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--bg-dark);
+    color: var(--text-main);
+  }
 }
 
 .mobile-notice h1 {

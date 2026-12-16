@@ -438,7 +438,8 @@ def compute_main_layout(parts, px_cm, tab_cm):
     row1_right = x_rarm + w_rarm + tab_cm + 2.2
     row1_bottom = row1_y + max(h_head, h_body, h_rarm) + tab_cm + 2.2
 
-    row2_y = max(54.2, math.ceil(row1_bottom + 6.2))
+    factor = px_cm / 1.5
+    row2_y = max(54.2 * factor, math.ceil(row1_bottom + 5.8))
     x_larm = 3.2
     w_larm, h_larm = net_dims("L_ARM")
     x_rleg = x_larm + w_larm + gap_x
@@ -453,8 +454,8 @@ def compute_main_layout(parts, px_cm, tab_cm):
     row2_right = leg_x + leg_w + 2.2
     row2_bottom = max(row2_y + max(h_larm, h_rleg, h_lleg) + tab_cm + 2.6, leg_y + leg_h + 2.4)
 
-    sheet_w_cm = max(120.0, float(math.ceil(max(row1_right, row2_right))))
-    sheet_h_cm = max(90.0, float(math.ceil(row2_bottom)))
+    sheet_w_cm = max(round(120.0 * factor), float(math.ceil(max(row1_right, row2_right))))
+    sheet_h_cm = max(round(90.0 * factor), float(math.ceil(row2_bottom)))
 
     layout = {
         "HEAD":  (x_head, row1_y),
@@ -512,7 +513,12 @@ def draw_part_net(svg_parts, draw, png_img, px_per_cm, skin_img, part, ox, oy, r
     b64 = img_to_base64_png(net_img, scale=20)
     svg_parts.append(f'  <g id="part-{part["id"]}">')
 
-    lbl_text = f"[{part['id']}] {part['name']} ({w_cm:.1f}×{h_cm:.1f}×{d_cm:.1f}cm)"
+    short_cn = part["name"].split(" ")[0]
+    lbl_text = (
+        f"[{part['id']}] {short_cn} ({w_cm:.1f}×{h_cm:.1f}×{d_cm:.1f}cm)"
+        if px_cm < 1.3
+        else f"[{part['id']}] {part['name']} ({w_cm:.1f}×{h_cm:.1f}×{d_cm:.1f}cm)"
+    )
     svg_parts.append(f'    <text x="{ox:.2f}" y="{oy - 3.1:.2f}" class="part-label">{lbl_text}</text>')
     if f_part:
         draw.text((int(ox * px_per_cm), int((oy - 4.2) * px_per_cm)), lbl_text, fill=(15, 23, 42, 255), font=f_part)
@@ -745,9 +751,9 @@ def generate_main_sheet(out_dir, skin_img, parts, relief_masks, cfg, clean_print
 
     f_title = get_font(36)
     f_sub = get_font(21)
-    f_part = get_font(21)
+    f_part = get_font(17 if px_cm < 1.3 else 21)
     f_leg = get_font(19)
-    f_small = get_font(16)
+    f_small = get_font(15 if px_cm < 1.3 else 16)
 
     model_label = "Alex纤细(3px臂)" if cfg["modelType"] == "alex" else "Steve标准(4px臂)"
     tag = "纯净可打印版 (图案零覆盖线 · 标注仅在白色裁剪区)" if clean_print else "刀模参考图 (含红蓝裁切/折痕示意线)"
@@ -815,7 +821,7 @@ def generate_combined_printable_sheet(out_dir, skin_img, parts, pieces, relief_m
     layout, (lx, ly, lw, lh), sheet_w_cm, main_h_cm = compute_main_layout(parts, px_cm, tab_cm)
     div_y = main_h_cm + 0.5
     relief_h = measure_relief_height(pieces, px_cm, 3.2, sheet_w_cm - 3.0)
-    sheet_h_cm = max(145.0, float(math.ceil(div_y + 4.8 + relief_h + 4.0)))
+    sheet_h_cm = max(round(145.0 * (px_cm / 1.5)), float(math.ceil(div_y + 4.8 + relief_h + 4.0)))
 
     svg_parts = [svg_header(sheet_w_cm, sheet_h_cm)]
     png_img = Image.new("RGBA", (int(round(sheet_w_cm * px_per_cm)), int(round(sheet_h_cm * px_per_cm))), (255, 255, 255, 255))
@@ -824,9 +830,9 @@ def generate_combined_printable_sheet(out_dir, skin_img, parts, pieces, relief_m
 
     f_title = get_font(36)
     f_sub = get_font(21)
-    f_part = get_font(21)
+    f_part = get_font(17 if px_cm < 1.3 else 21)
     f_leg = get_font(19)
-    f_small = get_font(16)
+    f_small = get_font(15 if px_cm < 1.3 else 16)
 
     model_label = "Alex纤细(3px臂)" if cfg["modelType"] == "alex" else "Steve标准(4px臂)"
     title = f"[{cfg['projectName']}] KT板 1:1 完整可打印工程图（单张合版 · 图案零覆盖线）"

@@ -4,10 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
-  <script type="module" crossorigin src="/assets/index-CRkfw3MC.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DXyoPbmn.css">
+  <style>
+    .mobile-notice {
+      display: none;
+    }
+    html:not([data-mobile-device="true"]) .mobile-notice {
+      display: none !important;
+    }
+    html[data-mobile-device="true"] #app {
+      display: none !important;
+    }
+    html[data-mobile-device="true"] .mobile-notice {
+      display: flex !important;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      min-height: 100%;
+      padding: 24px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #070b14;
+      color: #f1f5f9;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      html:not([data-mobile-device="false"]) #app {
+        display: none !important;
+      }
+      html:not([data-mobile-device="false"]) .mobile-notice {
+        display: flex !important;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        min-height: 100%;
+        padding: 24px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: #070b14;
+        color: #f1f5f9;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      var nav = window.navigator || {};
+      var ua = nav.userAgent || '';
+      var isMobile = false;
+
+      if (nav.userAgentData && nav.userAgentData.mobile === true) {
+        isMobile = true;
+      } else if (
+        !/WindowsWechat|MacWechat/i.test(ua) &&
+        /iPhone|iPod|Android|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini|webOS|HarmonyOS|OpenHarmony|ArkWeb|\bMobile\b/i.test(ua)
+      ) {
+        isMobile = true;
+      } else if (/Macintosh/i.test(ua) && (nav.maxTouchPoints || 0) > 1) {
+        isMobile = true;
+      } else if (typeof window.matchMedia === 'function') {
+        var coarsePrimary = window.matchMedia('(pointer: coarse)').matches;
+        var noHover = window.matchMedia('(hover: none)').matches;
+        var noFinePointer = !window.matchMedia('(any-pointer: fine)').matches;
+        if (coarsePrimary && (noHover || noFinePointer)) {
+          var isWindowsPC = /Windows NT/i.test(ua);
+          var shortestViewport = Math.min(
+            window.innerWidth || screen.width || 9999,
+            window.innerHeight || screen.height || 9999
+          );
+          if (!isWindowsPC || shortestViewport <= 768) {
+            isMobile = true;
+          }
+        }
+      }
+
+      document.documentElement.dataset.mobileDevice = isMobile ? 'true' : 'false';
+      if (isMobile) {
+        document.addEventListener('DOMContentLoaded', function () {
+          var notice = document.getElementById('mobile-notice');
+          if (notice) notice.removeAttribute('hidden');
+          var app = document.getElementById('app');
+          if (app) app.remove();
+        }, { once: true });
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-BGyP-geE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-FvOt9QDJ.css">
 </head>
 <body>
+  <main id="mobile-notice" class="mobile-notice" role="alert" hidden>
+    <h1>请使用电脑打开</h1>
+    <p>本项目仅适合在电脑上使用，请在电脑浏览器中打开此页面。</p>
+  </main>
   <div id="app">
     <canvas id="scene-canvas"></canvas>
 
@@ -101,13 +191,10 @@
           </select>
         </label>
         <label class="ctrl-row">
-          <span>比例尺 (1像素)</span>
+          <span>比例尺 / 成品规格</span>
           <select id="select-scale">
-            <option value="1.0">1.0 cm (成品高 32cm · 桌面迷你)</option>
-            <option value="1.5" selected>1.5 cm (成品高 48cm · 推荐120×90板)</option>
-            <option value="2.0">2.0 cm (成品高 64cm · 展柜大号)</option>
-            <option value="3.0">3.0 cm (成品高 96cm · 半身立牌)</option>
-            <option value="5.0">5.0 cm (成品高 160cm · 等身手办)</option>
+            <option value="1">1.0 cm/px (成品高 32cm · 小尺寸 80×60cm板)</option>
+            <option value="1.5" selected>1.5 cm/px (成品高 48cm · 标准款 120×90cm板)</option>
           </select>
         </label>
         <label class="ctrl-row">

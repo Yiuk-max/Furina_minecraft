@@ -162,7 +162,7 @@ export function detectSkinModelType(skinCanvas) {
   return opaqueCount < 10 ? 'alex' : 'steve';
 }
 
-export async function loadSkinImage(url = '/skin.png') {
+export async function loadSkinImage(url = './skin.png') {
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.src = url;
