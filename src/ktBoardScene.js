@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
-  PARTS,
-  getFaceRects,
-  createFaceCanvas,
+  getPartsConfig,
+  createBaseFaceCanvas,
   canvasToNearestTexture,
+  extractCraftReliefPieces,
 } from './skinData.js';
 
 function clamp01(v) {
@@ -20,10 +20,6 @@ function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
-/**
- * Determine whether an outer-layer pixel qualifies for Layer-3 double-stacked KT relief
- * (hair ornaments, bangs rim, sailor collar/bow, cuffs & boot trim) to create rich 3D depth.
- */
 function isLayer3AccentPixel(r, g, b, faceName, px, py, faceW, faceH, partId) {
   const rf = r / 255;
   const gf = g / 255;
@@ -33,27 +29,20 @@ function isLayer3AccentPixel(r, g, b, faceName, px, py, faceW, faceH, partId) {
   const lum = 0.299 * rf + 0.587 * gf + 0.114 * bf;
   const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
 
-  // Hair ornaments & bangs tips on Head
   if (partId === 'HEAD') {
     if (lum < 0.55 || sat > 0.38) return true;
     if (faceName === 'Front' && py >= 4 && py <= 6) return true;
     return false;
   }
-  // Collar, chest bow, belt trim on Body
   if (partId === 'BODY') {
     if (lum < 0.36 || sat > 0.55) return true;
     return false;
   }
-  // Cuffs, ribbons & boot rims on Arms / Legs
   if (lum < 0.32 || sat > 0.52) return true;
   if (py >= faceH - 3 && lum < 0.65) return true;
   return false;
 }
 
-/**
- * Build procedural micro-bevel bumpMap + edge AO canvas texture for a panel of (pw x ph) MC pixels,
- * giving matte-laminated KT board faces tactile pixel micro-relief and crisp corner bevels.
- */
 function createPanelBumpTexture(pw, ph) {
   const cell = 16;
   const c = document.createElement('canvas');
@@ -61,11 +50,9 @@ function createPanelBumpTexture(pw, ph) {
   c.height = ph * cell;
   const ctx = c.getContext('2d');
 
-  // Base height
   ctx.fillStyle = '#dcdcdc';
   ctx.fillRect(0, 0, c.width, c.height);
 
-  // Subtle pillow/bevel per MC pixel cell
   for (let y = 0; y < ph; y++) {
     for (let x = 0; x < pw; x++) {
       const gx = x * cell;
@@ -77,7 +64,6 @@ function createPanelBumpTexture(pw, ph) {
     }
   }
 
-  // Outer panel fold-crease bevel darkening along the perimeter
   ctx.strokeStyle = '#999999';
   ctx.lineWidth = 3;
   ctx.strokeRect(1.5, 1.5, c.width - 3, c.height - 3);
@@ -89,21 +75,15 @@ function createPanelBumpTexture(pw, ph) {
   return tex;
 }
 
-/**
- * Create a face color canvas with subtle fold-seam AO shading along panel edges
- * so 3D boxes look crisp and dimensional even on light colors.
- */
-function createShadedFaceCanvas(skinCanvas, innerRect, outerRect) {
-  const raw = createFaceCanvas(skinCanvas, innerRect, outerRect, true);
+function createShadedFaceCanvas(rawCanvas) {
   const scale = 8;
   const c = document.createElement('canvas');
-  c.width = innerRect.w * scale;
-  c.height = innerRect.h * scale;
+  c.width = rawCanvas.width * scale;
+  c.height = rawCanvas.height * scale;
   const ctx = c.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(raw, 0, 0, c.width, c.height);
+  ctx.drawImage(rawCanvas, 0, 0, c.width, c.height);
 
-  // Subtle edge AO vignette along folded seams
   const gradTop = ctx.createLinearGradient(0, 0, 0, scale * 0.7);
   gradTop.addColorStop(0, 'rgba(15, 23, 42, 0.16)');
   gradTop.addColorStop(1, 'rgba(15, 23, 42, 0)');
@@ -131,16 +111,8 @@ function createShadedFaceCanvas(skinCanvas, innerRect, outerRect) {
   return c;
 }
 
-/**
- * Build merged voxel-relief BufferGeometry for an outer-layer face.
- * Supports:
- *   - Layer 2 (base relief thickness = reliefThick, sits at z in [0, reliefThick])
- *   - Layer 3 (extra accent relief = accentThick, sits at z in [reliefThick, reliefThick + accentThick])
- */
-function buildOuterFaceReliefMeshes(skinCanvas, outerRect, faceW, faceH, reliefThick, accentThick, partId, faceName) {
-  const fc = createFaceCanvas(skinCanvas, outerRect, null, false);
-  const ctx = fc.getContext('2d');
-  const data = ctx.getImageData(0, 0, faceW, faceH).data;
+function buildCraftPieceReliefMeshes(piece, reliefThick, accentThick) {
+  const { faceW, faceH, partId, face: faceName, cells } = piece;
 
   const tempGeo = new THREE.BoxGeometry(1, 1, 1);
   const posAttr = tempGeo.attributes.position;
@@ -154,49 +126,41 @@ function buildOuterFaceReliefMeshes(skinCanvas, outerRect, faceW, faceH, reliefT
     const indices = [];
     let vertOffset = 0;
 
-    for (let py = 0; py < faceH; py++) {
-      for (let px = 0; px < faceW; px++) {
-        const i = (py * faceW + px) * 4;
-        const a = data[i + 3];
-        if (a < 20) continue;
+    for (const cell of cells) {
+      const px = cell.gx;
+      const py = cell.gy;
+      if (!filterFn(cell.r, cell.g, cell.b, px, py)) continue;
 
-        const rByte = data[i];
-        const gByte = data[i + 1];
-        const bByte = data[i + 2];
-        if (!filterFn(rByte, gByte, bByte, px, py)) continue;
+      const r = Math.pow(cell.r / 255, 2.2);
+      const g = Math.pow(cell.g / 255, 2.2);
+      const b = Math.pow(cell.b / 255, 2.2);
 
-        const r = Math.pow(rByte / 255, 2.2);
-        const g = Math.pow(gByte / 255, 2.2);
-        const b = Math.pow(bByte / 255, 2.2);
+      const cx = -faceW / 2 + px + 0.5;
+      const cy = faceH / 2 - py - 0.5;
+      const cz = zBase + layerThick / 2;
 
-        const cx = -faceW / 2 + px + 0.5;
-        const cy = faceH / 2 - py - 0.5;
-        const cz = zBase + layerThick / 2;
+      for (let v = 0; v < posAttr.count; v++) {
+        const vx = posAttr.getX(v) * expandXY + cx;
+        const vy = posAttr.getY(v) * expandXY + cy;
+        const vz = posAttr.getZ(v) * layerThick + cz;
+        const nx = normAttr.getX(v);
+        const ny = normAttr.getY(v);
+        const nz = normAttr.getZ(v);
 
-        for (let v = 0; v < posAttr.count; v++) {
-          const vx = posAttr.getX(v) * expandXY + cx;
-          const vy = posAttr.getY(v) * expandXY + cy;
-          const vz = posAttr.getZ(v) * layerThick + cz;
-          const nx = normAttr.getX(v);
-          const ny = normAttr.getY(v);
-          const nz = normAttr.getZ(v);
+        positions.push(vx, vy, vz);
+        normals.push(nx, ny, nz);
 
-          positions.push(vx, vy, vz);
-          normals.push(nx, ny, nz);
-
-          if (nz > 0.5) {
-            colors.push(r, g, b);
-          } else {
-            // Crisp snow-white KT foam core along cut vertical walls (slight tint for contrast)
-            colors.push(lerp(0.95, r, 0.16), lerp(0.96, g, 0.16), lerp(0.99, b, 0.16));
-          }
+        if (nz > 0.5) {
+          colors.push(r, g, b);
+        } else {
+          colors.push(lerp(0.95, r, 0.16), lerp(0.96, g, 0.16), lerp(0.99, b, 0.16));
         }
-
-        for (let k = 0; k < idxAttr.count; k++) {
-          indices.push(vertOffset + idxAttr.getX(k));
-        }
-        vertOffset += posAttr.count;
       }
+
+      for (let k = 0; k < idxAttr.count; k++) {
+        indices.push(vertOffset + idxAttr.getX(k));
+      }
+      vertOffset += posAttr.count;
     }
 
     if (vertOffset === 0) return null;
@@ -306,7 +270,7 @@ function createCuttingMatTexture() {
   return tex;
 }
 
-function createStandPlaqueTexture() {
+function createStandPlaqueTexture(text = 'MOON · KT 3D EDITION') {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 128;
@@ -317,9 +281,9 @@ function createStandPlaqueTexture() {
   ctx.lineWidth = 6;
   ctx.strokeRect(8, 8, c.width - 16, c.height - 16);
   ctx.fillStyle = '#e0f2fe';
-  ctx.font = 'bold 42px "Microsoft YaHei", sans-serif';
+  ctx.font = 'bold 38px "Microsoft YaHei", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('MOON · KT 3D EDITION', c.width / 2, 78);
+  ctx.fillText(text.slice(0, 22), c.width / 2, 78);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -329,10 +293,14 @@ export class KTBoardScene {
   constructor(canvas, skinCanvas, options = {}) {
     this.canvas = canvas;
     this.skinCanvas = skinCanvas;
+    this.modelType = options.modelType ?? 'alex';
+    this.plaqueText = options.plaqueText ?? 'MOON · KT 3D EDITION';
+    this.eyeProtectRect = options.eyeProtectRect ?? { x0: 1, y0: 4, x1: 6, y1: 7 };
+    this.minReliefPixels = options.minReliefPixels ?? 10;
     this.pxCm = options.pxCm ?? 1.5;
     this.boardThickMm = options.boardThickMm ?? 5;
-    this.outerMode = options.outerMode ?? 'relief'; // 'relief' | 'merged' | 'inner'
-    this.reliefDepth = options.reliefDepth ?? 'sculpted'; // 'sculpted' | 'standard'
+    this.outerMode = options.outerMode ?? 'relief';
+    this.reliefDepth = options.reliefDepth ?? 'sculpted';
     this.showGuides = options.showGuides ?? true;
     this.showTabs = options.showTabs ?? true;
     this.poseEnabled = options.poseEnabled ?? true;
@@ -355,7 +323,7 @@ export class KTBoardScene {
   _initRenderer() {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#080d1a');
-    this.scene.fog = new THREE.Fog('#080d1a', 150, 310);
+    this.scene.fog = new THREE.Fog('#080d1a', 160, 330);
 
     const w = this.canvas.clientWidth || window.innerWidth;
     const h = this.canvas.clientHeight || window.innerHeight;
@@ -390,10 +358,9 @@ export class KTBoardScene {
   }
 
   _initLightingAndMat() {
-    const hemi = new THREE.HemisphereLight('#e0f2fe', '#0f172a', 0.85);
+    const hemi = new THREE.HemisphereLight('#e0f2fe', '#0f172a', 0.88);
     this.scene.add(hemi);
 
-    // Broad workbench shadow light
     this.benchLight = new THREE.DirectionalLight('#fff8f0', 1.1);
     this.benchLight.position.set(36, 86, 48);
     this.benchLight.castShadow = true;
@@ -408,15 +375,14 @@ export class KTBoardScene {
     this.benchLight.shadow.bias = -0.0004;
     this.scene.add(this.benchLight);
 
-    // High-resolution close-up relief shadow light (creates crisp 3D drop shadows from every KT relief piece!)
-    this.sculptLight = new THREE.DirectionalLight('#ffffff', 1.15);
-    this.sculptLight.position.set(18, 34, 24);
+    this.sculptLight = new THREE.DirectionalLight('#ffffff', 1.18);
+    this.sculptLight.position.set(18, 34, 28);
     this.sculptLight.target.position.set(0, 16, 0);
     this.sculptLight.castShadow = true;
     this.sculptLight.shadow.mapSize.set(2048, 2048);
     this.sculptLight.shadow.camera.near = 4;
-    this.sculptLight.shadow.camera.far = 90;
-    const sd = 24;
+    this.sculptLight.shadow.camera.far = 110;
+    const sd = 28;
     this.sculptLight.shadow.camera.left = -sd;
     this.sculptLight.shadow.camera.right = sd;
     this.sculptLight.shadow.camera.top = sd;
@@ -426,17 +392,14 @@ export class KTBoardScene {
     this.scene.add(this.sculptLight);
     this.scene.add(this.sculptLight.target);
 
-    // Cool cyan rim light for sculpted edge separation
-    const rim = new THREE.DirectionalLight('#38bdf8', 0.85);
-    rim.position.set(-34, 32, -32);
-    this.scene.add(rim);
+    this.rimLight = new THREE.DirectionalLight('#38bdf8', 0.82);
+    this.rimLight.position.set(-34, 32, -32);
+    this.scene.add(this.rimLight);
 
-    // Warm under-rim kick light
-    const kick = new THREE.DirectionalLight('#f472b6', 0.35);
-    kick.position.set(26, 10, -28);
-    this.scene.add(kick);
+    this.kickLight = new THREE.DirectionalLight('#cbd5e1', 0.36);
+    this.kickLight.position.set(26, 10, -28);
+    this.scene.add(this.kickLight);
 
-    // Workbench cutting mat
     const matTex = createCuttingMatTexture();
     const matGeo = new THREE.PlaneGeometry(132, 98);
     const matMat = new THREE.MeshStandardMaterial({
@@ -451,11 +414,25 @@ export class KTBoardScene {
     this.scene.add(this.cuttingMat);
 
     const deskGeo = new THREE.BoxGeometry(142, 3, 108);
-    const deskMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
-    const desk = new THREE.Mesh(deskGeo, deskMat);
+    this.deskMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
+    const desk = new THREE.Mesh(deskGeo, this.deskMat);
     desk.position.y = -1.55;
     desk.receiveShadow = true;
     this.scene.add(desk);
+  }
+
+  setTheme(theme = 'blue') {
+    this.theme = theme === 'amber' ? 'amber' : 'blue';
+    const isAmber = this.theme === 'amber';
+    const bgHex = isAmber ? '#101113' : '#080d1a';
+    this.scene.background.set(bgHex);
+    if (this.scene.fog) this.scene.fog.color.set(bgHex);
+    if (this.rimLight) this.rimLight.color.set(isAmber ? '#dfe3e8' : '#38bdf8');
+    if (this.kickLight) this.kickLight.color.set(isAmber ? '#f2c79d' : '#cbd5e1');
+    if (this.deskMat) this.deskMat.color.set(isAmber ? '#141619' : '#0f172a');
+    if (this.cutterLaser) this.cutterLaser.material.color.set(isAmber ? '#e56a28' : '#38bdf8');
+    if (this.cutterLight) this.cutterLight.color.set(isAmber ? '#e56a28' : '#38bdf8');
+    if (this.airStageRing) this.airStageRing.material.color.set(isAmber ? '#e56a28' : '#38bdf8');
   }
 
   _buildCutterHead() {
@@ -495,6 +472,17 @@ export class KTBoardScene {
     }
     this.disposables = [];
     this.partRigMap.clear();
+  }
+
+  loadProject({ skinCanvas, modelType, plaqueText, pxCm, boardThickMm, eyeProtectRect, minReliefPixels }) {
+    if (skinCanvas) this.skinCanvas = skinCanvas;
+    if (modelType) this.modelType = modelType;
+    if (plaqueText) this.plaqueText = plaqueText;
+    if (pxCm !== undefined) this.pxCm = pxCm;
+    if (boardThickMm !== undefined) this.boardThickMm = boardThickMm;
+    if (eyeProtectRect) this.eyeProtectRect = eyeProtectRect;
+    if (minReliefPixels !== undefined) this.minReliefPixels = minReliefPixels;
+    this.rebuildModel();
   }
 
   rebuildModel() {
@@ -545,10 +533,10 @@ export class KTBoardScene {
     }
     this.modelRoot.add(this.outerFrameGroup);
 
-    // Sheet 2 tray
+    // Sheet 2 staging tray
     this.sheet2Group = new THREE.Group();
     const s2Tray = new THREE.Mesh(
-      new THREE.BoxGeometry(28, t * 0.85, 52),
+      new THREE.BoxGeometry(28, t * 0.85, 54),
       [foamMat, foamMat, scrapTopMat, backMat, foamMat, foamMat]
     );
     s2Tray.position.set(52, t * 0.425, 0);
@@ -557,11 +545,26 @@ export class KTBoardScene {
     this.disposables.push(s2Tray.geometry);
     this.modelRoot.add(this.sheet2Group);
 
-    // Custom Dual-Layer KT Display Pedestal (appears smoothly in Stage 5 under feet)
+    // Subtle airborne workbench ring (visible during Stage 5 mid-air 360 relief mounting!)
+    const ringGeo = new THREE.RingGeometry(24, 25.0, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: this.theme === 'amber' ? '#e56a28' : '#38bdf8',
+      transparent: true,
+      opacity: 0.28,
+      side: THREE.DoubleSide,
+    });
+    this.airStageRing = new THREE.Mesh(ringGeo, ringMat);
+    this.airStageRing.rotation.x = -Math.PI / 2;
+    this.airStageRing.position.y = 0.08;
+    this.airStageRing.visible = false;
+    this.modelRoot.add(this.airStageRing);
+    this.disposables.push(ringGeo, ringMat);
+
+    // Custom Dual-Layer KT Display Pedestal
     this.standGroup = new THREE.Group();
     const basePlinthMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.65, metalness: 0.12 });
     const baseTopMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.5, metalness: 0.15 });
-    const plaqueTex = createStandPlaqueTexture();
+    const plaqueTex = createStandPlaqueTexture(this.plaqueText);
     const plaqueMat = new THREE.MeshStandardMaterial({ map: plaqueTex, roughness: 0.4 });
     const plinth1 = new THREE.Mesh(new THREE.BoxGeometry(20, t * 1.4, 14), [foamMat, foamMat, baseTopMat, backMat, foamMat, foamMat]);
     plinth1.position.y = -t * 0.7;
@@ -579,14 +582,14 @@ export class KTBoardScene {
     this.disposables.push(plinth1.geometry, plinth2.geometry, plaque.geometry, basePlinthMat, baseTopMat, plaqueTex, plaqueMat);
     this.modelRoot.add(this.standGroup);
 
-    // Anatomical Joint Dowels (Neck, Left/Right Shoulder, Left/Right Hip pins)
+    // Anatomical Joint Dowels
     this.jointsGroup = new THREE.Group();
     const jointSpecs = [
-      { x: 0, y: 24, z: 0, rx: 0, rz: 0, r: 1.0, len: 2.8 },       // Neck dowel
-      { x: -4.0, y: 21, z: 0, rx: 0, rz: Math.PI / 2, r: 0.7, len: 2.2 }, // R shoulder dowel
-      { x: 4.0, y: 21, z: 0, rx: 0, rz: Math.PI / 2, r: 0.7, len: 2.2 },  // L shoulder dowel
-      { x: -2.0, y: 12, z: 0, rx: 0, rz: 0, r: 0.8, len: 2.4 },   // R hip dowel
-      { x: 2.0, y: 12, z: 0, rx: 0, rz: 0, r: 0.8, len: 2.4 },    // L hip dowel
+      { x: 0, y: 24, z: 0, rx: 0, rz: 0, r: 1.0, len: 2.8 },
+      { x: -4.0, y: 21, z: 0, rx: 0, rz: Math.PI / 2, r: 0.7, len: 2.2 },
+      { x: 4.0, y: 21, z: 0, rx: 0, rz: Math.PI / 2, r: 0.7, len: 2.2 },
+      { x: -2.0, y: 12, z: 0, rx: 0, rz: 0, r: 0.8, len: 2.4 },
+      { x: 2.0, y: 12, z: 0, rx: 0, rz: 0, r: 0.8, len: 2.4 },
     ];
     for (const js of jointSpecs) {
       const dm = new THREE.Mesh(new THREE.CylinderGeometry(js.r, js.r, js.len, 12), dowelMat);
@@ -598,10 +601,17 @@ export class KTBoardScene {
     }
     this.modelRoot.add(this.jointsGroup);
 
-    const mergeOuter = this.outerMode === 'merged';
     const reliefOuter = this.outerMode === 'relief';
+    const { parts, pieces: craftPieces, reliefMasks } = extractCraftReliefPieces(this.skinCanvas, {
+      modelType: this.modelType,
+      minPixels: this.minReliefPixels,
+      eyeProtectRect: this.eyeProtectRect,
+    });
+    this.currentParts = parts;
+    const pieceByKey = new Map(craftPieces.map(p => [`${p.partId}:${p.face}`, p]));
+    let traySlotIdx = 0;
 
-    for (const part of PARTS) {
+    for (const part of parts) {
       const { w, h, d } = part;
 
       const sheetFrontX = this.masterSheetOrigin.x + part.sheetPx.x + d + w / 2;
@@ -614,9 +624,6 @@ export class KTBoardScene {
       const netRoot = new THREE.Group();
       netRoot.rotation.x = -Math.PI / 2;
       partGroup.add(netRoot);
-
-      const innerRects = getFaceRects(part.inner.u, part.inner.v, w, h, d);
-      const outerRects = getFaceRects(part.outer.u, part.outer.v, w, h, d);
 
       const faceConfigs = {
         Front:  { fw: w, fh: h },
@@ -631,37 +638,41 @@ export class KTBoardScene {
       const reliefMeshes = [];
 
       for (const [fname, cfg] of Object.entries(faceConfigs)) {
-        const fc = createShadedFaceCanvas(
+        const baseRaw = createBaseFaceCanvas(
           this.skinCanvas,
-          innerRects[fname],
-          mergeOuter ? outerRects[fname] : null
+          part,
+          fname,
+          reliefMasks,
+          this.outerMode
         );
+        const fc = createShadedFaceCanvas(baseRaw);
         const bumpTex = createPanelBumpTexture(cfg.fw, cfg.fh);
         const panel = createKTPanel(cfg.fw, cfg.fh, t, fc, bumpTex, foamMat, backMat);
         this.disposables.push(panel.mesh.geometry, panel.tex, panel.frontMat, bumpTex);
 
         let reliefObj = null;
-        if (reliefOuter) {
-          const { layer2, layer3 } = buildOuterFaceReliefMeshes(
-            this.skinCanvas,
-            outerRects[fname],
-            cfg.fw,
-            cfg.fh,
+        const piece = pieceByKey.get(`${part.id}:${fname}`);
+        if (reliefOuter && piece) {
+          const { layer2, layer3 } = buildCraftPieceReliefMeshes(
+            piece,
             reliefThick,
-            accentThick,
-            part.id,
-            fname
+            accentThick
           );
           if (layer2) {
             this.disposables.push(layer2.geometry, layer2.material);
             if (layer3) this.disposables.push(layer3.geometry, layer3.material);
+            const col = traySlotIdx % 3;
+            const row = Math.floor(traySlotIdx / 3);
+            traySlotIdx++;
             reliefObj = {
+              faceName: fname,
+              isBackWave: fname === 'Back',
               layer2,
               layer3,
               sheetPos: new THREE.Vector3(
-                52 + (Math.random() - 0.5) * 14,
+                44.5 + col * 7.8,
                 t * 0.9,
-                (Math.random() - 0.5) * 38
+                -22 + row * 7.4
               ),
             };
             reliefMeshes.push(reliefObj);
@@ -673,6 +684,8 @@ export class KTBoardScene {
       netRoot.add(panels.Front.mesh);
       const attachRelief = (parentPivot, offsetX, offsetY, rObj) => {
         if (!rObj) return;
+        rObj.baseOffsetX = offsetX;
+        rObj.baseOffsetY = offsetY;
         rObj.layer2.position.set(offsetX, offsetY, 0);
         parentPivot.add(rObj.layer2);
         if (rObj.layer3) {
@@ -819,6 +832,7 @@ export class KTBoardScene {
         netRoot,
         sheetFrontPos: new THREE.Vector3(sheetFrontX, t, sheetFrontZ),
         splitFrontPos: new THREE.Vector3(part.splitPos.x, t, part.splitPos.z),
+        airShowcasePos: new THREE.Vector3(part.airPos.x, part.airPos.y, part.airPos.z),
         pivots: { pivotRight, pivotLeft, pivotBack, pivotTop, pivotBottom },
         tabPivots,
         guideGroup,
@@ -857,7 +871,7 @@ export class KTBoardScene {
       this._camTargetGoal = new THREE.Vector3(0, 0, 0);
       this._camPosGoal = new THREE.Vector3(0, 102, 12);
     } else if (mode === 'iso') {
-      this._camTargetGoal = new THREE.Vector3(0, 14, 0);
+      this._camTargetGoal = new THREE.Vector3(0, 15, 0);
       this._camPosGoal = new THREE.Vector3(34, 34, 42);
     } else if (mode === 'front') {
       this._camTargetGoal = new THREE.Vector3(0, 16, 0);
@@ -883,44 +897,75 @@ export class KTBoardScene {
     this._camPosGoal = wp.clone().add(new THREE.Vector3(14, 18, 22));
   }
 
+  /**
+   * 6-STAGE TIMELINE:
+   *   0.00 - 0.14 : Stage 1 - Master KT Sheet
+   *   0.14 - 0.28 : Stage 2 - Board Split into 6 work zones
+   *   0.28 - 0.44 : Stage 3 - Precision Cutting + Waste Peel + V-Groove highlight
+   *   0.44 - 0.60 : Stage 4 - 90° Box Origami Folding on Cutting Mat
+   *   0.60 - 0.85 : Stage 5 - AIRBORNE 360° RELIEF MOUNTING!
+   *                   0.60 - 0.66: All 6 folded boxes levitate upright into a 2x3 mid-air gallery
+   *                   0.66 - 0.72: Wave 1 (Front/Top/Side) relief pieces fly in & snap on in mid-air
+   *                   0.71 - 0.76: All 6 levitating boxes spin 180° to face their BACK toward viewer
+   *                   0.75 - 0.81: Wave 2 (Back) relief pieces fly in & snap onto the exposed BACK faces!
+   *                   0.81 - 0.85: All 6 boxes smoothly spin 180° -> 360° back to Front-facing
+   *   0.85 - 1.00 : Stage 6 - Final Assembly onto Custom KT Pedestal
+   */
   setProgress(p) {
     this.progress = clamp01(p);
     const t = this.boardThickUnits;
 
-    const splitT = smoothstep(0.16, 0.34, this.progress);
-    const weedT = smoothstep(0.45, 0.56, this.progress);
-    const foldT = smoothstep(0.56, 0.74, this.progress);
-    const relief2T = smoothstep(0.71, 0.80, this.progress);
-    const relief3T = smoothstep(0.77, 0.86, this.progress);
-    const asmT = smoothstep(0.79, 0.98, this.progress);
+    const splitT = smoothstep(0.14, 0.28, this.progress);
+    const weedT = smoothstep(0.36, 0.44, this.progress);
+    const foldT = smoothstep(0.44, 0.60, this.progress);
 
-    const frameOut = smoothstep(0.14, 0.24, this.progress);
+    // Stage 5: Airborne levitation & 360° front+back relief mounting
+    const airRiseT = smoothstep(0.60, 0.66, this.progress);
+    const waveFront2T = smoothstep(0.65, 0.70, this.progress);
+    const waveFront3T = smoothstep(0.68, 0.725, this.progress);
+    const spinToBackT = smoothstep(0.71, 0.76, this.progress);
+    const waveBack2T = smoothstep(0.75, 0.80, this.progress);
+    const waveBack3T = smoothstep(0.78, 0.825, this.progress);
+    const spinToFrontT = smoothstep(0.81, 0.855, this.progress);
+
+    // Stage 6: Final assembly
+    const asmT = smoothstep(0.855, 0.985, this.progress);
+
+    const frameOut = smoothstep(0.12, 0.22, this.progress);
     this.outerFrameGroup.visible = frameOut < 0.99;
     this.outerFrameGroup.position.y = frameOut * 10;
     this.outerFrameGroup.scale.setScalar(1 + frameOut * 0.08);
 
-    const s2Vis = this.outerMode === 'relief' && this.progress < 0.88;
+    const s2Vis = this.outerMode === 'relief' && this.progress < 0.80;
     this.sheet2Group.visible = s2Vis;
     if (s2Vis) {
-      const s2Out = smoothstep(0.78, 0.88, this.progress);
-      this.sheet2Group.position.x = s2Out * 28;
+      const s2Out = smoothstep(0.64, 0.76, this.progress);
+      this.sheet2Group.position.x = s2Out * 30;
     }
 
-    // Stand plinth & joint dowels appear smoothly in Stage 5
-    const standFade = smoothstep(0.82, 0.98, this.progress);
+    // Glowing airborne showcase ring on cutting mat during Stage 5
+    const airPresence = airRiseT * (1 - asmT);
+    this.airStageRing.visible = airPresence > 0.02;
+    if (this.airStageRing.visible) {
+      this.airStageRing.material.opacity = airPresence * 0.28;
+      this.airStageRing.scale.setScalar(lerp(0.65, 1.0, airPresence));
+    }
+
+    // Stand pedestal & joint dowels appear in Stage 6
+    const standFade = smoothstep(0.86, 0.98, this.progress);
     this.standGroup.visible = standFade > 0.02;
     this.standGroup.position.y = (1 - standFade) * -4.0;
     this.standGroup.scale.setScalar(lerp(0.7, 1.0, standFade));
 
-    const jointsFade = smoothstep(0.84, 0.96, this.progress);
+    const jointsFade = smoothstep(0.88, 0.97, this.progress);
     this.jointsGroup.visible = jointsFade > 0.05 && (this.explodeEnabled || jointsFade < 0.98);
     this.jointsGroup.scale.setScalar(jointsFade);
 
-    // Animated cutter head
-    if (this.progress >= 0.34 && this.progress <= 0.49) {
+    // Animated cutter head during Stage 3 (0.28 - 0.39)
+    if (this.progress >= 0.28 && this.progress <= 0.39) {
       this.cutterGroup.visible = true;
-      const partIds = PARTS.map(pt => pt.id);
-      const localCut = clamp01((this.progress - 0.34) / 0.14);
+      const partIds = this.currentParts.map(pt => pt.id);
+      const localCut = clamp01((this.progress - 0.28) / 0.11);
       const idxF = localCut * partIds.length;
       const idx = Math.min(partIds.length - 1, Math.floor(idxF));
       const sub = idxF - idx;
@@ -942,7 +987,7 @@ export class KTBoardScene {
       this.cutterGroup.visible = false;
     }
 
-    const vGlow = Math.sin(clamp01((this.progress - 0.50) / 0.08) * Math.PI);
+    const vGlow = Math.sin(clamp01((this.progress - 0.39) / 0.06) * Math.PI);
     this.foldLineMat.color.setRGB(
       lerp(0.23, 0.25, vGlow),
       lerp(0.51, 0.95, vGlow),
@@ -973,6 +1018,7 @@ export class KTBoardScene {
         }
       }
 
+      // Origami box folding (Stage 4)
       const fTabs = smoothstep(0.00, 0.28, foldT);
       const fSides = smoothstep(0.10, 0.60, foldT);
       const fBack = smoothstep(0.40, 0.80, foldT);
@@ -989,56 +1035,80 @@ export class KTBoardScene {
         else tb.tp.rotation.y = tb.sign * fTabs * (Math.PI / 2);
       }
 
-      // Layer 2 & Layer 3 relief mounting
+      // Airborne 2-Wave Relief Mounting (Front/Top/Side first, then Back while spun 180° in mid-air!)
       for (const holder of rig.sheet2Placeholders) {
-        const showL2 = relief2T > 0.30;
-        holder.clone.visible = relief2T < 0.55;
+        const isBack = holder.targetObj.isBackWave;
+        const w2 = isBack ? waveBack2T : waveFront2T;
+        const w3 = isBack ? waveBack3T : waveFront3T;
+
+        const showL2 = w2 > 0.02;
+        holder.clone.visible = w2 < 0.35;
         holder.targetObj.layer2.visible = showL2;
         if (showL2) {
-          const pop2 = smoothstep(0.30, 1.0, relief2T);
-          holder.targetObj.layer2.position.z = (1 - pop2) * 7.5;
-          holder.targetObj.layer2.scale.setScalar(lerp(0.65, 1.0, pop2));
+          const flyDist = (1 - w2) * 14.0;
+          const arcY = Math.sin(w2 * Math.PI) * 2.2;
+          holder.targetObj.layer2.position.set(
+            holder.targetObj.baseOffsetX,
+            holder.targetObj.baseOffsetY + arcY,
+            flyDist
+          );
+          holder.targetObj.layer2.scale.setScalar(lerp(0.65, 1.0, w2));
         }
+
         if (holder.targetObj.layer3) {
-          const showL3 = relief3T > 0.25;
+          const showL3 = w3 > 0.02;
           holder.targetObj.layer3.visible = showL3;
           if (showL3) {
-            const pop3 = smoothstep(0.25, 1.0, relief3T);
-            holder.targetObj.layer3.position.z = (1 - pop3) * 8.5;
-            holder.targetObj.layer3.scale.setScalar(lerp(0.6, 1.0, pop3));
+            const flyDist3 = (1 - w3) * 12.0;
+            holder.targetObj.layer3.position.set(
+              holder.targetObj.baseOffsetX,
+              holder.targetObj.baseOffsetY,
+              flyDist3
+            );
+            holder.targetObj.layer3.scale.setScalar(lerp(0.6, 1.0, w3));
           }
         }
       }
 
+      // Position interpolation: Sheet -> Split -> Airborne Gallery -> Final Assembled Character
       const flatX = lerp(rig.sheetFrontPos.x, rig.splitFrontPos.x, splitT);
       const flatZ = lerp(rig.sheetFrontPos.z, rig.splitFrontPos.z, splitT);
       const flatY = Math.max(t, d * Math.sin(Math.max(fSides, fLids) * (Math.PI / 2)));
 
-      // Add subtle physical joint gap (0.28 px) between limbs and torso so sculpted joints read cleanly
-      const jointGapX = partId === 'R_ARM' ? -0.35 : partId === 'L_ARM' ? 0.35 : partId === 'R_LEG' ? -0.15 : partId === 'L_LEG' ? 0.15 : 0;
-      const jointGapY = partId === 'HEAD' ? 0.25 : (partId === 'BODY' || partId === 'R_ARM' || partId === 'L_ARM') ? 0.12 : 0;
+      const airX = lerp(flatX, rig.airShowcasePos.x, airRiseT);
+      const airY = lerp(flatY, rig.airShowcasePos.y, airRiseT);
+      const airZ = lerp(flatZ, rig.airShowcasePos.z, airRiseT);
+
+      const jointGapX = partId === 'R_ARM' ? -0.08 : partId === 'L_ARM' ? 0.08 : partId === 'R_LEG' ? -0.04 : partId === 'L_LEG' ? 0.04 : 0;
+      const jointGapY = partId === 'HEAD' ? 0.08 : (partId === 'BODY' || partId === 'R_ARM' || partId === 'L_ARM') ? 0.05 : 0;
 
       const targetAsmX = (part.asmPos.x + jointGapX) * explodeScale;
       const targetAsmY = part.asmPos.y + jointGapY + (explodeScale - 1) * (partId === 'HEAD' ? 10 : partId === 'BODY' ? 4 : 0);
       const targetAsmZ = part.asmPos.z;
 
-      const liftArc = Math.sin(asmT * Math.PI) * 5.5;
       partGroup.position.set(
-        lerp(flatX, targetAsmX, asmT),
-        lerp(flatY, targetAsmY, asmT) + liftArc,
-        lerp(flatZ, targetAsmZ, asmT)
+        lerp(airX, targetAsmX, asmT),
+        lerp(airY, targetAsmY, asmT),
+        lerp(airZ, targetAsmZ, asmT)
       );
 
-      netRoot.rotation.x = lerp(-Math.PI / 2, 0, asmT);
-      netRoot.position.z = lerp(0, d / 2, asmT);
+      // Stand upright & center on true 3D geometric center as soon as boxes rise into Stage 5!
+      netRoot.rotation.x = lerp(-Math.PI / 2, 0, airRiseT);
+      netRoot.position.z = lerp(0, d / 2, airRiseT);
 
-      // Subtle sculpted natural stance when assembled (arms splayed slightly outward, natural silhouette)
-      if (!this.poseEnabled) {
-        const stance = smoothstep(0.90, 1.0, asmT);
-        if (partId === 'R_ARM') partGroup.rotation.set(0.05 * stance, 0, -0.09 * stance);
-        else if (partId === 'L_ARM') partGroup.rotation.set(-0.04 * stance, 0, 0.09 * stance);
-        else if (partId === 'HEAD') partGroup.rotation.set(0.03 * stance, -0.08 * stance, 0);
+      // 360° Airborne spin (0 -> 180° for Back relief mounting -> 360° back to Front!)
+      const airSpinY = (spinToBackT * Math.PI) + (spinToFrontT * Math.PI);
+
+      if (asmT < 0.05) {
+        partGroup.rotation.set(0, airSpinY, 0);
+      } else if (!this.poseEnabled) {
+        const stance = smoothstep(0.85, 1.0, asmT);
+        if (partId === 'R_ARM') partGroup.rotation.set(0.04 * stance, 0, -0.06 * stance);
+        else if (partId === 'L_ARM') partGroup.rotation.set(-0.04 * stance, 0, 0.06 * stance);
+        else if (partId === 'HEAD') partGroup.rotation.set(0.02 * stance, -0.07 * stance, 0);
         else partGroup.rotation.set(0, 0, 0);
+      } else {
+        partGroup.rotation.set(0, lerp(airSpinY, Math.PI * 2, asmT), 0);
       }
       partIndex++;
     }
@@ -1050,23 +1120,26 @@ export class KTBoardScene {
     if (this.cameraMode === 'auto') {
       const p = this.progress;
       let goalPos, goalTarget;
-      if (p < 0.18) {
+      if (p < 0.16) {
         goalTarget = new THREE.Vector3(0, 0, 0);
         goalPos = new THREE.Vector3(0, 78, 52);
-      } else if (p < 0.56) {
+      } else if (p < 0.44) {
         goalTarget = new THREE.Vector3(0, 1, 0);
         goalPos = new THREE.Vector3(0, 74, 58);
-      } else if (p < 0.78) {
+      } else if (p < 0.60) {
         goalTarget = new THREE.Vector3(0, 3, 2);
-        goalPos = new THREE.Vector3(24, 46, 58);
+        goalPos = new THREE.Vector3(22, 46, 56);
+      } else if (p < 0.855) {
+        // Stage 5 Airborne 360° Mounting: frame all 6 hovering boxes head-on with slight elevation!
+        goalTarget = new THREE.Vector3(0, 17, 1);
+        goalPos = new THREE.Vector3(4, 23, 56);
       } else {
-        const a = smoothstep(0.78, 1.0, p);
-        // Three-quarter sculpted showcase angle so depth & shadows pop immediately!
-        goalTarget = new THREE.Vector3(0, lerp(4, 16, a), 0);
-        goalPos = new THREE.Vector3(lerp(24, 24, a), lerp(44, 26, a), lerp(58, 38, a));
+        const a = smoothstep(0.855, 1.0, p);
+        goalTarget = new THREE.Vector3(0, lerp(17, 16, a), 0);
+        goalPos = new THREE.Vector3(lerp(4, 24, a), lerp(23, 26, a), lerp(56, 38, a));
       }
-      this.camera.position.lerp(goalPos, 1 - Math.exp(-3.5 * dt));
-      this.controls.target.lerp(goalTarget, 1 - Math.exp(-3.5 * dt));
+      this.camera.position.lerp(goalPos, 1 - Math.exp(-3.8 * dt));
+      this.controls.target.lerp(goalTarget, 1 - Math.exp(-3.8 * dt));
     } else if (this._camPosGoal && this._camTargetGoal) {
       this.camera.position.lerp(this._camPosGoal, 1 - Math.exp(-5 * dt));
       this.controls.target.lerp(this._camTargetGoal, 1 - Math.exp(-5 * dt));
@@ -1082,19 +1155,29 @@ export class KTBoardScene {
     const dt = Math.min(0.05, this.clock.getDelta());
     const elapsed = this.clock.elapsedTime;
 
-    if (this.poseEnabled && this.progress > 0.94) {
-      const w = smoothstep(0.94, 1.0, this.progress);
+    // Gentle hover bob during Stage 5 airborne mounting
+    if (this.progress > 0.63 && this.progress < 0.85) {
+      const hoverAmp = Math.sin(clamp01((this.progress - 0.63) / 0.22) * Math.PI) * 0.35;
+      let idx = 0;
+      for (const rig of this.partRigMap.values()) {
+        rig.partGroup.position.y = rig.airShowcasePos.y + Math.sin(elapsed * 2.4 + idx * 0.9) * hoverAmp;
+        idx++;
+      }
+    }
+
+    if (this.poseEnabled && this.progress > 0.95) {
+      const w = smoothstep(0.95, 1.0, this.progress);
       const sway = Math.sin(elapsed * 1.9);
       const rArm = this.partRigMap.get('R_ARM')?.partGroup;
       const lArm = this.partRigMap.get('L_ARM')?.partGroup;
       const rLeg = this.partRigMap.get('R_LEG')?.partGroup;
       const lLeg = this.partRigMap.get('L_LEG')?.partGroup;
       const head = this.partRigMap.get('HEAD')?.partGroup;
-      if (rArm) rArm.rotation.set(sway * 0.22 * w, 0, -0.09 * w);
-      if (lArm) lArm.rotation.set(-sway * 0.22 * w, 0, 0.09 * w);
+      if (rArm) rArm.rotation.set(sway * 0.22 * w, 0, -0.07 * w);
+      if (lArm) lArm.rotation.set(-sway * 0.22 * w, 0, 0.07 * w);
       if (rLeg) rLeg.rotation.set(-sway * 0.16 * w, 0, 0);
       if (lLeg) lLeg.rotation.set(sway * 0.16 * w, 0, 0);
-      if (head) head.rotation.set(0.03 * w, Math.sin(elapsed * 0.9) * 0.15 * w, 0);
+      if (head) head.rotation.set(0.02 * w, Math.sin(elapsed * 0.9) * 0.15 * w, 0);
     }
 
     this._updateAutoCamera(dt);

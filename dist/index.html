@@ -4,53 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
-  <script type="module" crossorigin src="/assets/index-B6pjMcn9.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BvruAS9W.css">
+  <script type="module" crossorigin src="/assets/index-CRkfw3MC.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DXyoPbmn.css">
 </head>
 <body>
   <div id="app">
     <canvas id="scene-canvas"></canvas>
 
-    <!-- Top Header & 5-Stage Stepper -->
+    <!-- Top Header & 6-Stage Stepper -->
     <header class="hud-top">
       <div class="brand">
         <div class="brand-badge">KT·3D</div>
         <div>
-          <h1>Minecraft 定制 KT板 3D 复刻工作室</h1>
-          <p class="brand-sub">Alex 纤细模型 (64×64) · 从拆分、裁剪、V槽折叠到总装全流程演示</p>
+          <h1 id="project-title-heading">Minecraft 定制 KT板 3D 复刻工作室</h1>
+          <p class="brand-sub" id="project-subtitle">Alex 3px 纤细模型 · 拆分 / 裁剪 / 折叠 / 空中360°正背贴片 / 总装</p>
         </div>
       </div>
 
       <nav class="stage-stepper" id="stage-stepper">
-        <button class="stage-btn active" data-stage="0" data-progress="0.06">
-          <span class="stage-num">1</span>
+        <button class="stage-btn active" data-stage="0" data-progress="0.05">
+          <span class="stage-num">01</span>
           <span class="stage-label">整板原图</span>
         </button>
         <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="1" data-progress="0.28">
-          <span class="stage-num">2</span>
+        <button class="stage-btn" data-stage="1" data-progress="0.22">
+          <span class="stage-num">02</span>
           <span class="stage-label">板材拆分</span>
         </button>
         <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="2" data-progress="0.50">
-          <span class="stage-num">3</span>
+        <button class="stage-btn" data-stage="2" data-progress="0.38">
+          <span class="stage-num">03</span>
           <span class="stage-label">裁剪去废</span>
         </button>
         <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="3" data-progress="0.74">
-          <span class="stage-num">4</span>
+        <button class="stage-btn" data-stage="3" data-progress="0.56">
+          <span class="stage-num">04</span>
           <span class="stage-label">折叠成盒</span>
         </button>
         <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="4" data-progress="1.00">
-          <span class="stage-num">5</span>
+        <button class="stage-btn" data-stage="4" data-progress="0.775">
+          <span class="stage-num">05</span>
+          <span class="stage-label">空中贴片</span>
+        </button>
+        <div class="stage-sep"></div>
+        <button class="stage-btn" data-stage="5" data-progress="1.00">
+          <span class="stage-num">06</span>
           <span class="stage-label">总装成品</span>
         </button>
       </nav>
 
       <div class="top-actions">
-        <button id="btn-blueprint-modal" class="btn-primary">
-          📐 工程制图 &amp; 导出图纸
+        <button id="btn-theme-toggle" class="btn-icon" title="切换配色主题 (科技蓝 / 工业橙)" aria-label="切换配色主题">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"/>
+            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button id="btn-ai-modal" class="btn-secondary btn-with-icon">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/>
+            <path d="M4 7.5 12 12l8-4.5"/>
+            <path d="M12 12v9"/>
+          </svg>
+          <span>换肤 / 流水线导入</span>
+        </button>
+        <button id="btn-blueprint-modal" class="btn-primary btn-with-icon">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18"/>
+            <path d="M9 10v10"/>
+          </svg>
+          <span>工程制图与导出</span>
         </button>
       </div>
     </header>
@@ -62,13 +86,20 @@
         <div class="stage-card" id="stage-info-card">
           <div class="stage-card-title" id="stage-title">1. 整版定制 KT 图案板</div>
           <div class="stage-card-desc" id="stage-desc">
-            120×90 cm 标准 5mm KT板整版喷绘，包含 6 大主体展开图及外层立体浮雕贴片。
+            120×90 cm 标准 5mm KT板主盒展开图 + 右侧精简立体浮雕贴片托盘。
           </div>
         </div>
       </div>
 
       <div class="panel-section">
         <div class="panel-title">现实制作参数设定</div>
+        <label class="ctrl-row">
+          <span>模型骨架类型</span>
+          <select id="select-model-type">
+            <option value="alex" selected>Alex 纤细臂 (3px 臂宽)</option>
+            <option value="steve">Steve 标准臂 (4px 臂宽)</option>
+          </select>
+        </label>
         <label class="ctrl-row">
           <span>比例尺 (1像素)</span>
           <select id="select-scale">
@@ -95,6 +126,13 @@
             <option value="inner">仅显示内层主体</option>
           </select>
         </label>
+        <label class="ctrl-row">
+          <span>立体叠层质感</span>
+          <select id="select-relief-depth">
+            <option value="sculpted" selected>三层加强叠贴 (发饰/领结二次加厚)</option>
+            <option value="standard">标准双层浮雕 (单层5mm贴片)</option>
+          </select>
+        </label>
       </div>
 
       <div class="panel-section">
@@ -102,7 +140,7 @@
         <div class="toggle-grid">
           <label class="chk-row"><input type="checkbox" id="chk-guides" checked /> 刀模裁切线 &amp; V槽折痕</label>
           <label class="chk-row"><input type="checkbox" id="chk-tabs" checked /> 内折粘合舌边</label>
-          <label class="chk-row"><input type="checkbox" id="chk-pose" /> 成品微动态/关节展示</label>
+          <label class="chk-row"><input type="checkbox" id="chk-pose" checked /> 成品微动态/关节展示</label>
           <label class="chk-row"><input type="checkbox" id="chk-explode" /> 成品爆炸分解间距</label>
         </div>
       </div>
@@ -116,21 +154,30 @@
     <!-- Right Quick Stats / Texture Preview -->
     <aside class="hud-right">
       <div class="panel-section">
-        <div class="panel-title">原图纹理与规格</div>
+        <div class="panel-title">当前皮肤与规格</div>
         <div class="skin-preview-wrap">
           <canvas id="skin-preview-canvas" width="128" height="128"></canvas>
           <div class="skin-meta">
-            <div>模型：<strong>Alex (3px 纤细臂)</strong></div>
+            <div>骨架：<strong id="stat-model">Alex (3px)</strong></div>
             <div>总高：<strong id="stat-height">48.0 cm</strong></div>
             <div>板厚：<strong id="stat-thick">5 mm</strong></div>
-            <div>浮雕件：<strong id="stat-islands">63 块</strong></div>
+            <div>浮雕件：<strong id="stat-islands">19 块 (精简)</strong></div>
           </div>
         </div>
+        <button id="btn-quick-upload" class="btn-upload-mini btn-with-icon">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15V4"/>
+            <path d="m7 9 5-5 5 5"/>
+            <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+          </svg>
+          <span>上传 .ktpack.json / 新皮肤</span>
+        </button>
+        <input id="quick-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
       </div>
       <div class="panel-section">
         <div class="panel-title">视角快捷切换</div>
         <div class="cam-btns">
-          <button class="btn-chip" data-cam="auto">自动跟随</button>
+          <button class="btn-chip active" data-cam="auto">自动跟随</button>
           <button class="btn-chip" data-cam="top">俯视排版</button>
           <button class="btn-chip" data-cam="iso">45° 立体</button>
           <button class="btn-chip" data-cam="front">正面成品</button>
@@ -141,16 +188,31 @@
 
     <!-- Bottom Playback Timeline -->
     <footer class="hud-bottom">
-      <button id="btn-play" class="btn-play" title="播放 / 暂停">▶ 演示全流程</button>
-      <button id="btn-reset" class="btn-icon" title="回到起点">⏮</button>
+      <button id="btn-play" class="btn-play btn-with-icon" title="播放 / 暂停">
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="ico ico-pause hidden" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
+          <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span id="btn-play-label">演示全流程</span>
+      </button>
+      <button id="btn-reset" class="btn-icon" title="回到起点" aria-label="回到起点">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 5v14"/>
+          <polygon points="19,5 9,12 19,19" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
       <div class="timeline-wrap">
         <input id="timeline-slider" type="range" min="0" max="1000" value="0" />
         <div class="timeline-ticks">
           <span>0% 整板</span>
-          <span>20% 拆分</span>
-          <span>42% 裁剪</span>
-          <span>65% 折叠</span>
-          <span>86% 贴片总装</span>
+          <span>14% 拆分</span>
+          <span>28% 裁剪</span>
+          <span>44% 折叠</span>
+          <span>60% 空中贴片(正/背)</span>
+          <span>85% 总装</span>
           <span>100% 完成</span>
         </div>
       </div>
@@ -167,16 +229,29 @@
       <div class="modal-card">
         <div class="modal-header">
           <div>
-            <h2>KT板 1:1 工程制图与印刷刀模导出</h2>
+            <h2>KT板 1:1 工程制图与纯净印刷图导出</h2>
             <p id="modal-spec-sub">当前比例 1px = 1.5 cm · 成品高 48.0 cm · 板厚 5 mm</p>
           </div>
-          <button id="btn-close-modal" class="btn-close">✕</button>
+          <button id="btn-close-modal" class="btn-close" aria-label="关闭窗口">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
         </div>
         <div class="modal-tabs">
-          <button class="tab-btn active" data-sheet="main">Sheet 1 主盒体展开刀模图</button>
-          <button class="tab-btn" data-sheet="outer">Sheet 2 外层立体浮雕贴片</button>
-          <button class="tab-btn" data-sheet="merged">一体平印简化版 (单张)</button>
-          <button class="tab-btn" data-sheet="bom">尺寸与加工BOM清单</button>
+          <button class="tab-btn active btn-with-icon" data-sheet="combined">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 9V4h12v5"/>
+              <rect x="4" y="9" width="16" height="8" rx="1.5"/>
+              <path d="M7 17h10v3H7z"/>
+            </svg>
+            <span>纯净可打印合版 (图案无线)</span>
+          </button>
+          <button class="tab-btn" data-sheet="main">Sheet 1 主盒纯净版</button>
+          <button class="tab-btn" data-sheet="outer">Sheet 2 浮雕纯净版</button>
+          <button class="tab-btn" data-sheet="cad">刀模参考图 (含红蓝线)</button>
+          <button class="tab-btn" data-sheet="bom">尺寸与防干涉BOM清单</button>
         </div>
         <div class="modal-body">
           <div class="sheet-preview-box" id="sheet-preview-box">
@@ -186,13 +261,136 @@
         </div>
         <div class="modal-footer">
           <div class="legend-inline">
-            <span class="dot red"></span>红实线：全穿裁切
-            <span class="dot blue"></span>蓝虚线：背面45°开V槽向后折90°
-            <span class="dot gray"></span>灰舌边：内折热熔胶粘合边
+            <span class="dot blue"></span>纯净印刷版：图案零覆盖线，蓝刻度与标注均在白色裁剪区
+            <span class="dot gray"></span>灰舌边：内折涂胶粘合
           </div>
           <div class="export-actions">
-            <button id="btn-dl-png" class="btn-secondary">⬇ 下载高清 PNG 印刷图</button>
-            <button id="btn-dl-svg" class="btn-primary">⬇ 下载 1:1 矢量 SVG 刀模</button>
+            <button id="btn-dl-png" class="btn-secondary btn-with-icon">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M4 18v2h16v-2"/>
+              </svg>
+              <span>下载高清 PNG 可打印图</span>
+            </button>
+            <button id="btn-dl-svg" class="btn-primary btn-with-icon">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M4 18v2h16v-2"/>
+              </svg>
+              <span>下载 1:1 矢量 SVG 可打印图</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Standardized Skin Pipeline & Import Modal -->
+    <div class="modal-backdrop hidden" id="ai-modal">
+      <div class="modal-card modal-ai-card">
+        <div class="modal-header">
+          <div>
+            <h2>皮肤图片 → 标准化处理流水线 → 新角色 3D 动画与工程图</h2>
+            <p>复制提示词交给任意 AI Agent 处理皮肤，再将输出的 <code>.ktpack.json</code> 或皮肤 <code>.png</code> 拖入即可生效</p>
+          </div>
+          <button id="btn-close-ai-modal" class="btn-close" aria-label="关闭窗口">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="ai-tab-btn active btn-with-icon" data-aitab="upload">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15V4"/>
+              <path d="m7 9 5-5 5 5"/>
+              <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+            </svg>
+            <span>上传交付包 / 皮肤原图</span>
+          </button>
+          <button class="ai-tab-btn btn-with-icon" data-aitab="prompt">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+            </svg>
+            <span>复制 Agent 标准化提示词</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Upload Panel -->
+          <div id="ai-panel-upload">
+            <div class="workflow-steps-bar">
+              <div class="wf-step"><span>01</span>复制标准提示词 + 新皮肤发给 Agent</div>
+              <svg class="wf-arrow-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              <div class="wf-step"><span>02</span>清洗皮肤、判定骨架并生成 <code>.ktpack.json</code></div>
+              <svg class="wf-arrow-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              <div class="wf-step"><span>03</span>拖入下方即刻生成 3D 动画与 1:1 工程图</div>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-icon">
+                <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/>
+                  <path d="M4 7.5 12 12l8-4.5"/>
+                  <path d="M12 12v9"/>
+                </svg>
+              </div>
+              <div class="dropzone-title">拖拽 <code>.ktpack.json</code> 交付包 或 任意 Minecraft 皮肤 <code>.png</code> 到此处</div>
+              <div class="dropzone-sub">自动识别 Steve (4px) / Alex (3px) · 自动兼容 64×64 / 64×32 / 128×128 · 自动剔除内侧接触件</div>
+              <button id="btn-pick-file" class="btn-primary btn-with-icon" style="margin-top:14px;">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+                </svg>
+                <span>选择本地文件导入</span>
+              </button>
+              <input id="modal-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
+            </div>
+
+            <div class="import-status" id="import-status">
+              <div><strong>当前已加载项目：</strong><span id="loaded-project-name">MOON (默认皮肤)</span></div>
+              <div id="loaded-project-notes" class="import-notes">
+                骨架：Alex 3px纤细臂 · 内侧接触面零浮雕防干涉 · 共 19 块整体加厚立体件
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Panel -->
+          <div id="ai-panel-prompt" class="hidden">
+            <div class="prompt-toolbar">
+              <div class="prompt-hint">将下方整段提示词复制并连同你的 Minecraft 皮肤图片发给任意 AI Agent，即可输出本工具可直接导入的标准 <code>.ktpack.json</code> 文件：</div>
+              <button id="btn-copy-prompt" class="btn-primary btn-with-icon">
+                <svg class="ico ico-copy" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+                </svg>
+                <svg class="ico ico-check hidden" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7"/>
+                </svg>
+                <span id="btn-copy-label">复制完整提示词</span>
+              </button>
+            </div>
+            <textarea id="agent-prompt-text" class="prompt-textarea" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="legend-inline">
+            协议规范：<code>kt-skin-package/v1</code> · CLI 批量脚本：<code>python scripts/kt_pipeline.py &lt;skin.png&gt;</code>
+          </div>
+          <div class="export-actions">
+            <button id="btn-export-ktpack" class="btn-secondary btn-with-icon">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M4 18v2h16v-2"/>
+              </svg>
+              <span>导出当前 .ktpack.json</span>
+            </button>
+            <button id="btn-ai-done" class="btn-primary">完成并返回视图</button>
           </div>
         </div>
       </div>
