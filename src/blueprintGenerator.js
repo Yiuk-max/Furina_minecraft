@@ -60,7 +60,8 @@ export function blueprint(state, derived, mode) {
 
 export function drawSheet(canvas, sheet) {
   const {width,height,layers,tiles,tile}=sheet;
-  const k = Math.min(5,4096/Math.max(width,height));
+  // Whole display pixels per cell keep the grid and pixel fills coincident.
+  const k = Math.max(1, Math.floor(tile * Math.min(5,4096/Math.max(width,height)))) / tile;
   canvas.width=Math.round(width*k);
   canvas.height=Math.round(height*k);
   const ctx=canvas.getContext('2d');

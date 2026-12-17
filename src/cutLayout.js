@@ -71,7 +71,10 @@ function oriented(part, turns) {
     const [l,t] = rotate([x,y]), [r,b] = rotate([X,Y]);
     return [Math.min(l,r),Math.min(t,b),Math.max(l,r),Math.max(t,b)];
   }
-  return {id:part.id, turns, width:turns%2 ? height : width, height:turns%2 ? width : height,
+  // The bounding box may start at an 8 mm tab. Snap the artwork, not the
+  // outside of that tab. Rotating the anchor also handles the 90°/270° cases.
+  const [anchorX, anchorY] = rotate([0, part.d ? 8 : 0]);
+  return {id:part.id, turns, anchorX, anchorY, width:turns%2 ? height : width, height:turns%2 ? width : height,
     rects:shape.rects.map(rect), cuts:shape.cuts.map(path => path.map(rotate)),
     folds:shape.folds.map(path => path.map(rotate)),
     pixels:part.pixels.map(([x,y,color]) => {
@@ -81,14 +84,8 @@ function oriented(part, turns) {
     })};
 }
 
-// Pre-optimised 600 x 500 nest. Apply it only when the actual parts fit,
-// including their tabs, per-row silhouettes and the cutter clearance.
-const nest = [
-  [16,241,0],[347,281,0],[208,176,1],[36,87,3],[208,3,3],[379,110,1],
-  [382,10,2],[5,414,2],[5,242,3],[172,6,0],[292,412,1],[6,4,3],[475,3,1],
-  [190,257,0],[187,419,3],[551,109,2],[484,286,3],[459,76,1],[39,208,2],
-  [6,106,2],[129,3,2],[554,203,2],[187,465,1],[485,457,1],[39,93,2],
-];
+const ceilGrid = value => Math.ceil(value / 10) * 10;
+const snapUp = (edge, anchor) => ceilGrid(edge + anchor) - anchor;
 
 function place(form,x,y) {
   return {...form,x,y, bounds:form.rects.map(([l,t,r,b]) => [l+x,t+y,r+x,b+y])};
@@ -110,18 +107,20 @@ function pack(forms,gap) {
   const measure = f => f.rects.reduce((n,[l,t,r,b]) => n+(r-l)*(b-t),0);
   const sorted = forms.slice().sort((a,b) => measure(b[0])-measure(a[0]));
   const side = Math.sqrt(sorted.reduce((n,p) => n+measure(p[0]),0));
-  const minWidth = Math.max(...forms.map(([f]) => Math.min(f.width,f.height))) + 2*gap;
+  const minWidth = Math.max(...forms.map(rotations => Math.min(...rotations.map(f =>
+    snapUp(gap, f.anchorX) + f.width + gap))));
   let best, score = Infinity;
-  for (const ratio of [1,1.16,1.28,1.44,1.6,1.85]) {
-    const limit = Math.max(minWidth,Math.ceil(side*ratio));
+  const limits = new Set([1,1.08,1.16,1.24,1.32,1.4,1.48,1.56,1.65,1.75,1.85].map(ratio =>
+    ceilGrid(Math.max(minWidth, side*ratio))));
+  for (const limit of limits) {
     const items = [];
     let width = 0, height = 0;
     for (const rotations of sorted) {
       let choice, rank = Infinity;
       for (const f of rotations) {
         const last = limit - f.width - gap;
-        for (let x=gap; x<=last; x+=gap) {
-          let y=gap;
+        for (let x=snapUp(gap,f.anchorX); x<=last; x+=10) {
+          let y=snapUp(gap,f.anchorY);
           for (;;) {
             let next=y;
             for (const o of items) {
@@ -131,7 +130,7 @@ function pack(forms,gap) {
               }
             }
             if (next===y) break;
-            y=next;
+            y=snapUp(next,f.anchorY);
           }
           const cost = Math.max(height,y+f.height+gap) + 0.18*y + 0.025*x;
           if (cost<rank) { choice=place(f,x,y); rank=cost; }
@@ -141,26 +140,23 @@ function pack(forms,gap) {
       width=Math.max(width,choice.x+choice.width+gap);
       height=Math.max(height,choice.y+choice.height+gap);
     }
+    width=ceilGrid(width);
+    height=ceilGrid(height);
     const area=width*height*(1+0.02*Math.max(width/height,height/width));
     if (area<score) { score=area; best={items,width,height}; }
   }
   return best;
 }
 
-export function layout(parts,scale,combined=false) {
+export function layout(parts,scale) {
   if (!parts.length) return null;
   if (!Number.isFinite(scale) || scale<=0) throw Error('Invalid print scale');
   const gap=Math.max(3,Math.ceil(3/scale));
   const forms=parts.map(part => [0,1,2,3].map(turns => oriented(part,turns)));
-  let sheet;
-  if (combined && forms.length===nest.length) {
-    const items=nest.map(([x,y,t],i) => place(forms[i][t],x,y));
-    if (items.every((p,i) => p.x>=gap && p.y>=gap && p.x+p.width<=600-gap &&
-      p.y+p.height<=500-gap && fits(p,items.slice(0,i),gap))) sheet={items,width:600,height:500};
-  }
-  sheet ??= pack(forms,gap);
+  const sheet = pack(forms,gap);
   for (const [i,p] of sheet.items.entries()) {
-    if (p.x<gap || p.y<gap || p.x+p.width>sheet.width-gap || p.y+p.height>sheet.height-gap ||
+    if ((p.x+p.anchorX)%10 || (p.y+p.anchorY)%10 ||
+        p.x<gap || p.y<gap || p.x+p.width>sheet.width-gap || p.y+p.height>sheet.height-gap ||
         !fits(p,sheet.items.slice(0,i),gap)) throw Error(`Invalid cut layout: ${p.id}`);
   }
   return {...sheet,scale};

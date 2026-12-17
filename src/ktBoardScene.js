@@ -109,14 +109,16 @@ function arrangeTray(clones, thickness) {
     row.width += (row.pieces.length ? gap : 0) + piece.width;
     row.pieces.push(piece);
   }
-  const width = Math.max(...rows.map(r => r.width)) + 2 * margin;
-  const depth = rows.reduce((sum, row) => sum + row.height + gap, 2 * margin - gap);
+  // Even dimensions keep the tray origin on a grid intersection.
+  const even = n => Math.ceil(n / 2) * 2;
+  const width = even(Math.max(...rows.map(r => r.width)) + 2 * margin);
+  const depth = even(rows.reduce((sum, row) => sum + row.height + gap, 2 * margin - gap));
   let z = -depth / 2 + margin;
   for (const row of rows) {
-    let x = -row.width / 2;
+    let x = Math.floor(-row.width / 2);
     for (const {mesh, min, max, width: w} of row.pieces) {
       // Rotation -90° around X maps local +Y to tray -Z.
-      mesh.position.set(x - min.x, thickness - min.z, z + (row.height + min.y + max.y) / 2);
+      mesh.position.set(x - min.x, thickness - min.z, z + Math.floor((row.height - (max.y - min.y)) / 2) + max.y);
       x += w + gap;
     }
     z += row.height + gap;
@@ -307,6 +309,7 @@ export class KTBoardScene {
     this.outerMode = options.outerMode ?? 'relief';
     this.reliefDepth = options.reliefDepth ?? 'sculpted';
     this.showGuides = options.showGuides ?? true;
+    this.showGrid = options.showGrid ?? true;
     this.showTabs = options.showTabs ?? true;
     this.poseEnabled = options.poseEnabled ?? false;
     this.explodeEnabled = false;
@@ -517,6 +520,25 @@ export class KTBoardScene {
     this.rebuildModel();
   }
 
+  // One batched guide per flat board. Local scene units correspond to skin pixels.
+  _pixelGrid(width, depth, y) {
+    const vertices = [], colors = [];
+    const minor = new THREE.Color('#aab5c2'), major = new THREE.Color('#6c8298');
+    const line = (i, x, z, dx, dz) => {
+      vertices.push(x, y, z, x + dx, y, z + dz);
+      const c = i % 5 === 0 ? major : minor;
+      colors.push(c.r,c.g,c.b,c.r,c.g,c.b);
+    };
+    for (let i=0; i<=width; i++) line(i, i-width/2, -depth/2, 0, depth);
+    for (let i=0; i<=depth; i++) line(i, -width/2, i-depth/2, width, 0);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    const material = new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:0.32, depthWrite:false});
+    this.disposables.push(geometry, material);
+    return new THREE.LineSegments(geometry, material);
+  }
+
   rebuildModel() {
     this._clearModel();
     this.modelRoot = new THREE.Group();
@@ -539,10 +561,13 @@ export class KTBoardScene {
     this.disposables.push(foamMat, backMat, tabMat, scrapTopMat, dowelMat, cutLineMat, foldLineMat);
 
     // Master Sheet 1 border frame
-    const sheetW = 80;
+    const sheetW = 84;
     const sheetH = 60;
     this.masterSheetOrigin = { x: -sheetW / 2, z: -sheetH / 2 };
 
+    this.masterGrid = this._pixelGrid(sheetW, sheetH, t + 0.015);
+    this.modelRoot.add(this.masterGrid);
+    this.trayGrid = null;
     this.outerFrameGroup = new THREE.Group();
     const borderThick = 2.4;
     const frameBars = [
@@ -863,9 +888,11 @@ export class KTBoardScene {
         [foamMat, foamMat, scrapTopMat, backMat, foamMat, foamMat]);
       tray.position.y = thickness / 2;
       tray.receiveShadow = true;
+      this.trayGrid = this._pixelGrid(width, depth, thickness / 2 + t + 0.015);
+      tray.add(this.trayGrid);
       this.sheet2Group.add(tray);
       this.disposables.push(tray.geometry);
-      const left = rightLimit + 4;
+      const left = Math.ceil(rightLimit + 4);
       this.trayCenterX = left + width / 2;
       rightEdge = left + width;
     }
@@ -880,13 +907,14 @@ export class KTBoardScene {
     if (this.cameraMode === 'top') this.setCameraPreset('top');
   }
 
-  setParams({ pxCm, boardThickMm, outerMode, reliefDepth, showGuides, showTabs, poseEnabled, explodeEnabled }) {
+  setParams({ pxCm, boardThickMm, outerMode, reliefDepth, showGuides, showGrid, showTabs, poseEnabled, explodeEnabled }) {
     let needRebuild = false;
     if (pxCm !== undefined && pxCm !== this.pxCm) { this.pxCm = pxCm; needRebuild = true; }
     if (boardThickMm !== undefined && boardThickMm !== this.boardThickMm) { this.boardThickMm = boardThickMm; needRebuild = true; }
     if (outerMode !== undefined && outerMode !== this.outerMode) { this.outerMode = outerMode; needRebuild = true; }
     if (reliefDepth !== undefined && reliefDepth !== this.reliefDepth) { this.reliefDepth = reliefDepth; needRebuild = true; }
     if (showGuides !== undefined) this.showGuides = showGuides;
+    if (showGrid !== undefined) this.showGrid = showGrid;
     if (showTabs !== undefined) this.showTabs = showTabs;
     if (poseEnabled !== undefined) this.poseEnabled = poseEnabled;
     if (explodeEnabled !== undefined) this.explodeEnabled = explodeEnabled;
@@ -991,6 +1019,8 @@ export class KTBoardScene {
     const asmT = smoothstep(0.855, 0.985, this.progress);
 
     const frameOut = smoothstep(0.12, 0.22, this.progress);
+    this.masterGrid.visible = this.showGrid && splitT === 0;
+    if (this.trayGrid) this.trayGrid.visible = this.showGrid && this.progress < 0.64;
     this.outerFrameGroup.visible = frameOut < 0.99;
     this.outerFrameGroup.position.y = frameOut * 10;
     this.outerFrameGroup.scale.setScalar(1 + frameOut * 0.08);

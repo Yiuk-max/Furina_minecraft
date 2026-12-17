@@ -441,8 +441,8 @@ def generate_sheets(out_dir, skin, parts, pieces, relief_masks, cfg):
 def generate_html_guide(out_dir, parts, pieces, cfg, sheet):
     def position(code):
         item = sheet['placements'][code]
-        x, y = item['origin']
-        return f"{x:g}, {y:g} mm · {'↑→↓←'[item['turns']]}"
+        col, row = item['cell']
+        return f"({col}, {row}) 格 · {'↑→↓←'[item['turns']]}"
     px_cm = cfg["scalePxCm"]
     rows = []
     for p in parts:
@@ -489,7 +489,7 @@ def generate_html_guide(out_dir, parts, pieces, cfg, sheet):
   <strong>关键规格与防干涉工艺</strong><br>
   • <strong>骨架与比例</strong>：{model_label} | 1px = {px_cm} cm（成品高 {32*px_cm:.1f} cm）| {cfg['boardThickMm']:.0f} mm KT板<br>
   • <strong>黑线合版 {sheet['width']} × {sheet['height']} mm</strong>：<a href="KT_PrintReady_Combined_SingleSheet.pdf">原尺寸打印 PDF</a> · <a href="KT_Reference_CAD_DieCut.pdf">折线示意（不印）</a>。<br>
-  • 合版位置按板面左上角到部件外接框左上角计算，箭头指原图上方。<br>
+  • 每格 {10*px_cm:g} mm，每 5 格加深。灰线只供量尺寸，不裁。合版位置从板面左上角 (0, 0) 按（列，行）数到图案外接框左上角，不计粘舌。箭头指原图上方。<br>
   • <strong>内侧接触面零干涉</strong>：两腿之间内侧面、手臂内侧与躯干接触面、颈部/髋部/脚底接触面均<strong>不设置凸起浮雕件</strong>（原图外层纹理已自动平印至主盒表面）。<br>
   • <strong>3D 空中演示交付包</strong>：直接将本目录内的 <code>.ktpack.json</code> 拖入「KT板 3D 复刻工作室」网页，即可立即播放 6 阶段空中 360° 正背面贴片动画并导出工程图。
 </div>

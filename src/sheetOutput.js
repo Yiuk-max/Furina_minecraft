@@ -2,21 +2,43 @@
 import { layout } from './cutLayout.js';
 
 const round = value => +value.toFixed(5);
+// Grid paths are guides only, never closed cutting contours. Derive every
+// coordinate from an integer index, not from accumulated fractional offsets.
+function gridLayers(columns, rows, pitch) {
+  const minor = [], major = [];
+  for (let i=1; i<columns; i++) {
+    const x = round(i * pitch);
+    (i % 5 ? minor : major).push([[x,0],[x,round(rows*pitch)]]);
+  }
+  for (let i=1; i<rows; i++) {
+    const y = round(i * pitch);
+    (i % 5 ? minor : major).push([[0,y],[round(columns*pitch),y]]);
+  }
+  return [
+    {grid:'minor', paths:minor, color:'#c4ccd3', width:0.14},
+    {grid:'major', paths:major, color:'#9daab6', width:0.21},
+  ];
+}
+
 export function makeSheet(mains, reliefs, scale, mode) {
   const combined = mode === 'cad' || mode === 'combined';
   const parts = combined ? [...mains,...reliefs] : mode === 'main' ? mains : reliefs;
-  const sheet = layout(parts,scale,combined);
+  const sheet = layout(parts,scale);
   if (!sheet) return null;
   const guide = mode === 'cad';
   const tiles = [], cuts = [], folds = [], placements = {};
   for (const item of sheet.items) {
     const point = ([x,y]) => [round((item.x+x)*scale),round((item.y+y)*scale)];
-    placements[item.id] = {origin:point([0,0]),turns:item.turns};
+    // Zero-based grid position of the coloured bounding box, excluding tabs.
+    const col = (item.x + Math.min(...item.pixels.map(p => p[0]))) / 10;
+    const row = (item.y + Math.min(...item.pixels.map(p => p[1]))) / 10;
+    placements[item.id] = {origin:point([0,0]),cell:[col,row],turns:item.turns};
     for (const [x,y,color] of item.pixels) tiles.push([...point([x,y]),color]);
     for (const path of item.cuts) cuts.push(path.map(point));
     if (guide) for (const path of item.folds) folds.push(path.map(point));
   }
-  const layers = [];
+  const columns = sheet.width / 10, rows = sheet.height / 10;
+  const layers = gridLayers(columns, rows, 10 * scale);
   if (guide) {
     layers.push({paths:folds,color:'#ffffff',width:1.16},
       {paths:folds,color:'#0d52e6',width:0.66,dash:[3.1,1.9]},
@@ -24,7 +46,7 @@ export function makeSheet(mains, reliefs, scale, mode) {
   }
   layers.push({paths:cuts,closed:true,color:'#000000',width:guide ? 0.94 : 0.46});
   return {width:round(sheet.width*scale),height:round(sheet.height*scale),tile:round(10*scale),
-    tiles,layers,placements,count:sheet.items.length,holes:cuts.length-sheet.items.length};
+    tiles,layers,columns,rows,placements,count:sheet.items.length,holes:cuts.length-sheet.items.length};
 }
 
 export function toSVG({width,height,tile,tiles,layers}) {
@@ -34,7 +56,8 @@ export function toSVG({width,height,tile,tiles,layers}) {
   svg.push('</g>');
   for (const layer of layers) {
     const dash = layer.dash ? ` stroke-dasharray="${layer.dash.join(' ')}"` : '';
-    svg.push(`<g fill="none" stroke="${layer.color}" stroke-width="${layer.width}"${dash}>`);
+    const id = layer.grid ? ' id="grid-' + layer.grid + '"' : '';
+    svg.push(`<g${id} fill="none" stroke="${layer.color}" stroke-width="${layer.width}"${dash}>`);
     for (const path of layer.paths) svg.push(`<path d="M${path.join(' L')}${layer.closed?' Z':''}"/>`);
     svg.push('</g>');
   }

@@ -224,6 +224,7 @@
       <div class="panel-section">
         <div class="panel-title">视图与辅助显示</div>
         <div class="toggle-grid">
+          <label class="chk-row"><input type="checkbox" id="chk-grid" checked /> 整板像素网格</label>
           <label class="chk-row"><input type="checkbox" id="chk-guides" checked /> 刀模裁切线 &amp; V槽折痕</label>
           <label class="chk-row"><input type="checkbox" id="chk-tabs" checked /> 内折粘合舌边</label>
           <label class="chk-row"><input type="checkbox" id="chk-pose" /> 成品持续摆动（额外耗电）</label>
@@ -365,7 +366,8 @@
           <div class="bom-box hidden" id="bom-box"></div>
         </div>
         <div class="modal-footer">
-          <div class="legend-inline" id="blueprint-legend">黑实线裁穿，蓝虚线只折不裁</div>
+          <label class="chk-row" id="grid-control"><input id="print-grid" type="checkbox" checked /> 显示并导出网格</label>
+          <div class="legend-inline" id="blueprint-legend">灰线量尺寸，黑线裁穿，蓝虚线只折不裁</div>
           <div class="export-actions" id="blueprint-actions">
             <button id="btn-dl-png" class="btn-secondary btn-with-icon">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">

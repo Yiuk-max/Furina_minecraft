@@ -1,0 +1,2 @@
+# PDF cross-reference offsets depend on the exact bytes of the exported drawing.
+blueprints/**/*.pdf binary
