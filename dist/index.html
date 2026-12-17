@@ -90,8 +90,8 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="./assets/index-BGyP-geE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FvOt9QDJ.css">
+  <script type="module" crossorigin src="./assets/index-Bl1EDSig.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNZ9KXJC.css">
 </head>
 <body>
   <main id="mobile-notice" class="mobile-notice" role="alert" hidden>
@@ -176,7 +176,7 @@
         <div class="stage-card" id="stage-info-card">
           <div class="stage-card-title" id="stage-title">1. 整版定制 KT 图案板</div>
           <div class="stage-card-desc" id="stage-desc">
-            120×90 cm 标准 5mm KT板主盒展开图 + 右侧精简立体浮雕贴片托盘。
+            主盒与贴片分区演示，打印时自动紧凑套排。
           </div>
         </div>
       </div>
@@ -193,8 +193,8 @@
         <label class="ctrl-row">
           <span>比例尺 / 成品规格</span>
           <select id="select-scale">
-            <option value="1">1.0 cm/px (成品高 32cm · 小尺寸 80×60cm板)</option>
-            <option value="1.5" selected>1.5 cm/px (成品高 48cm · 标准款 120×90cm板)</option>
+            <option value="1" selected>1.0 cm/px (成品高 32cm)</option>
+            <option value="1.5">1.5 cm/px (成品高 48cm)</option>
           </select>
         </label>
         <label class="ctrl-row">
@@ -246,7 +246,7 @@
           <canvas id="skin-preview-canvas" width="128" height="128"></canvas>
           <div class="skin-meta">
             <div>骨架：<strong id="stat-model">Alex (3px)</strong></div>
-            <div>总高：<strong id="stat-height">48.0 cm</strong></div>
+            <div>总高：<strong id="stat-height">32.0 cm</strong></div>
             <div>板厚：<strong id="stat-thick">5 mm</strong></div>
             <div>浮雕件：<strong id="stat-islands">19 块 (精简)</strong></div>
           </div>
@@ -316,8 +316,8 @@
       <div class="modal-card">
         <div class="modal-header">
           <div>
-            <h2>KT板 1:1 工程制图与纯净印刷图导出</h2>
-            <p id="modal-spec-sub">当前比例 1px = 1.5 cm · 成品高 48.0 cm · 板厚 5 mm</p>
+            <h2>KT 板 · 1:1 黑线裁切图</h2>
+            <p id="modal-spec-sub">按原尺寸打印，关闭适应页面</p>
           </div>
           <button id="btn-close-modal" class="btn-close" aria-label="关闭窗口">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -333,11 +333,11 @@
               <rect x="4" y="9" width="16" height="8" rx="1.5"/>
               <path d="M7 17h10v3H7z"/>
             </svg>
-            <span>纯净可打印合版 (图案无线)</span>
+            <span>黑线裁切合版</span>
           </button>
-          <button class="tab-btn" data-sheet="main">Sheet 1 主盒纯净版</button>
-          <button class="tab-btn" data-sheet="outer">Sheet 2 浮雕纯净版</button>
-          <button class="tab-btn" data-sheet="cad">刀模参考图 (含红蓝线)</button>
+          <button class="tab-btn" data-sheet="main">主盒分版</button>
+          <button class="tab-btn" data-sheet="outer">贴片分版</button>
+          <button class="tab-btn" data-sheet="cad">折线示意（勿印）</button>
           <button class="tab-btn" data-sheet="bom">尺寸与防干涉BOM清单</button>
         </div>
         <div class="modal-body">
@@ -347,27 +347,25 @@
           <div class="bom-box hidden" id="bom-box"></div>
         </div>
         <div class="modal-footer">
-          <div class="legend-inline">
-            <span class="dot blue"></span>纯净印刷版：图案零覆盖线，蓝刻度与标注均在白色裁剪区
-            <span class="dot gray"></span>灰舌边：内折涂胶粘合
-          </div>
-          <div class="export-actions">
+          <div class="legend-inline" id="blueprint-legend">黑实线裁穿，蓝虚线只折不裁</div>
+          <div class="export-actions" id="blueprint-actions">
             <button id="btn-dl-png" class="btn-secondary btn-with-icon">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 4v11"/>
                 <path d="m7 10 5 5 5-5"/>
                 <path d="M4 18v2h16v-2"/>
               </svg>
-              <span>下载高清 PNG 可打印图</span>
+              <span>PNG 预览</span>
             </button>
-            <button id="btn-dl-svg" class="btn-primary btn-with-icon">
+            <button id="btn-dl-svg" class="btn-secondary btn-with-icon">
               <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 4v11"/>
                 <path d="m7 10 5 5 5-5"/>
                 <path d="M4 18v2h16v-2"/>
               </svg>
-              <span>下载 1:1 矢量 SVG 可打印图</span>
+              <span>矢量 SVG</span>
             </button>
+            <button id="btn-dl-pdf" class="btn-primary">1:1 PDF</button>
           </div>
         </div>
       </div>

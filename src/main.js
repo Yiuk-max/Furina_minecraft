@@ -7,35 +7,30 @@ import {
   extractCraftReliefPieces,
 } from './skinData.js';
 import { KTBoardScene } from './ktBoardScene.js';
-import {
-  renderCombinedPrintReadyToCanvas,
-  renderMainSheetToCanvas,
-  renderOuterSheetToCanvas,
-  generateCombinedPrintReadySVG,
-  generateMainSheetSVG,
-  generateOuterSheetSVG,
-} from './blueprintGenerator.js';
+import { blueprint, drawSheet } from './blueprintGenerator.js';
+import { toSVG, toPDF } from './sheetOutput.js';
+import workflow from '../AGENT_WORKFLOW_PROMPT.md?raw';
 
 const STAGE_INFO = [
   {
     max: 0.14,
     title: '1. 整版定制 KT 图案板',
-    desc: '整张 120×90 cm KT板主盒展开图 + 右侧精简整体立体浮雕板（已剔除两腿间/腋下等内侧接触面与小碎块）。',
+    desc: '主盒和浮雕贴片分区演示；导出时紧凑套排。黑实线裁穿，蓝虚线只折不裁。',
   },
   {
     max: 0.28,
     title: '2. 大版粗裁拆分为 6 块独立区',
-    desc: '去掉四周外框边料，将大板拆分为头部、躯干、左臂、右臂、左腿、右腿 6 个独立作业区，留出美工刀运刀空间。',
+    desc: '先分清主盒和套排在空隙里的贴片，保留黑线内的白色粘舌，不要横切整板。',
   },
   {
     max: 0.44,
     title: '3. 轮廓精裁、废料剥离与背面开V槽',
-    desc: '沿外轮廓切下十字展开图，剥离四角废料；对齐白色废料区里的蓝色外置刻度，在背面切 45° V型半穿槽。',
+    desc: '对照蓝虚线在背面开 V 槽，保留正面纸。沿黑实线先裁内孔，再裁外轮廓。',
   },
   {
     max: 0.60,
     title: '4. 90° 折叠粘接成 6 大刚性盒体',
-    desc: '先内折灰色粘合舌边，再沿背面 V 槽依次折合左右侧面、背面与上下顶底盖，封闭成 6 个刚性立柱体。',
+    desc: '先内折粘合舌边，再沿背面 V 槽依次折合左右侧面、背面与上下顶底盖，封闭成 6 个刚性立柱体。',
   },
   {
     max: 0.855,
@@ -49,48 +44,8 @@ const STAGE_INFO = [
   },
 ];
 
-export const STANDARD_AGENT_PROMPT = `你是一位专业的 Minecraft 实体 KT 板结构工程与 3D 复刻交付助手。
-我将发给你一张 Minecraft 皮肤原图（可能是 64×64、64×32 旧版或 128×128 高清图）。
-请你按以下【kt-skin-package/v1 标准化流水线】处理并交付一个可直接上传到「KT板 3D 复刻工作室」的 .ktpack.json 文件（若当前工作区存在 scripts/kt_pipeline.py，可直接运行该脚本一键生成）：
-
-### 必须执行的标准化处理步骤
-1. **皮肤清洗与规格归一化**
-   - 将皮肤规范为 64×64 RGBA PNG（保留 nearest-neighbor 像素锐度，严禁双线性模糊）。
-   - 若为 64×32 旧版皮肤，将右臂/右腿复制到左臂/左腿对应 UV 区域。
-   - 清除有效 UV 区域之外的作者水印、签名或杂散像素（如右侧 x=56..63, y=16..47 区域）。
-2. **自动判定骨架模型（modelType）**
-   - 检测右臂 x=54..55 (y=20..31) 与左臂 x=46..47 (y=52..63) 的透明度：
-     - 几乎全透明 -> "alex"（3px 纤细臂）
-     - 有不透明像素 -> "steve"（4px 标准臂）
-3. **实体防干涉与精简工艺参数分析**
-   - 内侧接触面（两腿内侧、双臂内侧、躯干两侧与顶底、头部颈底、脚底）严禁凸起装饰，外层纹理平印保留。
-   - 观察头部正面 (Front, 8×8) 眼睛所在像素区域，给出 eyeProtectRect（通常为 {"x0":1,"y0":4,"x1":6,"y1":7}），确保刘海立体件实心化后绝不遮挡眼睛。
-   - 根据角色风格命名 projectName（中文/英文）与底座铭牌 plaqueText（简短英文/拼音，≤20字符）。
-   - 推荐物理比例 scalePxCm（默认 1.5，对应 48cm 成品高与 120×90cm 标准 KT板）和 boardThickMm（默认 5）。
-4. **交付方式（二选一）**
-   - **本地脚本一键生成（推荐）**：
-     运行 \`python scripts/kt_pipeline.py "<皮肤路径>" --name "<角色名>" --plaque "<铭牌>" --model auto --scale 1.5 --thickness 5\`
-     脚本将自动输出：
-     ① \`blueprints/<slug>/<slug>.ktpack.json\`（拖入网页秒变新 3D 空中演示动画 + 工程图）
-     ② 全套 1:1 纯净可打印工程图（图案零覆盖线，标注全在白色裁剪区）与说明书。
-   - **纯 AI 环境直接输出单文件 JSON**：
-     将清洗后的 64×64 PNG 转为 Base64 Data URL，严格按如下 JSON 结构保存为 \`<角色名>.ktpack.json\` 并提供下载：
-\`\`\`json
-{
-  "schema": "kt-skin-package/v1",
-  "projectName": "角色名称",
-  "plaqueText": "CHARACTER · KT 3D",
-  "modelType": "alex",
-  "scalePxCm": 1.5,
-  "boardThickMm": 5,
-  "minReliefPixels": 10,
-  "eyeProtectRect": { "x0": 1, "y0": 4, "x1": 6, "y1": 7 },
-  "craftNotes": "简要工艺说明（骨架类型、主要立体件特征）",
-  "skinDataUrl": "data:image/png;base64,<64x64清洗后PNG的base64>"
-}
-\`\`\`
-
-请现在开始分析我附上的皮肤图片，并直接交付可用的 .ktpack.json 文件！`;
+// Keep the on-page copy button and the documented prompt identical.
+export const STANDARD_AGENT_PROMPT = workflow.split('<!-- agent-prompt -->')[1].trim();
 
 async function bootstrap() {
   const initialSkin = await loadSkinImage('./skin.png');
@@ -103,7 +58,7 @@ async function bootstrap() {
     minReliefPixels: 10,
     craftNotes: 'Alex 3px 纤细臂 · 内侧接触面零浮雕防干涉 · 精简 4-连通整体加厚件',
     skinCanvas: initialSkin.canvas,
-    pxCm: 1.5,
+    pxCm: 1,
     boardThickMm: 5,
     outerMode: 'relief',
     reliefDepth: 'sculpted',
@@ -372,7 +327,7 @@ async function bootstrap() {
       state.projectName = payload.projectName;
       state.plaqueText = payload.plaqueText;
       state.modelType = payload.modelType;
-      state.pxCm = Math.abs((payload.pxCm ?? 1.5) - 1) < 0.25 ? 1 : 1.5;
+      state.pxCm = Math.abs((payload.pxCm ?? 1) - 1) < 0.25 ? 1 : 1.5;
       state.boardThickMm = payload.boardThickMm;
       state.minReliefPixels = payload.minReliefPixels;
       state.eyeProtectRect = payload.eyeProtectRect;
@@ -503,65 +458,46 @@ async function bootstrap() {
   const bomBox = document.getElementById('bom-box');
   const modalSub = document.getElementById('modal-spec-sub');
 
+  let currentSheet;
   function refreshModalContent() {
-    const factor = state.pxCm / 1.5;
-    const modelLabel = state.modelType === 'steve' ? 'Steve 4px' : 'Alex 3px';
-    modalSub.textContent = `${state.projectName} (${modelLabel}) · 1px = ${state.pxCm} cm · 成品总高 ${(32 * state.pxCm).toFixed(1)} cm · 板厚 ${state.boardThickMm} mm · 共 ${derived.pieces.length} 块精简整体贴片`;
-
+    const pieces = state.outerMode === 'merged' ? [] : derived.pieces;
     const isBom = state.activeSheetTab === 'bom';
-    previewBox.classList.toggle('hidden', isBom);
-    bomBox.classList.toggle('hidden', !isBom);
-
-    const commonOpts = {
-      pxCm: state.pxCm,
-      boardThickMm: state.boardThickMm,
-      modelType: state.modelType,
-      projectName: state.projectName,
+    const guide = state.activeSheetTab === 'cad';
+    currentSheet = blueprint(state, derived, isBom ? 'combined' : state.activeSheetTab);
+    const {width, height, holes, count, placements} = currentSheet || {};
+    const position = id => {
+      const {origin,turns} = placements[id];
+      return origin.join(', ') + ' mm · ' + '↑→↓←'[turns];
     };
-
-    if (state.activeSheetTab === 'combined') {
-      renderCombinedPrintReadyToCanvas(bpCanvas, state.skinCanvas, derived.pieces, derived.reliefMasks, commonOpts);
-    } else if (state.activeSheetTab === 'main') {
-      renderMainSheetToCanvas(bpCanvas, state.skinCanvas, derived.reliefMasks, {
-        ...commonOpts,
-        cleanPrint: true,
-        mergeOuter: false,
-      });
-    } else if (state.activeSheetTab === 'outer') {
-      renderOuterSheetToCanvas(bpCanvas, derived.pieces, {
-        ...commonOpts,
-        cleanPrint: true,
-      });
-    } else if (state.activeSheetTab === 'cad') {
-      renderMainSheetToCanvas(bpCanvas, state.skinCanvas, derived.reliefMasks, {
-        ...commonOpts,
-        cleanPrint: false,
-        mergeOuter: false,
-      });
+    const spec = currentSheet ? width+' × '+height+' mm · '+state.boardThickMm+' mm KT 板 · '+count+' 件 · '+holes+' 个内孔' : '当前没有独立浮雕贴片';
+    modalSub.textContent = state.projectName + ' · ' + spec;
+    previewBox.classList.toggle('hidden', isBom || !currentSheet);
+    bomBox.classList.toggle('hidden', !isBom && !!currentSheet);
+    document.getElementById('blueprint-actions').classList.toggle('hidden',isBom || !currentSheet);
+    document.getElementById('blueprint-legend').textContent = guide ? '示意图勿印 · 黑实线裁穿，蓝虚线只折不裁' : '黑实线裁穿 · 先内孔后外轮廓 · 保留白色粘舌';
+    if (!currentSheet) {
+      bomBox.textContent = '当前没有独立贴片，请使用主盒图或合版。';
+    } else if (!isBom) {
+      drawSheet(bpCanvas,currentSheet);
     } else {
       const partRows = derived.parts.map(p => {
         const w = (p.w * state.pxCm).toFixed(1);
         const h = (p.h * state.pxCm).toFixed(1);
         const d = (p.d * state.pxCm).toFixed(1);
         const allowedCn = p.allowedReliefFaces.map(f => FACE_CN[f]).join('、');
-        return `<tr><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${w}×${h}×${d} cm</td><td>仅 ${allowedCn}（接触面清零）</td></tr>`;
+        return `<tr><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${w}×${h}×${d} cm</td><td>${position(p.id)}</td><td>仅 ${allowedCn}（接触面清零）</td></tr>`;
       }).join('');
-      const pieceRows = derived.pieces.map(isl =>
-        `<tr><td><code>${isl.code}</code></td><td>${isl.partId}</td><td>${isl.faceCn}</td><td>(${isl.x0}, ${isl.y0})</td><td>${(isl.w * state.pxCm).toFixed(1)}×${(isl.h * state.pxCm).toFixed(1)} cm</td></tr>`
+      const pieceRows = pieces.map(isl =>
+        `<tr><td><code>${isl.code}</code></td><td>${isl.partId}</td><td>${isl.faceCn}</td><td>${position(isl.code)}</td><td>(${isl.x0}, ${isl.y0})</td><td>${(isl.w * state.pxCm).toFixed(1)}×${(isl.h * state.pxCm).toFixed(1)} cm</td></tr>`
       ).join('');
       bomBox.innerHTML = `
-        <p><strong>防干涉与减难工艺清单 (BOM) — ${state.projectName}：</strong></p>
-        <ul>
-          <li><strong>单张完整可打印合版</strong>：${(120 * factor).toFixed(0)}×${(145 * factor).toFixed(0)} cm（${state.boardThickMm}mm KT板，图案零覆盖线，所有标注仅在白色裁剪区）</li>
-          <li><strong>内侧接触面零浮雕</strong>：两腿内侧、双臂内侧、躯干两侧及顶底、头部颈底均不设凸起件，已平印保留纹理，拼装完全不卡壳</li>
-          <li><strong>精简整体贴片</strong>：共 <strong>${derived.pieces.length} 块 4-连通整体大件</strong>，美工刀直裁不易断</li>
-        </ul>
+        <p><strong>合版位置</strong>：从板面左上角量到部件外接框左上角，箭头指原图上方。贴合坐标按原面左上角计算。</p>
         <table class="bom-table">
-          <thead><tr><th>编号</th><th>部件</th><th>成品体积</th><th>立体贴片面分配</th></tr></thead>
+          <thead><tr><th>编号</th><th>部件</th><th>成品尺寸</th><th>合版位置 / 朝向</th><th>立体贴片面分配</th></tr></thead>
           <tbody>${partRows}</tbody>
         </table>
         <table class="bom-table" style="margin-top:14px;">
-          <thead><tr><th>贴片号</th><th>部件</th><th>贴合面</th><th>左上坐标(px)</th><th>实际尺寸</th></tr></thead>
+          <thead><tr><th>贴片号</th><th>部件</th><th>贴合面</th><th>合版位置 / 朝向</th><th>贴合坐标(px)</th><th>实际尺寸</th></tr></thead>
           <tbody>${pieceRows}</tbody>
         </table>
       `;
@@ -594,50 +530,25 @@ async function bootstrap() {
     document.body.appendChild(a);
     a.click();
     a.remove();
+    if (typeof blobOrUrl !== 'string') setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  document.getElementById('btn-dl-png').addEventListener('click', () => {
-    if (state.activeSheetTab === 'bom') {
-      state.activeSheetTab = 'combined';
-      refreshModalContent();
-    }
+  function exportSheet(format) {
+    if (!currentSheet || state.activeSheetTab === 'bom') return;
     const slug = (state.projectName || 'KT').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_');
-    const nameMap = {
-      combined: `${slug}_PrintReady_Combined_${state.pxCm}cm.png`,
-      main: `${slug}_PrintReady_Sheet1_Main_${state.pxCm}cm.png`,
-      outer: `${slug}_PrintReady_Sheet2_Relief_${state.pxCm}cm.png`,
-      cad: `${slug}_Reference_CAD_${state.pxCm}cm.png`,
-    };
-    bpCanvas.toBlob((blob) => {
-      if (blob) triggerDownload(blob, nameMap[state.activeSheetTab] || 'KT_PrintReady.png');
-    }, 'image/png');
-  });
-
-  document.getElementById('btn-dl-svg').addEventListener('click', () => {
-    const slug = (state.projectName || 'KT').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_');
-    const opts = {
-      pxCm: state.pxCm,
-      boardThickMm: state.boardThickMm,
-      modelType: state.modelType,
-      projectName: state.projectName,
-    };
-    let svgText = '';
-    let fname = '';
-    if (state.activeSheetTab === 'outer') {
-      svgText = generateOuterSheetSVG(derived.pieces, { ...opts, cleanPrint: true });
-      fname = `${slug}_PrintReady_Sheet2_Relief_${state.pxCm}cm.svg`;
-    } else if (state.activeSheetTab === 'main') {
-      svgText = generateMainSheetSVG(state.skinCanvas, derived.reliefMasks, { ...opts, cleanPrint: true });
-      fname = `${slug}_PrintReady_Sheet1_Main_${state.pxCm}cm.svg`;
-    } else if (state.activeSheetTab === 'cad') {
-      svgText = generateMainSheetSVG(state.skinCanvas, derived.reliefMasks, { ...opts, cleanPrint: false });
-      fname = `${slug}_Reference_CAD_${state.pxCm}cm.svg`;
+    const label = {combined:'黑线裁切',main:'黑线主盒',outer:'黑线贴片',cad:'折线示意_勿印'}[state.activeSheetTab];
+    const filename = slug+'_'+label+'_'+currentSheet.width+'x'+currentSheet.height+'mm.'+format;
+    if (format === 'png') {
+      bpCanvas.toBlob(blob => { if (blob) triggerDownload(blob, filename); }, 'image/png');
     } else {
-      svgText = generateCombinedPrintReadySVG(state.skinCanvas, derived.pieces, derived.reliefMasks, opts);
-      fname = `${slug}_PrintReady_Combined_${state.pxCm}cm.svg`;
+      const pdf = format === 'pdf';
+      const data = pdf ? toPDF(currentSheet) : toSVG(currentSheet);
+      triggerDownload(new Blob([data], {type:pdf ? 'application/pdf' : 'image/svg+xml'}),filename);
     }
-    triggerDownload(new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' }), fname);
-  });
+  }
+  for (const format of ['png','svg','pdf']) {
+    document.getElementById('btn-dl-'+format).addEventListener('click', () => exportSheet(format));
+  }
 
   updateStats();
   setProgress(0);

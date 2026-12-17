@@ -673,6 +673,8 @@ html[data-mobile-device="true"] .mobile-notice {
 
 .modal-footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: space-between;
   align-items: center;
   padding: 12px 20px;

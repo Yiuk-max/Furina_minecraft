@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { boxNet } from './cutLayout.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
   getPartsConfig,
@@ -214,7 +215,7 @@ function createKTPanel(panelW, panelH, thick, faceCanvas, bumpTex, foamMat, back
 
 function createGlueTab(length, depth, thick, mat) {
   const shape = new THREE.Shape();
-  const inset = Math.min(0.45, length * 0.18);
+  const inset = depth / 3;
   shape.moveTo(-length / 2, 0);
   shape.lineTo(length / 2, 0);
   shape.lineTo(length / 2 - inset, depth);
@@ -505,8 +506,8 @@ export class KTBoardScene {
     const tabMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.82 });
     const scrapTopMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.72 });
     const dowelMat = new THREE.MeshStandardMaterial({ color: '#94a3b8', roughness: 0.55, metalness: 0.2 });
-    const cutLineMat = new THREE.LineBasicMaterial({ color: '#ef4444' });
-    const foldLineMat = new THREE.LineBasicMaterial({ color: '#3b82f6' });
+    const cutLineMat = new THREE.LineBasicMaterial({ color: '#000000' });
+    const foldLineMat = new THREE.LineDashedMaterial({ color: '#3b82f6', dashSize: 0.31, gapSize: 0.19 });
     this.foldLineMat = foldLineMat;
     this.disposables.push(foamMat, backMat, tabMat, scrapTopMat, dowelMat, cutLineMat, foldLineMat);
 
@@ -734,7 +735,7 @@ export class KTBoardScene {
       netRoot.add(pivotBottom);
 
       // Glue tabs
-      const tabDepth = 0.85;
+      const tabDepth = 0.8;
       const tabPivots = [];
       const addTab = (parent, x, y, rotZ, len, axis, sign) => {
         const tp = new THREE.Group();
@@ -755,34 +756,18 @@ export class KTBoardScene {
       addTab(pivotBottom, w / 2, -d / 2, -Math.PI / 2, d, 'y', 1);
       addTab(pivotBack, w, 0, -Math.PI / 2, h, 'y', 1);
 
-      // Red cutting perimeter & Blue V-groove fold lines
+      // Reuse the printable outline so the cutter passes around, not through, the tabs.
       const guideGroup = new THREE.Group();
-      const perimPts = [
-        new THREE.Vector3(-w / 2, h / 2 + d, 0.04),
-        new THREE.Vector3(w / 2, h / 2 + d, 0.04),
-        new THREE.Vector3(w / 2, h / 2, 0.04),
-        new THREE.Vector3(w / 2 + d + w, h / 2, 0.04),
-        new THREE.Vector3(w / 2 + d + w, -h / 2, 0.04),
-        new THREE.Vector3(w / 2, -h / 2, 0.04),
-        new THREE.Vector3(w / 2, -h / 2 - d, 0.04),
-        new THREE.Vector3(-w / 2, -h / 2 - d, 0.04),
-        new THREE.Vector3(-w / 2, -h / 2, 0.04),
-        new THREE.Vector3(-w / 2 - d, -h / 2, 0.04),
-        new THREE.Vector3(-w / 2 - d, h / 2, 0.04),
-        new THREE.Vector3(-w / 2, h / 2, 0.04),
-      ];
+      const net = boxNet(part);
+      const toLocal = ([x,y]) => new THREE.Vector3(x/10-d-w/2, h/2+d+tabDepth-y/10, 0.05);
+      const perimPts = net.cuts[0].map(toLocal);
       const cutLoop = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(perimPts), cutLineMat);
       this.disposables.push(cutLoop.geometry);
       guideGroup.add(cutLoop);
 
-      const foldGeo = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(-w / 2, -h / 2, 0.05), new THREE.Vector3(-w / 2, h / 2, 0.05),
-        new THREE.Vector3(w / 2, -h / 2, 0.05),  new THREE.Vector3(w / 2, h / 2, 0.05),
-        new THREE.Vector3(w / 2 + d, -h / 2, 0.05), new THREE.Vector3(w / 2 + d, h / 2, 0.05),
-        new THREE.Vector3(-w / 2, h / 2, 0.05),  new THREE.Vector3(w / 2, h / 2, 0.05),
-        new THREE.Vector3(-w / 2, -h / 2, 0.05), new THREE.Vector3(w / 2, -h / 2, 0.05),
-      ]);
+      const foldGeo = new THREE.BufferGeometry().setFromPoints(net.folds.flat().map(toLocal));
       const foldLines = new THREE.LineSegments(foldGeo, foldLineMat);
+      foldLines.computeLineDistances();
       this.disposables.push(foldGeo);
       guideGroup.add(foldLines);
       netRoot.add(guideGroup);
