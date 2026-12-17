@@ -90,7 +90,7 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="./assets/index-Bl1EDSig.js"></script>
+  <script type="module" crossorigin src="./assets/index-COd7ENcb.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DNZ9KXJC.css">
 </head>
 <body>
@@ -216,9 +216,10 @@
         <label class="ctrl-row">
           <span>立体叠层质感</span>
           <select id="select-relief-depth">
-            <option value="sculpted" selected>三层加强叠贴 (发饰/领结二次加厚)</option>
-            <option value="standard">标准双层浮雕 (单层5mm贴片)</option>
+            <option value="sculpted" selected>三层加强叠贴（局部二次加厚）</option>
+            <option value="standard">标准双层浮雕（主盒 + 贴片）</option>
           </select>
+          <span id="layer-note" aria-live="polite"></span>
         </label>
       </div>
 
@@ -227,7 +228,7 @@
         <div class="toggle-grid">
           <label class="chk-row"><input type="checkbox" id="chk-guides" checked /> 刀模裁切线 &amp; V槽折痕</label>
           <label class="chk-row"><input type="checkbox" id="chk-tabs" checked /> 内折粘合舌边</label>
-          <label class="chk-row"><input type="checkbox" id="chk-pose" checked /> 成品微动态/关节展示</label>
+          <label class="chk-row"><input type="checkbox" id="chk-pose" /> 成品持续摆动（额外耗电）</label>
           <label class="chk-row"><input type="checkbox" id="chk-explode" /> 成品爆炸分解间距</label>
         </div>
       </div>
@@ -260,6 +261,25 @@
           <span>上传 .ktpack.json / 新皮肤</span>
         </button>
         <input id="quick-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
+      </div>
+      <div class="panel-section">
+        <div class="panel-title">3D 性能</div>
+        <label class="ctrl-row">
+          <span>帧率上限</span>
+          <select id="select-fps">
+            <option value="30" selected>30 FPS（默认）</option>
+            <option value="60">60 FPS</option>
+            <option value="0">不限帧（跟随屏幕）</option>
+          </select>
+        </label>
+        <label class="ctrl-row">
+          <span>画质 · 不影响工程图</span>
+          <select id="select-quality">
+            <option value="eco">省电 · 关闭阴影</option>
+            <option value="balanced" selected>均衡 · 标准阴影</option>
+            <option value="high">高清 · 精细阴影</option>
+          </select>
+        </label>
       </div>
       <div class="panel-section">
         <div class="panel-title">视角快捷切换</div>

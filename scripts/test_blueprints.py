@@ -6,11 +6,30 @@ import xml.etree.ElementTree as ET
 
 import pymupdf
 from PIL import Image
-from kt_pipeline import (clean_out_of_uv_watermarks, extract_craft_relief_pieces,
+from kt_pipeline import (add_accents, clean_out_of_uv_watermarks, extract_craft_relief_pieces,
                          generate_sheets, get_parts_config, normalize_skin_image)
 
 
 class CutSheetTests(unittest.TestCase):
+    def test_sculpted_accents(self):
+        with Image.open(Path(__file__).resolve().parents[1] / 'public' / 'skin.png') as image:
+            skin, _ = clean_out_of_uv_watermarks(normalize_skin_image(image), 'alex')
+        parts = get_parts_config('alex')
+        pieces, _ = extract_craft_relief_pieces(skin, parts)
+        layers = add_accents(pieces, parts, 10, (1, 4, 6, 7))
+        self.assertEqual(len(pieces), 19)
+        self.assertEqual(len(layers), 28)
+        parents = {p['code']: p for p in pieces}
+        for accent in layers[len(pieces):]:
+            parent = parents[accent['parent']]
+            self.assertEqual(accent['code'], 'A' + parent['code'][1:])
+            self.assertGreaterEqual(len(accent['cells']), 10)
+            for x, y in accent['cells']:
+                u = x + accent['x0'] - parent['x0']
+                v = y + accent['y0'] - parent['y0']
+                self.assertIn((u, v), parent['cells'])
+                self.assertEqual(accent['image'].getpixel((x, y)), parent['image'].getpixel((u, v)))
+
     def test_combined_and_guide(self):
         with Image.open(Path(__file__).resolve().parents[1] / 'public' / 'skin.png') as image:
             source = normalize_skin_image(image)

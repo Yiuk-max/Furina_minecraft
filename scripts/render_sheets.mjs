@@ -3,7 +3,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { makeSheet, toSVG, toPDF } from '../src/sheetOutput.js';
 
-const { mains, patches, scale } = JSON.parse(readFileSync(0,'utf8'));
+import { accentPieces } from '../src/reliefLayers.js';
+
+const input = JSON.parse(readFileSync(0,'utf8'));
+if (process.argv[2] === '--accents') {
+  writeFileSync(1, JSON.stringify(accentPieces(input.bases, input.minPixels, input.eye)));
+  process.exit(0);
+}
+const { mains, patches, scale } = input;
 const output = process.argv[2];
 const names = {
   combined:'KT_PrintReady_Combined_SingleSheet', main:'KT_PrintReady_Sheet1_Main',

@@ -17,7 +17,7 @@ function getNetPlacementPixels(part) {
   };
 }
 
-function buildNetCanvas(skinCanvas, part, reliefMasks, mergeOuter = false) {
+function buildNetCanvas(skinCanvas, part, reliefMasks, outerMode = 'relief') {
   const { netW, netH, faces } = getNetPlacementPixels(part);
   const c = document.createElement('canvas');
   c.width = netW;
@@ -31,7 +31,7 @@ function buildNetCanvas(skinCanvas, part, reliefMasks, mergeOuter = false) {
       part,
       fname,
       reliefMasks,
-      mergeOuter ? 'merged' : 'relief'
+      outerMode
     );
     ctx.drawImage(fc, pos.nx, pos.ny);
   }
@@ -51,10 +51,10 @@ function pixels(canvas) {
 }
 
 export function blueprint(state, derived, mode) {
-  const merged = state.outerMode === 'merged';
   const mains = derived.parts.map(part => ({...part,
-    pixels:pixels(buildNetCanvas(state.skinCanvas,part,derived.reliefMasks,merged).canvas)}));
-  const patches = merged ? [] : derived.pieces.map(p => ({id:p.code,pixels:pixels(p.canvas)}));
+    pixels:pixels(buildNetCanvas(state.skinCanvas,part,derived.reliefMasks,state.outerMode).canvas)}));
+  const patches = derived.pieces.map(p => ({id: p.code, pixels: p.cells.map(({x,y,r,g,b}) =>
+    [x,y,'#'+((r<<16)|(g<<8)|b).toString(16).padStart(6,'0')])}));
   return makeSheet(mains,patches,state.pxCm,mode);
 }
 

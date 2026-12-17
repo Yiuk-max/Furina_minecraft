@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { boxNet } from './cutLayout.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
-  getPartsConfig,
   createBaseFaceCanvas,
   canvasToNearestTexture,
   extractCraftReliefPieces,
@@ -19,29 +18,6 @@ function smoothstep(edge0, edge1, x) {
 
 function lerp(a, b, t) {
   return a + (b - a) * t;
-}
-
-function isLayer3AccentPixel(r, g, b, faceName, px, py, faceW, faceH, partId) {
-  const rf = r / 255;
-  const gf = g / 255;
-  const bf = b / 255;
-  const maxC = Math.max(rf, gf, bf);
-  const minC = Math.min(rf, gf, bf);
-  const lum = 0.299 * rf + 0.587 * gf + 0.114 * bf;
-  const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
-
-  if (partId === 'HEAD') {
-    if (lum < 0.55 || sat > 0.38) return true;
-    if (faceName === 'Front' && py >= 4 && py <= 6) return true;
-    return false;
-  }
-  if (partId === 'BODY') {
-    if (lum < 0.36 || sat > 0.55) return true;
-    return false;
-  }
-  if (lum < 0.32 || sat > 0.52) return true;
-  if (py >= faceH - 3 && lum < 0.65) return true;
-  return false;
 }
 
 function createPanelBumpTexture(pw, ph) {
@@ -112,15 +88,51 @@ function createShadedFaceCanvas(rawCanvas) {
   return c;
 }
 
-function buildCraftPieceReliefMeshes(piece, reliefThick, accentThick) {
-  const { faceW, faceH, partId, face: faceName, cells } = piece;
+// Tray clones share face-relative geometry with the assembled pieces. Pack the
+// actual bounds, then compensate for the face origin without moving the originals.
+function arrangeTray(clones, thickness) {
+  const gap = 2, margin = 2, rowLimit = 30;
+  const pieces = clones.map(mesh => {
+    const geometry = mesh.geometry;
+    geometry.computeBoundingBox();
+    const { min, max } = geometry.boundingBox;
+    return { mesh, min, max, width: max.x - min.x, height: max.y - min.y };
+  }).sort((a, b) => b.height - a.height || b.width - a.width);
+
+  const rows = [];
+  for (const piece of pieces) {
+    let row = rows.find(r => r.width + gap + piece.width <= rowLimit);
+    if (!row) {
+      row = { width: 0, height: piece.height, pieces: [] };
+      rows.push(row);
+    }
+    row.width += (row.pieces.length ? gap : 0) + piece.width;
+    row.pieces.push(piece);
+  }
+  const width = Math.max(...rows.map(r => r.width)) + 2 * margin;
+  const depth = rows.reduce((sum, row) => sum + row.height + gap, 2 * margin - gap);
+  let z = -depth / 2 + margin;
+  for (const row of rows) {
+    let x = -row.width / 2;
+    for (const {mesh, min, max, width: w} of row.pieces) {
+      // Rotation -90° around X maps local +Y to tray -Z.
+      mesh.position.set(x - min.x, thickness - min.z, z + (row.height + min.y + max.y) / 2);
+      x += w + gap;
+    }
+    z += row.height + gap;
+  }
+  return { width, depth };
+}
+
+function buildCraftPieceReliefMeshes(piece, accent, thickness) {
+  const { faceW, faceH } = piece;
 
   const tempGeo = new THREE.BoxGeometry(1, 1, 1);
   const posAttr = tempGeo.attributes.position;
   const normAttr = tempGeo.attributes.normal;
   const idxAttr = tempGeo.index;
 
-  const buildLayer = (filterFn, zBase, layerThick, expandXY) => {
+  const buildLayer = (cells, zBase) => {
     const positions = [];
     const normals = [];
     const colors = [];
@@ -130,7 +142,6 @@ function buildCraftPieceReliefMeshes(piece, reliefThick, accentThick) {
     for (const cell of cells) {
       const px = cell.gx;
       const py = cell.gy;
-      if (!filterFn(cell.r, cell.g, cell.b, px, py)) continue;
 
       const r = Math.pow(cell.r / 255, 2.2);
       const g = Math.pow(cell.g / 255, 2.2);
@@ -138,12 +149,12 @@ function buildCraftPieceReliefMeshes(piece, reliefThick, accentThick) {
 
       const cx = -faceW / 2 + px + 0.5;
       const cy = faceH / 2 - py - 0.5;
-      const cz = zBase + layerThick / 2;
+      const cz = zBase + thickness / 2;
 
       for (let v = 0; v < posAttr.count; v++) {
-        const vx = posAttr.getX(v) * expandXY + cx;
-        const vy = posAttr.getY(v) * expandXY + cy;
-        const vz = posAttr.getZ(v) * layerThick + cz;
+        const vx = posAttr.getX(v) + cx;
+        const vy = posAttr.getY(v) + cy;
+        const vz = posAttr.getZ(v) * thickness + cz;
         const nx = normAttr.getX(v);
         const ny = normAttr.getY(v);
         const nz = normAttr.getZ(v);
@@ -182,15 +193,8 @@ function buildCraftPieceReliefMeshes(piece, reliefThick, accentThick) {
     return mesh;
   };
 
-  const layer2 = buildLayer(() => true, 0, reliefThick, 1.004);
-  const layer3 = accentThick > 0
-    ? buildLayer(
-        (r, g, b, px, py) => isLayer3AccentPixel(r, g, b, faceName, px, py, faceW, faceH, partId),
-        reliefThick,
-        accentThick,
-        0.96
-      )
-    : null;
+  const layer2 = buildLayer(piece.cells, 0);
+  const layer3 = accent ? buildLayer(accent.cells, thickness) : null;
 
   tempGeo.dispose();
   return { layer2, layer3 };
@@ -304,21 +308,27 @@ export class KTBoardScene {
     this.reliefDepth = options.reliefDepth ?? 'sculpted';
     this.showGuides = options.showGuides ?? true;
     this.showTabs = options.showTabs ?? true;
-    this.poseEnabled = options.poseEnabled ?? true;
+    this.poseEnabled = options.poseEnabled ?? false;
     this.explodeEnabled = false;
     this.selectedPartId = null;
     this.cameraMode = 'auto';
 
     this.progress = 0;
-    this.clock = new THREE.Clock();
+    this._raf = null;
+    this._lastFrame = null;
+    this._nextFrame = 0;
+    this._elapsed = 0;
+    this._suspended = document.hidden;
+    this._frame = this._frame.bind(this);
+    this.setFrameLimit(options.fps ?? 30);
     this.partRigMap = new Map();
     this.disposables = [];
 
     this._initRenderer();
     this._initLightingAndMat();
     this._buildCutterHead();
+    this.setQuality(options.quality ?? 'balanced');
     this.rebuildModel();
-    this._animate();
   }
 
   _initRenderer() {
@@ -338,8 +348,7 @@ export class KTBoardScene {
       powerPreference: 'high-performance',
     });
     this.renderer.setSize(w, h, false);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
@@ -350,8 +359,9 @@ export class KTBoardScene {
     this.controls.target.set(0, 2, 0);
     this.controls.maxPolarAngle = Math.PI * 0.49;
 
+    this.controls.addEventListener('change', () => this.requestRender());
     this.controls.addEventListener('start', () => {
-      if (this.cameraMode === 'auto') {
+      if (this.cameraMode !== 'manual') {
         this.cameraMode = 'manual';
         this.onCameraModeChange?.('manual');
       }
@@ -365,7 +375,6 @@ export class KTBoardScene {
     this.benchLight = new THREE.DirectionalLight('#fff8f0', 1.1);
     this.benchLight.position.set(36, 86, 48);
     this.benchLight.castShadow = true;
-    this.benchLight.shadow.mapSize.set(2048, 2048);
     this.benchLight.shadow.camera.near = 10;
     this.benchLight.shadow.camera.far = 220;
     const d = 68;
@@ -380,7 +389,6 @@ export class KTBoardScene {
     this.sculptLight.position.set(18, 34, 28);
     this.sculptLight.target.position.set(0, 16, 0);
     this.sculptLight.castShadow = true;
-    this.sculptLight.shadow.mapSize.set(2048, 2048);
     this.sculptLight.shadow.camera.near = 4;
     this.sculptLight.shadow.camera.far = 110;
     const sd = 28;
@@ -417,12 +425,33 @@ export class KTBoardScene {
     const deskGeo = new THREE.BoxGeometry(142, 3, 108);
     this.deskMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.9 });
     const desk = new THREE.Mesh(deskGeo, this.deskMat);
+    this.desk = desk;
     desk.position.y = -1.55;
     desk.receiveShadow = true;
     this.scene.add(desk);
   }
 
+  setQuality(quality) {
+    const [ratio, size] = {
+      eco: [1, 0], balanced: [1.25, 1024], high: [2, 2048],
+    }[quality];
+    this._maxPixelRatio = ratio;
+    for (const light of [this.benchLight, this.sculptLight]) {
+      light.castShadow = size > 0;
+      const shadow = light.shadow;
+      if (shadow.mapSize.x !== size) {
+        shadow.map?.dispose();
+        shadow.map = null;
+        if (size) shadow.mapSize.set(size, size);
+      }
+    }
+    this.renderer.shadowMap.enabled = size > 0;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.resize();
+  }
+
   setTheme(theme = 'blue') {
+    this.requestRender();
     this.theme = theme === 'amber' ? 'amber' : 'blue';
     const isAmber = this.theme === 'amber';
     const bgHex = isAmber ? '#101113' : '#080d1a';
@@ -475,7 +504,9 @@ export class KTBoardScene {
     this.partRigMap.clear();
   }
 
-  loadProject({ skinCanvas, modelType, plaqueText, pxCm, boardThickMm, eyeProtectRect, minReliefPixels }) {
+  loadProject({ skinCanvas, modelType, plaqueText, pxCm, boardThickMm, eyeProtectRect, minReliefPixels, reliefDepth, outerMode }) {
+    if (reliefDepth) this.reliefDepth = reliefDepth;
+    if (outerMode) this.outerMode = outerMode;
     if (skinCanvas) this.skinCanvas = skinCanvas;
     if (modelType) this.modelType = modelType;
     if (plaqueText) this.plaqueText = plaqueText;
@@ -496,10 +527,6 @@ export class KTBoardScene {
 
     const t = Math.max(0.16, this.boardThickMm / (this.pxCm * 10));
     this.boardThickUnits = t;
-
-    const isSculpted = this.reliefDepth === 'sculpted';
-    const reliefThick = isSculpted ? t * 1.15 : t * 0.72;
-    const accentThick = isSculpted ? t * 0.85 : 0;
 
     const foamMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.82 });
     const backMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.9 });
@@ -537,16 +564,8 @@ export class KTBoardScene {
     }
     this.modelRoot.add(this.outerFrameGroup);
 
-    // Sheet 2 staging tray
+    // Size the tray after all the relief meshes have been built.
     this.sheet2Group = new THREE.Group();
-    const s2Tray = new THREE.Mesh(
-      new THREE.BoxGeometry(28, t * 0.85, 54),
-      [foamMat, foamMat, scrapTopMat, backMat, foamMat, foamMat]
-    );
-    s2Tray.position.set(52, t * 0.425, 0);
-    s2Tray.receiveShadow = true;
-    this.sheet2Group.add(s2Tray);
-    this.disposables.push(s2Tray.geometry);
     this.modelRoot.add(this.sheet2Group);
 
     // Subtle airborne workbench ring (visible during Stage 5 mid-air 360 relief mounting!)
@@ -606,20 +625,29 @@ export class KTBoardScene {
     this.modelRoot.add(this.jointsGroup);
 
     const reliefOuter = this.outerMode === 'relief';
-    const { parts, pieces: craftPieces, reliefMasks } = extractCraftReliefPieces(this.skinCanvas, {
+    this.craftData = extractCraftReliefPieces(this.skinCanvas, {
       modelType: this.modelType,
       minPixels: this.minReliefPixels,
       eyeProtectRect: this.eyeProtectRect,
+      reliefDepth: this.reliefDepth,
+      outerMode: this.outerMode,
     });
+    const { parts, bases, accents, reliefMasks } = this.craftData;
     this.currentParts = parts;
-    const pieceByKey = new Map(craftPieces.map(p => [`${p.partId}:${p.face}`, p]));
-    let traySlotIdx = 0;
+    const pieceByKey = new Map(bases.map(p => [p.partId + ':' + p.face, p]));
+    const accentByBase = new Map(accents.map(p => [p.parentCode, p]));
+    const scrapPad = 1.4;
+    this.scrapTravel = 6;
+    const frameLimit = (sheetW / 2 + borderThick) * 1.08;
+    let rightLimit = frameLimit;
 
     for (const part of parts) {
       const { w, h, d } = part;
 
       const sheetFrontX = this.masterSheetOrigin.x + part.sheetPx.x + d + w / 2;
       const sheetFrontZ = this.masterSheetOrigin.z + part.sheetPx.y + d + h / 2;
+      const rightReach = w * 1.5 + d + scrapPad;
+      rightLimit = Math.max(rightLimit, sheetFrontX + rightReach, part.splitPos.x + rightReach + this.scrapTravel);
 
       const partGroup = new THREE.Group();
       partGroup.position.set(sheetFrontX, t, sheetFrontZ);
@@ -657,27 +685,17 @@ export class KTBoardScene {
         let reliefObj = null;
         const piece = pieceByKey.get(`${part.id}:${fname}`);
         if (reliefOuter && piece) {
-          const { layer2, layer3 } = buildCraftPieceReliefMeshes(
-            piece,
-            reliefThick,
-            accentThick
-          );
+          const accent = accentByBase.get(piece.code);
+          const { layer2, layer3 } = buildCraftPieceReliefMeshes(piece, accent, t);
           if (layer2) {
             this.disposables.push(layer2.geometry, layer2.material);
             if (layer3) this.disposables.push(layer3.geometry, layer3.material);
-            const col = traySlotIdx % 3;
-            const row = Math.floor(traySlotIdx / 3);
-            traySlotIdx++;
             reliefObj = {
+              code: piece.code, accentCode: accent?.code,
               faceName: fname,
               isBackWave: fname === 'Back',
               layer2,
               layer3,
-              sheetPos: new THREE.Vector3(
-                44.5 + col * 7.8,
-                t * 0.9,
-                -22 + row * 7.4
-              ),
             };
             reliefMeshes.push(reliefObj);
           }
@@ -774,7 +792,7 @@ export class KTBoardScene {
 
       // Scrap waste matrix
       const scrapGroup = new THREE.Group();
-      const pad = 1.4;
+      const pad = scrapPad;
       const scrapConfigs = [
         { sw: d + pad, sh: d + pad, x: -w / 2 - (d + pad) / 2, y: h / 2 + (d + pad) / 2 },
         { sw: d + w + pad, sh: d + pad, x: w / 2 + (d + w + pad) / 2, y: h / 2 + (d + pad) / 2 },
@@ -807,11 +825,15 @@ export class KTBoardScene {
       // Sheet 2 static placeholders
       const sheet2Placeholders = [];
       for (const rm of reliefMeshes) {
-        const clone = new THREE.Mesh(rm.layer2.geometry, rm.layer2.material);
-        clone.position.copy(rm.sheetPos);
-        clone.rotation.x = -Math.PI / 2;
-        this.sheet2Group.add(clone);
-        sheet2Placeholders.push({ clone, targetObj: rm });
+        for (const layer of [2, 3]) {
+          const mesh = layer === 2 ? rm.layer2 : rm.layer3;
+          if (!mesh) continue;
+          const clone = new THREE.Mesh(mesh.geometry, mesh.material);
+          clone.name = layer === 2 ? rm.code : rm.accentCode;
+          clone.rotation.x = -Math.PI / 2;
+          this.sheet2Group.add(clone);
+          sheet2Placeholders.push({ clone, layer, mesh, targetObj: rm });
+        }
       }
 
       this.partRigMap.set(part.id, {
@@ -832,7 +854,30 @@ export class KTBoardScene {
       });
     }
 
+    this.trayCenterX = 0;
+    let rightEdge = frameLimit;
+    if (this.sheet2Group.children.length) {
+      const thickness = t * 0.85;
+      const { width, depth } = arrangeTray(this.sheet2Group.children, thickness);
+      const tray = new THREE.Mesh(new THREE.BoxGeometry(width, thickness, depth),
+        [foamMat, foamMat, scrapTopMat, backMat, foamMat, foamMat]);
+      tray.position.y = thickness / 2;
+      tray.receiveShadow = true;
+      this.sheet2Group.add(tray);
+      this.disposables.push(tray.geometry);
+      const left = rightLimit + 4;
+      this.trayCenterX = left + width / 2;
+      rightEdge = left + width;
+    }
+    // Keep both boards on the work surface even at the larger display scale.
+    this.overviewCenter = (rightEdge - frameLimit) * this.physicalScale / 2;
+    this.overviewWidth = (rightEdge + frameLimit) * this.physicalScale;
+    const benchWidth = Math.max(132, this.overviewWidth + 10);
+    this.cuttingMat.scale.x = benchWidth / 132;
+    this.desk.scale.x = (benchWidth + 10) / 142;
+    this.cuttingMat.position.x = this.desk.position.x = Math.max(0, rightEdge * this.physicalScale + 4 - benchWidth / 2);
     this.setProgress(this.progress);
+    if (this.cameraMode === 'top') this.setCameraPreset('top');
   }
 
   setParams({ pxCm, boardThickMm, outerMode, reliefDepth, showGuides, showTabs, poseEnabled, explodeEnabled }) {
@@ -853,11 +898,27 @@ export class KTBoardScene {
     }
   }
 
+  _overviewCamera(top, split = false) {
+    const x = this.overviewCenter;
+    const target = new THREE.Vector3(x, 0, 0);
+    const offset = top ? new THREE.Vector3(0, 102, 12) :
+      new THREE.Vector3(0, split ? 74 : 78, split ? 58 : 52);
+    // Reserve the side panels and account for the near edge of the tilted mat.
+    const space = Math.max(0.4, 1 - 620 / this.canvas.clientWidth);
+    const halfFov = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const distance = this.overviewWidth / (2 * space * this.camera.aspect * halfFov);
+    const nearEdge = 35 * this.physicalScale * offset.z / offset.length();
+    offset.setLength(Math.max(offset.length(), distance + nearEdge, 110 * this.physicalScale));
+    return { position: offset.add(target), target };
+  }
+
   setCameraPreset(mode) {
+    this.requestRender();
     this.cameraMode = mode;
     if (mode === 'top') {
-      this._camTargetGoal = new THREE.Vector3(0, 0, 0);
-      this._camPosGoal = new THREE.Vector3(0, 102, 12);
+      const view = this._overviewCamera(true);
+      this._camTargetGoal = view.target;
+      this._camPosGoal = view.position;
     } else if (mode === 'iso') {
       this._camTargetGoal = new THREE.Vector3(0, 15, 0);
       this._camPosGoal = new THREE.Vector3(34, 34, 42);
@@ -871,6 +932,7 @@ export class KTBoardScene {
   }
 
   focusPart(partId) {
+    this.requestRender();
     this.selectedPartId = this.selectedPartId === partId ? null : partId;
     if (!this.selectedPartId) {
       this.setCameraPreset('auto');
@@ -900,7 +962,15 @@ export class KTBoardScene {
    *   0.85 - 1.00 : Stage 6 - Final Assembly onto Custom KT Pedestal
    */
   setProgress(p) {
-    this.progress = clamp01(p);
+    const next = clamp01(p);
+    // The first 12% is a static overview. Do not rebuild its transforms each tick.
+    if (next < 0.12 && this.progress < 0.12 && this._inFrame && next !== this.progress) {
+      this.progress = next;
+      return;
+    }
+    this.progress = next;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.requestRender();
     const t = this.boardThickUnits;
 
     const splitT = smoothstep(0.14, 0.28, this.progress);
@@ -909,11 +979,12 @@ export class KTBoardScene {
 
     // Stage 5: Airborne levitation & 360° front+back relief mounting
     const airRiseT = smoothstep(0.60, 0.66, this.progress);
-    const waveFront2T = smoothstep(0.65, 0.70, this.progress);
-    const waveFront3T = smoothstep(0.68, 0.725, this.progress);
+    const enhanced = this.craftData.accents.length > 0;
+    const waveFront2T = smoothstep(0.65, enhanced ? 0.68 : 0.70, this.progress);
+    const waveFront3T = smoothstep(0.68, 0.71, this.progress);
     const spinToBackT = smoothstep(0.71, 0.76, this.progress);
-    const waveBack2T = smoothstep(0.75, 0.80, this.progress);
-    const waveBack3T = smoothstep(0.78, 0.825, this.progress);
+    const waveBack2T = smoothstep(0.75, enhanced ? 0.78 : 0.80, this.progress);
+    const waveBack3T = smoothstep(0.78, 0.81, this.progress);
     const spinToFrontT = smoothstep(0.81, 0.855, this.progress);
 
     // Stage 6: Final assembly
@@ -924,11 +995,11 @@ export class KTBoardScene {
     this.outerFrameGroup.position.y = frameOut * 10;
     this.outerFrameGroup.scale.setScalar(1 + frameOut * 0.08);
 
-    const s2Vis = this.outerMode === 'relief' && this.progress < 0.80;
+    const s2Vis = this.trayCenterX > 0 && this.progress < 0.80;
     this.sheet2Group.visible = s2Vis;
     if (s2Vis) {
       const s2Out = smoothstep(0.64, 0.76, this.progress);
-      this.sheet2Group.position.x = s2Out * 30;
+      this.sheet2Group.position.x = this.trayCenterX + s2Out * 30;
     }
 
     // Glowing airborne showcase ring on cutting mat during Stage 5
@@ -999,8 +1070,8 @@ export class KTBoardScene {
       scrapGroup.visible = localWeed < 0.98;
       if (scrapGroup.visible) {
         for (const sp of scrapPieces) {
-          sp.mesh.position.x = sp.baseX + sp.dirX * localWeed * 6;
-          sp.mesh.position.y = sp.baseY + sp.dirY * localWeed * 6;
+          sp.mesh.position.x = sp.baseX + sp.dirX * localWeed * this.scrapTravel;
+          sp.mesh.position.y = sp.baseY + sp.dirY * localWeed * this.scrapTravel;
           sp.mesh.position.z = -t / 2 + localWeed * 10;
           sp.mesh.rotation.x = localWeed * 0.45 * sp.dirY;
           sp.mesh.rotation.y = -localWeed * 0.35 * sp.dirX;
@@ -1025,38 +1096,19 @@ export class KTBoardScene {
       }
 
       // Airborne 2-Wave Relief Mounting (Front/Top/Side first, then Back while spun 180° in mid-air!)
-      for (const holder of rig.sheet2Placeholders) {
-        const isBack = holder.targetObj.isBackWave;
-        const w2 = isBack ? waveBack2T : waveFront2T;
-        const w3 = isBack ? waveBack3T : waveFront3T;
-
-        const showL2 = w2 > 0.02;
-        holder.clone.visible = w2 < 0.35;
-        holder.targetObj.layer2.visible = showL2;
-        if (showL2) {
-          const flyDist = (1 - w2) * 14.0;
-          const arcY = Math.sin(w2 * Math.PI) * 2.2;
-          holder.targetObj.layer2.position.set(
-            holder.targetObj.baseOffsetX,
-            holder.targetObj.baseOffsetY + arcY,
-            flyDist
-          );
-          holder.targetObj.layer2.scale.setScalar(lerp(0.65, 1.0, w2));
-        }
-
-        if (holder.targetObj.layer3) {
-          const showL3 = w3 > 0.02;
-          holder.targetObj.layer3.visible = showL3;
-          if (showL3) {
-            const flyDist3 = (1 - w3) * 12.0;
-            holder.targetObj.layer3.position.set(
-              holder.targetObj.baseOffsetX,
-              holder.targetObj.baseOffsetY,
-              flyDist3
-            );
-            holder.targetObj.layer3.scale.setScalar(lerp(0.6, 1.0, w3));
-          }
-        }
+      for (const { clone, layer, mesh, targetObj } of rig.sheet2Placeholders) {
+        const accent = layer === 3;
+        const progress = targetObj.isBackWave
+          ? (accent ? waveBack3T : waveBack2T)
+          : (accent ? waveFront3T : waveFront2T);
+        clone.visible = progress <= 0.02;
+        mesh.visible = !clone.visible;
+        if (!mesh.visible) continue;
+        const lift = this.explodeEnabled && accent ? 3 * asmT : 0;
+        mesh.position.set(targetObj.baseOffsetX,
+          targetObj.baseOffsetY + Math.sin(progress * Math.PI) * 2.2,
+          (1 - progress) * (accent ? 12 : 14) + lift);
+        mesh.scale.setScalar(lerp(0.65, 1, progress));
       }
 
       // Position interpolation: Sheet -> Split -> Airborne Gallery -> Final Assembled Character
@@ -1110,12 +1162,10 @@ export class KTBoardScene {
       const p = this.progress;
       const ps = this.physicalScale || 1;
       let goalPos, goalTarget;
-      if (p < 0.16) {
-        goalTarget = new THREE.Vector3(0, 0, 0);
-        goalPos = new THREE.Vector3(0, 78, 52);
-      } else if (p < 0.44) {
-        goalTarget = new THREE.Vector3(0, 1 * ps, 0);
-        goalPos = new THREE.Vector3(0, 74, 58);
+      if (p < 0.44) {
+        const view = this._overviewCamera(false, p >= 0.16);
+        goalPos = view.position;
+        goalTarget = view.target;
       } else if (p < 0.60) {
         goalTarget = new THREE.Vector3(0, 3 * ps, 2 * ps);
         goalPos = new THREE.Vector3(22, 46, 56);
@@ -1128,25 +1178,81 @@ export class KTBoardScene {
         goalTarget = new THREE.Vector3(0, lerp(17 * ps, 16 * ps, a), 0);
         goalPos = new THREE.Vector3(lerp(4 * ps, 22 * ps + 4, a), lerp(lerp(18, 23, ps), 24 * ps + 4, a), lerp(lerp(44, 56, ps), 34 * ps + 6, a));
       }
+      if (this.camera.position.distanceToSquared(goalPos) < 0.0001 &&
+          this.controls.target.distanceToSquared(goalTarget) < 0.0001) {
+        this.camera.position.copy(goalPos);
+        this.controls.target.copy(goalTarget);
+        return false;
+      }
       this.camera.position.lerp(goalPos, 1 - Math.exp(-3.8 * dt));
       this.controls.target.lerp(goalTarget, 1 - Math.exp(-3.8 * dt));
+      return true;
     } else if (this._camPosGoal && this._camTargetGoal) {
       this.camera.position.lerp(this._camPosGoal, 1 - Math.exp(-5 * dt));
       this.controls.target.lerp(this._camTargetGoal, 1 - Math.exp(-5 * dt));
-      if (this.camera.position.distanceTo(this._camPosGoal) < 0.25) {
+      if (this.camera.position.distanceTo(this._camPosGoal) < 0.03 &&
+          this.controls.target.distanceTo(this._camTargetGoal) < 0.03) {
+        this.camera.position.copy(this._camPosGoal);
+        this.controls.target.copy(this._camTargetGoal);
         this._camPosGoal = null;
         this._camTargetGoal = null;
       }
+      return !!this._camPosGoal;
+    }
+    return false;
+  }
+
+  setFrameLimit(fps) {
+    this._interval = fps > 0 ? 1000 / fps : 0;
+    this._nextFrame = 0;
+  }
+
+  setSuspended(suspended) {
+    if (this._suspended === suspended) return;
+    this._suspended = suspended;
+    if (suspended) {
+      if (this._raf !== null) cancelAnimationFrame(this._raf);
+      this._raf = this._lastFrame = null;
+      this._nextFrame = 0;
+    } else {
+      this.requestRender();
     }
   }
 
-  _animate() {
-    this._raf = requestAnimationFrame(() => this._animate());
-    const dt = Math.min(0.05, this.clock.getDelta());
-    const elapsed = this.clock.elapsedTime;
+  requestRender() {
+    this._dirty = true;
+    this._schedule();
+  }
 
+  _schedule() {
+    if (!this._suspended && !this._inFrame && this._raf === null) {
+      this._raf = requestAnimationFrame(this._frame);
+    }
+  }
+
+  // One clock for timeline, stage transitions, camera damping and WebGL. Keep
+  // fractional frame deadlines (e.g. 30 fps on 144 Hz) but never replay a backlog.
+  _frame(now) {
+    this._raf = null;
+    if (this._suspended) return;
+    if (now + 0.5 < this._nextFrame) {
+      this._schedule();
+      return;
+    }
+    const dt = this._lastFrame === null ? 0 : (now - this._lastFrame) / 1000;
+    this._lastFrame = now;
+    if (this._nextFrame + this._interval <= now) this._nextFrame = now;
+    this._nextFrame += this._interval;
+    this._inFrame = true;
+    const advancing = this.advanceTimeline?.(dt);
+    const posing = this.poseEnabled && this.progress === 1;
+    const moving = advancing || posing;
+    if (moving) this._elapsed += dt;
+    const elapsed = this._elapsed;
+    const hovering = advancing && this.progress > 0.63 && this.progress < 0.85;
+    const swaying = moving && this.poseEnabled && this.progress > 0.95;
     // Gentle hover bob during Stage 5 airborne mounting
-    if (this.progress > 0.63 && this.progress < 0.85) {
+    if (hovering) {
       const hoverAmp = Math.sin(clamp01((this.progress - 0.63) / 0.22) * Math.PI) * 0.35;
       let idx = 0;
       for (const rig of this.partRigMap.values()) {
@@ -1155,7 +1261,7 @@ export class KTBoardScene {
       }
     }
 
-    if (this.poseEnabled && this.progress > 0.95) {
+    if (swaying) {
       const w = smoothstep(0.95, 1.0, this.progress);
       const sway = Math.sin(elapsed * 1.9);
       const rArm = this.partRigMap.get('R_ARM')?.partGroup;
@@ -1170,9 +1276,16 @@ export class KTBoardScene {
       if (head) head.rotation.set(0.02 * w, Math.sin(elapsed * 0.9) * 0.15 * w, 0);
     }
 
-    this._updateAutoCamera(dt);
-    this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    const travel = this._updateAutoCamera(Math.min(0.1, dt));
+    const damping = this.controls.update();
+    if (hovering || swaying) this.renderer.shadowMap.needsUpdate = true;
+    if (this._dirty || travel || damping || hovering || swaying) {
+      this.renderer.render(this.scene, this.camera);
+      this._dirty = false;
+    }
+    this._inFrame = false;
+    if (moving || travel || damping) this._schedule();
+    else this._lastFrame = null;
   }
 
   resize() {
@@ -1180,11 +1293,16 @@ export class KTBoardScene {
     const h = this.canvas.clientHeight || window.innerHeight;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h, false);
+    this.renderer.setDrawingBufferSize(w, h, Math.min(window.devicePixelRatio, this._maxPixelRatio));
+    if (this.cameraMode === 'top') this.setCameraPreset('top');
+    this.requestRender();
   }
 
   dispose() {
-    cancelAnimationFrame(this._raf);
+    this.setSuspended(true);
+    this.controls.dispose();
+    this.benchLight.shadow.dispose();
+    this.sculptLight.shadow.dispose();
     this._clearModel();
     this.renderer.dispose();
   }

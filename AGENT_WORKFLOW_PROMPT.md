@@ -36,11 +36,12 @@
    - 观察头部正面 (Front, 8×8) 眼睛所在像素区域，给出 eyeProtectRect（通常为 {"x0":1,"y0":4,"x1":6,"y1":7}），确保刘海立体件实心化后绝不遮挡眼睛。
    - 根据角色风格命名 projectName（中文/英文）与底座铭牌 plaqueText（简短英文/拼音，≤20字符）。
    - 除非用户指定，scalePxCm = 1.0（成品高 32 cm）、boardThickMm = 5。指定 1.5 时成品高 48 cm；不要为塞进固定板面缩小图案。
+   - 三层加强叠贴设 reliefDepth="sculpted"，CLI 加 --relief-depth sculpted；标准双层为 "standard"。先贴 R 件，再贴同号 A 件。第三层只取第二层上有支撑、避开保护区的连续加厚区域，须独立套排并在清单标出对应关系。
 4. **黑线裁切与套排（网页、脚本均执行）**
    - 主盒与贴片紧凑合版，可旋转 90° 的整数倍，不镜像。用贴片填空，件间净距和板边留量至少 3 mm。按实际皮肤轮廓校验；放不下就重新排版，不裁掉零件。
    - 打印图只保留原色像素图案和 0.46 mm 黑实线。沿 6 个主盒及所有贴片的真实轮廓画闭合线，含内孔和 7 个粘舌/盒；白色粘舌保留，根部不是裁切线。禁止画像素格线、矩形包围框、标题、编号、刻度、辅助线或说明。
    - 单独交付同尺寸、同位置的折线示意，黑实线裁穿、蓝虚线只折不裁穿（含粘舌根部）。先裁内孔，再裁外轮廓。用独立装配表说明方向与贴合坐标。
-   - 给出实际板面尺寸、外轮廓数与内孔数。仅 MOON 默认皮肤在 1 cm/px、默认提取参数下的验收样例为 600 × 500 mm、25 件、4 内孔；不要对其他皮肤硬套数量。
+   - 给出实际板面尺寸、外轮廓数与内孔数。仅 MOON 标准双层在 1 cm/px、默认提取参数下的验收样例为 600 × 500 mm、25 件、4 内孔；不要对其他皮肤硬套数量。
 5. **交付方式（二选一）**
    - **本地脚本一键生成（推荐）**：
      运行 `python scripts/kt_pipeline.py "<皮肤路径>" --name "<角色名>" --plaque "<铭牌>" --model auto --scale 1.0 --thickness 5`
@@ -58,6 +59,7 @@
   "scalePxCm": 1.0,
   "boardThickMm": 5,
   "minReliefPixels": 10,
+  "reliefDepth": "standard",
   "eyeProtectRect": { "x0": 1, "y0": 4, "x1": 6, "y1": 7 },
   "craftNotes": "简要工艺说明（骨架类型、主要立体件特征）",
   "skinDataUrl": "data:image/png;base64,<64x64清洗后PNG的base64>"
@@ -76,6 +78,9 @@
 python -m pip install Pillow PyMuPDF
 # 示例 1：自动检测骨架，生成 32cm 成品的导入包、黑线裁切图和折线示意
 python scripts/kt_pipeline.py "E:\MC\48af8b9d69395463.png" --name "MOON_32cm" --plaque "MOON · 32CM EDITION"
+
+# 三层版（另存，保留原双层图纸）
+python scripts/kt_pipeline.py "public/skin.png" --name MOON_3L --relief-depth sculpted
 
 # 示例 2：指定 Steve 4px 骨架与桌面迷你版 32cm 比例 (1px = 1.0cm)
 python scripts/kt_pipeline.py "path\to\steve_skin.png" --name "STEVE" --model steve --scale 1.0 --thickness 3
@@ -96,6 +101,7 @@ python scripts/kt_pipeline.py "path\to\any_skin.png" --name "HERO" --pack-only
 | `modelType` | `"alex"` \| `"steve"` | 否 | 骨架类型，留空或省略时网页会自动检测 |
 | `scalePxCm` | number | 否 | 物理比例（网页 `1.0` / `1.5` cm/px，默认 `1.0`） |
 | `boardThickMm` | number | 否 | KT 板厚度（`3`、`5` 或 `8` mm，默认 `5`） |
+| `reliefDepth` | string | 否 | `standard` 双层（CLI 默认） / `sculpted` 三层（网页初始选项） |
 | `minReliefPixels` | number | 否 | 最小浮雕面积阈值（默认 `10` px，过滤小碎块） |
 | `eyeProtectRect` | `{x0,y0,x1,y1}` | 否 | 头部正面眼睛保护区（防止刘海实心化遮眼，默认 `1,4,6,7`） |
 | `craftNotes` | string | 否 | 工艺摘要说明，导入后在弹窗与右侧面板展示 |

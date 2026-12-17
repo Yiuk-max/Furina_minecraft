@@ -4,7 +4,6 @@ import {
   loadSkinImage,
   parseUploadedAsset,
   buildKtPackJson,
-  extractCraftReliefPieces,
 } from './skinData.js';
 import { KTBoardScene } from './ktBoardScene.js';
 import { blueprint, drawSheet } from './blueprintGenerator.js';
@@ -64,7 +63,7 @@ async function bootstrap() {
     reliefDepth: 'sculpted',
     showGuides: true,
     showTabs: true,
-    poseEnabled: true,
+    poseEnabled: false,
     explodeEnabled: false,
     progress: 0,
     playing: false,
@@ -72,15 +71,38 @@ async function bootstrap() {
     activeSheetTab: 'combined',
   };
 
-  let derived = extractCraftReliefPieces(state.skinCanvas, {
-    modelType: state.modelType,
-    minPixels: state.minReliefPixels,
-    eyeProtectRect: state.eyeProtectRect,
-  });
-
+  const fpsSelect = document.getElementById('select-fps');
+  const qualitySelect = document.getElementById('select-quality');
+  function restoreSetting(select, key) {
+    const value = localStorage.getItem(key);
+    if (Array.from(select.options).some(option => option.value === value)) select.value = value;
+    return select.value;
+  }
+  state.fps = Number(restoreSetting(fpsSelect, 'kt_studio_fps'));
+  state.quality = restoreSetting(qualitySelect, 'kt_studio_quality');
   const sceneCanvas = document.getElementById('scene-canvas');
   const ktScene = new KTBoardScene(sceneCanvas, state.skinCanvas, state);
   window.addEventListener('resize', () => ktScene.resize());
+  fpsSelect.addEventListener('change', () => {
+    ktScene.setFrameLimit(Number(fpsSelect.value));
+    localStorage.setItem('kt_studio_fps', fpsSelect.value);
+  });
+  qualitySelect.addEventListener('change', () => {
+    ktScene.setQuality(qualitySelect.value);
+    localStorage.setItem('kt_studio_quality', qualitySelect.value);
+  });
+
+  const modal = document.getElementById('blueprint-modal');
+  const aiModal = document.getElementById('ai-modal');
+  function syncRendering() {
+    ktScene.setSuspended(document.hidden || !modal.classList.contains('hidden') || !aiModal.classList.contains('hidden'));
+  }
+  function showModal(dialog, visible) {
+    dialog.classList.toggle('hidden', !visible);
+    syncRendering();
+  }
+  document.addEventListener('visibilitychange', syncRendering);
+  syncRendering();
 
   // DOM references
   const slider = document.getElementById('timeline-slider');
@@ -109,13 +131,8 @@ async function bootstrap() {
   const selectScale = document.getElementById('select-scale');
   const selectThickness = document.getElementById('select-thickness');
 
-  function recomputeCraftData() {
-    derived = extractCraftReliefPieces(state.skinCanvas, {
-      modelType: state.modelType,
-      minPixels: state.minReliefPixels,
-      eyeProtectRect: state.eyeProtectRect,
-    });
-  }
+  const outerSelect = document.getElementById('select-outer-mode');
+  const depthSelect = document.getElementById('select-relief-depth');
 
   function refreshPreviewCanvas() {
     const previewCanvas = document.getElementById('skin-preview-canvas');
@@ -127,7 +144,7 @@ async function bootstrap() {
 
   function renderPartsList() {
     partsListEl.innerHTML = '';
-    for (const p of derived.parts) {
+    for (const p of ktScene.craftData.parts) {
       const item = document.createElement('div');
       item.className = 'part-item' + (ktScene.selectedPartId === p.id ? ' active' : '');
       const w = (p.w * state.pxCm).toFixed(1);
@@ -150,10 +167,22 @@ async function bootstrap() {
     document.getElementById('stat-model').textContent = modelText;
     document.getElementById('stat-height').textContent = `${(32 * state.pxCm).toFixed(1)} cm`;
     document.getElementById('stat-thick').textContent = `${state.boardThickMm} mm`;
-    document.getElementById('stat-islands').textContent = `${derived.pieces.length} 块 (精简)`;
+    const { bases, accents } = ktScene.craftData;
+    outerSelect.value = state.outerMode;
+    depthSelect.value = state.reliefDepth;
+    depthSelect.disabled = state.outerMode !== 'relief';
+    const enhanced = state.reliefDepth === 'sculpted';
+    const layers = depthSelect.disabled ? '无独立贴片' : enhanced
+      ? '二层 ' + bases.length + ' · 三层 ' + accents.length
+      : '二层 ' + bases.length + ' 块';
+    document.getElementById('stat-islands').textContent = (bases.length + accents.length) + ' 件';
+    document.getElementById('layer-note').textContent = depthSelect.disabled ? '仅独立浮雕模式可选叠层。'
+      : !bases.length ? '没有符合条件的贴片。'
+      : enhanced && !accents.length ? '未找到可加厚的连续区域，当前只有二层。'
+      : enhanced ? '第二层 ' + bases.length + ' 件 · 第三层 ' + accents.length + ' 件' : '每个贴片面只加一层。';
     document.getElementById('loaded-project-name').textContent = state.projectName;
     document.getElementById('loaded-project-notes').textContent =
-      `骨架：${modelText} · 比例 1px=${state.pxCm}cm (总高 ${(32 * state.pxCm).toFixed(1)}cm) · 共 ${derived.pieces.length} 块精简浮雕件` +
+      `骨架：${modelText} · 比例 1px=${state.pxCm}cm (总高 ${(32 * state.pxCm).toFixed(1)}cm) · ${layers}` +
       (state.craftNotes ? ` · ${state.craftNotes}` : '');
     selectModelType.value = state.modelType;
     selectScale.value = Math.abs(state.pxCm - 1) < 0.25 ? '1' : '1.5';
@@ -162,12 +191,17 @@ async function bootstrap() {
     renderPartsList();
   }
 
+  let displayedStage = -1;
   function updateUIForProgress(p) {
-    slider.value = Math.round(p * 1000);
-    progressReadout.textContent = `${Math.round(p * 100)}%`;
+    const value = Math.round(p * 1000);
+    if (slider.valueAsNumber !== value) slider.value = value;
+    const percent = Math.round(p * 100) + '%';
+    if (progressReadout.textContent !== percent) progressReadout.textContent = percent;
 
     let activeIdx = STAGE_INFO.findIndex(s => p <= s.max);
     if (activeIdx === -1) activeIdx = STAGE_INFO.length - 1;
+    if (activeIdx === displayedStage) return;
+    displayedStage = activeIdx;
     const info = STAGE_INFO[activeIdx];
     stageTitleEl.textContent = info.title;
     stageDescEl.textContent = info.desc;
@@ -184,7 +218,10 @@ async function bootstrap() {
     updateUIForProgress(state.progress);
   }
 
+  let tween = null;
   function togglePlay(forceState) {
+    tween = null;
+    ktScene.requestRender();
     state.playing = forceState !== undefined ? forceState : !state.playing;
     if (state.playing && state.progress >= 0.999) {
       setProgress(0);
@@ -215,37 +252,25 @@ async function bootstrap() {
     });
   });
 
-  let tweenRaf = null;
   function animateProgressTo(target, durationMs = 550) {
-    if (tweenRaf) cancelAnimationFrame(tweenRaf);
-    const start = state.progress;
-    const t0 = performance.now();
-    function step(now) {
-      const k = Math.min(1, (now - t0) / durationMs);
-      const ease = k * (2 - k);
-      setProgress(start + (target - start) * ease);
-      if (k < 1) tweenRaf = requestAnimationFrame(step);
-    }
-    tweenRaf = requestAnimationFrame(step);
+    if (state.playing) togglePlay(false);
+    tween = { start: state.progress, target, duration: durationMs / 1000, elapsed: 0 };
+    ktScene.requestRender();
   }
 
-  // Full 6-stage playback cycle (~28s at 1x so mid-air 360° front+back mounting is clearly visible!)
-  let lastTime = performance.now();
-  function tickPlayback(now) {
-    const dt = (now - lastTime) / 1000;
-    lastTime = now;
-    if (state.playing) {
-      const next = state.progress + (dt * state.speed) / 28;
-      if (next >= 1) {
-        setProgress(1);
-        togglePlay(false);
-      } else {
-        setProgress(next);
-      }
+  // Advance only on a scheduled 3D frame. Background time never enters dt.
+  ktScene.advanceTimeline = dt => {
+    if (tween) {
+      tween.elapsed += dt;
+      const k = Math.min(1, tween.elapsed / tween.duration);
+      setProgress(tween.start + (tween.target - tween.start) * k * (2 - k));
+      if (k === 1) tween = null;
+    } else if (state.playing && dt > 0) {
+      setProgress(state.progress + dt * state.speed / 28);
+      if (state.progress === 1) togglePlay(false);
     }
-    requestAnimationFrame(tickPlayback);
-  }
-  requestAnimationFrame(tickPlayback);
+    return state.playing || !!tween;
+  };
 
   document.querySelectorAll('.speed-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -270,7 +295,6 @@ async function bootstrap() {
   // Parameter selectors
   selectModelType.addEventListener('change', (e) => {
     state.modelType = e.target.value;
-    recomputeCraftData();
     ktScene.loadProject({ modelType: state.modelType });
     updateStats();
   });
@@ -285,13 +309,15 @@ async function bootstrap() {
     ktScene.setParams({ boardThickMm: state.boardThickMm });
     updateStats();
   });
-  document.getElementById('select-outer-mode').addEventListener('change', (e) => {
+  outerSelect.addEventListener('change', (e) => {
     state.outerMode = e.target.value;
     ktScene.setParams({ outerMode: state.outerMode });
+    updateStats();
   });
-  document.getElementById('select-relief-depth').addEventListener('change', (e) => {
+  depthSelect.addEventListener('change', (e) => {
     state.reliefDepth = e.target.value;
     ktScene.setParams({ reliefDepth: state.reliefDepth });
+    updateStats();
   });
 
   document.getElementById('chk-guides').addEventListener('change', (e) => {
@@ -334,8 +360,11 @@ async function bootstrap() {
       state.craftNotes = payload.craftNotes;
       state.skinCanvas = payload.skinCanvas;
 
-      recomputeCraftData();
+      state.reliefDepth = payload.reliefDepth ?? state.reliefDepth;
+      state.outerMode = payload.outerMode ?? state.outerMode;
       ktScene.loadProject({
+        reliefDepth: state.reliefDepth,
+        outerMode: state.outerMode,
         skinCanvas: state.skinCanvas,
         modelType: state.modelType,
         plaqueText: state.plaqueText,
@@ -347,7 +376,7 @@ async function bootstrap() {
       updateStats();
 
       // Close modal and start fresh playback from Stage 1 so user immediately watches the new build!
-      aiModal.classList.add('hidden');
+      showModal(aiModal, false);
       ktScene.setCameraPreset('auto');
       setProgress(0);
       togglePlay(true);
@@ -373,23 +402,22 @@ async function bootstrap() {
   });
 
   // AI Workflow Modal
-  const aiModal = document.getElementById('ai-modal');
   const aiPanelUpload = document.getElementById('ai-panel-upload');
   const aiPanelPrompt = document.getElementById('ai-panel-prompt');
   const promptTextarea = document.getElementById('agent-prompt-text');
   promptTextarea.value = STANDARD_AGENT_PROMPT;
 
   document.getElementById('btn-ai-modal').addEventListener('click', () => {
-    aiModal.classList.remove('hidden');
+    showModal(aiModal, true);
   });
   document.getElementById('btn-close-ai-modal').addEventListener('click', () => {
-    aiModal.classList.add('hidden');
+    showModal(aiModal, false);
   });
   document.getElementById('btn-ai-done').addEventListener('click', () => {
-    aiModal.classList.add('hidden');
+    showModal(aiModal, false);
   });
   aiModal.addEventListener('click', (e) => {
-    if (e.target === aiModal) aiModal.classList.add('hidden');
+    if (e.target === aiModal) showModal(aiModal, false);
   });
 
   document.querySelectorAll('.ai-tab-btn').forEach(btn => {
@@ -452,7 +480,6 @@ async function bootstrap() {
   // =========================================================================
   // Blueprint Export Modal
   // =========================================================================
-  const modal = document.getElementById('blueprint-modal');
   const bpCanvas = document.getElementById('blueprint-preview-canvas');
   const previewBox = document.getElementById('sheet-preview-box');
   const bomBox = document.getElementById('bom-box');
@@ -460,7 +487,8 @@ async function bootstrap() {
 
   let currentSheet;
   function refreshModalContent() {
-    const pieces = state.outerMode === 'merged' ? [] : derived.pieces;
+    const derived = ktScene.craftData;
+    const { pieces } = derived;
     const isBom = state.activeSheetTab === 'bom';
     const guide = state.activeSheetTab === 'cad';
     currentSheet = blueprint(state, derived, isBom ? 'combined' : state.activeSheetTab);
@@ -470,7 +498,8 @@ async function bootstrap() {
       return origin.join(', ') + ' mm · ' + '↑→↓←'[turns];
     };
     const spec = currentSheet ? width+' × '+height+' mm · '+state.boardThickMm+' mm KT 板 · '+count+' 件 · '+holes+' 个内孔' : '当前没有独立浮雕贴片';
-    modalSub.textContent = state.projectName + ' · ' + spec;
+    modalSub.textContent = state.projectName + ' · ' + spec +
+      (pieces.length && state.activeSheetTab !== 'main' ? ' · 二层 ' + derived.bases.length + ' / 三层 ' + derived.accents.length : '');
     previewBox.classList.toggle('hidden', isBom || !currentSheet);
     bomBox.classList.toggle('hidden', !isBom && !!currentSheet);
     document.getElementById('blueprint-actions').classList.toggle('hidden',isBom || !currentSheet);
@@ -488,16 +517,16 @@ async function bootstrap() {
         return `<tr><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${w}×${h}×${d} cm</td><td>${position(p.id)}</td><td>仅 ${allowedCn}（接触面清零）</td></tr>`;
       }).join('');
       const pieceRows = pieces.map(isl =>
-        `<tr><td><code>${isl.code}</code></td><td>${isl.partId}</td><td>${isl.faceCn}</td><td>${position(isl.code)}</td><td>(${isl.x0}, ${isl.y0})</td><td>${(isl.w * state.pxCm).toFixed(1)}×${(isl.h * state.pxCm).toFixed(1)} cm</td></tr>`
+        `<tr><td><code>${isl.code}</code></td><td>${isl.layer === 3 ? `三层 → ${isl.parentCode}` : '二层'}</td><td>${isl.partId}</td><td>${isl.faceCn}</td><td>${position(isl.code)}</td><td>(${isl.x0}, ${isl.y0})</td><td>${(isl.w * state.pxCm).toFixed(1)}×${(isl.h * state.pxCm).toFixed(1)} cm</td></tr>`
       ).join('');
       bomBox.innerHTML = `
-        <p><strong>合版位置</strong>：从板面左上角量到部件外接框左上角，箭头指原图上方。贴合坐标按原面左上角计算。</p>
+        <p><strong>合版位置</strong>：从板面左上角量到部件外接框左上角，箭头指原图上方。贴合坐标均从原面左上角起算。先贴二层 R 件，再将三层 A 件贴到同号 R 件上。</p>
         <table class="bom-table">
           <thead><tr><th>编号</th><th>部件</th><th>成品尺寸</th><th>合版位置 / 朝向</th><th>立体贴片面分配</th></tr></thead>
           <tbody>${partRows}</tbody>
         </table>
         <table class="bom-table" style="margin-top:14px;">
-          <thead><tr><th>贴片号</th><th>部件</th><th>贴合面</th><th>合版位置 / 朝向</th><th>贴合坐标(px)</th><th>实际尺寸</th></tr></thead>
+          <thead><tr><th>贴片号</th><th>层级 / 贴到</th><th>部件</th><th>贴合面</th><th>合版位置 / 朝向</th><th>贴合坐标(px)</th><th>实际尺寸</th></tr></thead>
           <tbody>${pieceRows}</tbody>
         </table>
       `;
@@ -505,14 +534,14 @@ async function bootstrap() {
   }
 
   document.getElementById('btn-blueprint-modal').addEventListener('click', () => {
-    modal.classList.remove('hidden');
+    showModal(modal, true);
     refreshModalContent();
   });
   document.getElementById('btn-close-modal').addEventListener('click', () => {
-    modal.classList.add('hidden');
+    showModal(modal, false);
   });
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.add('hidden');
+    if (e.target === modal) showModal(modal, false);
   });
 
   document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -537,7 +566,8 @@ async function bootstrap() {
     if (!currentSheet || state.activeSheetTab === 'bom') return;
     const slug = (state.projectName || 'KT').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_');
     const label = {combined:'黑线裁切',main:'黑线主盒',outer:'黑线贴片',cad:'折线示意_勿印'}[state.activeSheetTab];
-    const filename = slug+'_'+label+'_'+currentSheet.width+'x'+currentSheet.height+'mm.'+format;
+    const depth = state.outerMode === 'relief' ? (ktScene.craftData.accents.length ? '三层' : '双层') : '单层';
+    const filename = slug+'_'+depth+'_'+label+'_'+currentSheet.width+'x'+currentSheet.height+'mm.'+format;
     if (format === 'png') {
       bpCanvas.toBlob(blob => { if (blob) triggerDownload(blob, filename); }, 'image/png');
     } else {

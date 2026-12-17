@@ -381,6 +381,31 @@ def colored_cells(img):
             for y in range(img.height) for x in range(img.width) if img.getpixel((x, y))[3]]
 
 
+def add_accents(pieces, parts, min_pixels, eye_rect):
+    """Use the exact same second-layer support mask and accent selection as the studio."""
+    faces = {p['id']: get_face_rects(*p['inner'], p['w'], p['h'], p['d']) for p in parts}
+    bases = []
+    for p in pieces:
+        _, _, fw, fh, _ = faces[p['part_id']][p['face']]
+        cells = [dict(gx=x+p['x0'], gy=y+p['y0'], r=r, g=g, b=b)
+                 for x, y in p['cells'] for r, g, b, _ in [p['image'].getpixel((x, y))]]
+        bases.append(dict(code=p['code'], partId=p['part_id'], face=p['face'],
+                          faceW=fw, faceH=fh, cells=cells))
+    payload = dict(bases=bases, minPixels=min_pixels, eye=dict(zip(('x0','y0','x1','y1'), eye_rect)))
+    result = subprocess.run(['node', str(Path(__file__).with_name('render_sheets.mjs')), '--accents'],
+                            input=json.dumps(payload), capture_output=True, encoding='utf-8', check=True)
+    by_code = {p['code']: p for p in pieces}
+    accents = []
+    for a in json.loads(result.stdout):
+        image = Image.new('RGBA', (a['w'], a['h']))
+        for c in a['cells']:
+            image.putpixel((c['x'], c['y']), (c['r'], c['g'], c['b'], 255))
+        accents.append({**by_code[a['parentCode']], 'code': a['code'], 'parent': a['parentCode'],
+                        'x0': a['x0'], 'y0': a['y0'], 'w': a['w'], 'h': a['h'], 'image': image,
+                        'cells': [(c['x'], c['y']) for c in a['cells']], 'pixel_count': a['pixelCount']})
+    return pieces + accents
+
+
 def generate_sheets(out_dir, skin, parts, pieces, relief_masks, cfg):
     # Use the same geometry, rotations and vector print files as the web app.
     import pymupdf
@@ -434,8 +459,9 @@ def generate_html_guide(out_dir, parts, pieces, cfg, sheet):
 
     isl_rows = []
     for isl in pieces:
+        layer = '三层 → ' + isl['parent'] if 'parent' in isl else '二层'
         isl_rows.append(
-            f"<tr><td><code>{isl['code']}</code></td><td>{isl['part_id']}</td>"
+            f"<tr><td><code>{isl['code']}</code></td><td>{layer}</td><td>{isl['part_id']}</td>"
             f"<td>{isl['face_cn']} ({isl['face']})</td><td>({isl['x0']}, {isl['y0']})</td>"
             f"<td>{position(isl['code'])}</td><td>{isl['w']*px_cm:.1f} × {isl['h']*px_cm:.1f} cm ({isl['pixel_count']} px)</td></tr>"
         )
@@ -480,12 +506,12 @@ def generate_html_guide(out_dir, parts, pieces, cfg, sheet):
   <li>对照合版示意图，沿蓝虚线位置在背面开 V 槽，保留正面纸，不切穿。</li>
   <li>按黑实线裁穿：先裁 {sheet['holes']} 个内孔，再裁 {sheet['count']} 个外轮廓。保留黑线内的白色粘舌。</li>
   <li>沿 V 槽内折 90°，粘舌向内涂胶封盒。</li>
-  <li><strong>正背面粘贴 {len(pieces)} 块整体浮雕并总装</strong>：按下方坐标表将 {len(pieces)} 块外露面浮雕贴上，最后对齐颈部、肩部、髋部与双腿内侧平面胶粘或插榫组装即可。</li>
+  <li><strong>正背面粘贴 {len(pieces)} 块整体浮雕并总装</strong>：按原面左上角坐标先贴 R 件，再将 A 件贴到同号 R 件上（如有），最后对齐颈部、肩部、髋部与双腿内侧平面胶粘或插榫组装即可。</li>
 </ol>
 
 <h2>三、精简外层立体浮雕贴片清单（共 {len(pieces)} 块）</h2>
 <table>
-  <thead><tr><th>贴片编号</th><th>所属部件</th><th>贴合面</th><th>贴合起点 (px)</th><th>合版位置 / 朝向</th><th>贴片尺寸</th></tr></thead>
+  <thead><tr><th>贴片编号</th><th>层级 / 贴到</th><th>所属部件</th><th>贴合面</th><th>贴合起点 (px)</th><th>合版位置 / 朝向</th><th>贴片尺寸</th></tr></thead>
   <tbody>{"".join(isl_rows)}</tbody>
 </table>
 </body>
@@ -525,6 +551,9 @@ def run_pipeline(args):
         cleaned_img, parts, min_pixels=args.min_px, eye_rect=eye_rect
     )
 
+    base_count = len(pieces)
+    if args.relief_depth == 'sculpted':
+        pieces = add_accents(pieces, parts, args.min_px, eye_rect)
     project_name = args.name or os.path.splitext(os.path.basename(args.skin))[0]
     slug = make_slug(project_name)
     plaque_text = args.plaque or f"{re.sub(r'[^A-Za-z0-9 _.-]+', '', project_name).upper()[:12] or 'MC SKIN'} · KT 3D"
@@ -554,6 +583,7 @@ def run_pipeline(args):
         "scalePxCm": float(args.scale),
         "boardThickMm": float(args.thickness),
         "minReliefPixels": int(args.min_px),
+        "reliefDepth": args.relief_depth,
         "eyeProtectRect": {
             "x0": eye_rect[0],
             "y0": eye_rect[1],
@@ -566,6 +596,7 @@ def run_pipeline(args):
             "detectedModel": detected_model,
             "removedOutOfUvPixels": removed_px,
             "reliefPieceCount": len(pieces),
+            "accentPieceCount": len(pieces) - base_count,
             "frontAndSideReliefCount": front_other_count,
             "backReliefCount": back_count,
         },
@@ -600,6 +631,8 @@ def main():
     parser.add_argument("--model", choices=["auto", "alex", "steve"], default="auto", help="Arm skeleton model type")
     parser.add_argument("--scale", type=float, default=1.0, help="Physical cm per MC pixel (default 1.0 -> 32cm tall)")
     parser.add_argument("--thickness", type=float, default=5.0, help="KT board thickness in mm (default 5)")
+    parser.add_argument('--relief-depth', choices=['standard', 'sculpted'], default='standard',
+                        help='standard: two layers; sculpted: add third-layer accents')
     parser.add_argument("--min-px", type=int, default=10, help="Minimum pixel area for a relief piece (default 10)")
     parser.add_argument("--eye-rect", default="1,4,6,7", help="Protected HEAD Front eye window x0,y0,x1,y1 (default 1,4,6,7)")
     parser.add_argument("--notes", default="", help="Optional custom craft notes")

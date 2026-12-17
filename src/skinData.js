@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { accentPieces } from './reliefLayers.js';
 
 export const KTPACK_SCHEMA = 'kt-skin-package/v1';
 
@@ -203,6 +204,8 @@ export async function parseUploadedAsset(file) {
       pxCm: Number(pkg.scalePxCm) || 1,
       boardThickMm: Number(pkg.boardThickMm) || 5,
       minReliefPixels: Number(pkg.minReliefPixels) || 10,
+      reliefDepth: ['standard','sculpted'].includes(pkg.reliefDepth) ? pkg.reliefDepth : undefined,
+      outerMode: ['inner','merged','relief'].includes(pkg.outerMode) ? pkg.outerMode : undefined,
       eyeProtectRect: pkg.eyeProtectRect || { x0: 1, y0: 4, x1: 6, y1: 7 },
       craftNotes: pkg.craftNotes || '',
       skinCanvas: loaded.canvas,
@@ -243,6 +246,8 @@ export function buildKtPackJson(projectState, skinCanvas) {
     scalePxCm: projectState.pxCm ?? 1,
     boardThickMm: projectState.boardThickMm ?? 5,
     minReliefPixels: projectState.minReliefPixels ?? 10,
+    reliefDepth: projectState.reliefDepth,
+    outerMode: projectState.outerMode,
     eyeProtectRect: projectState.eyeProtectRect || { x0: 1, y0: 4, x1: 6, y1: 7 },
     craftNotes: projectState.craftNotes || '内侧接触面零浮雕防干涉，外露面4-连通整体加厚件。',
     skinDataUrl: skinCanvas.toDataURL('image/png'),
@@ -380,12 +385,15 @@ export function extractCraftReliefPieces(
   {
     modelType = 'alex',
     minPixels = 10,
+    reliefDepth = 'standard',
+    outerMode = 'relief',
     eyeProtectRect = { x0: 1, y0: 4, x1: 6, y1: 7 },
   } = {}
 ) {
   const parts = getPartsConfig(modelType);
   const pieces = [];
   const reliefMasks = new Map();
+  if (outerMode !== 'relief') return { parts, pieces, bases: [], accents: [], reliefMasks };
   let idx = 1;
 
   for (const part of parts) {
@@ -478,7 +486,7 @@ export function extractCraftReliefPieces(
       sctx.putImageData(subImg, 0, 0);
 
       pieces.push({
-        num: idx,
+        num: idx, layer: 2,
         code: `R${String(idx).padStart(2, '0')}`,
         partId: part.id,
         partName: part.name,
@@ -496,5 +504,6 @@ export function extractCraftReliefPieces(
     }
   }
 
-  return { parts, pieces, reliefMasks };
+  const accents = reliefDepth === 'sculpted' ? accentPieces(pieces, minPixels, eyeProtectRect) : [];
+  return { parts, bases: pieces, accents, pieces: [...pieces, ...accents], reliefMasks };
 }
