@@ -1,3 +1,9 @@
 node_modules/
 certs/
 *.log
+.env
+.env.*
+!.env.example
+server/kt
+server/*.exe
+server/*.exe~

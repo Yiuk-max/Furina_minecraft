@@ -177,6 +177,16 @@ html[data-mobile-device="true"] .mobile-notice {
   gap: 12px;
 }
 
+.hud-top a { text-decoration: none; white-space: nowrap; }
+.brand { min-width: 0; }
+.brand > div { min-width: 0; max-width: 24vw; }
+.brand h1,.brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { flex-shrink: 0; }
+body:not(.signed-in) :is(#btn-quick-upload,#btn-ai-modal,#btn-blueprint-modal,#ai-modal,#blueprint-modal),
+.signed-in .guest-only { display: none !important; }
+#uploading { position: fixed; top: 15%; left: 50%; transform: translateX(-50%); z-index: 1000; padding: 18px; border-radius: 12px; background: var(--surface-2); }
+@media (max-width: 1360px) { .stage-label, .stage-stepper .stage-sep { display: none; } }
+@media (max-width: 1120px) { .brand > div { display: none; } .hud-top .top-actions button span { display:none; } }
 .brand-badge {
   background: linear-gradient(135deg, var(--accent), var(--accent-strong));
   color: var(--accent-contrast);
@@ -805,3 +815,21 @@ html[data-mobile-device="true"] .mobile-notice {
   .hud-right { display: none; }
   .stage-label { display: none; }
 }
+
+/* Shared continuous corners. Keep the stage pills and circular controls round. */
+:root { --r-panel: 16px; --r-control: 10px; --r-small: 7px; }
+@supports (corner-shape: squircle) {
+  :root { --r-panel: 23px; --r-control: 15px; --r-small: 10px; }
+  :where(button, input, select, textarea, dialog, .surface, .brand-badge, .hud-top, .hud-left, .hud-right, .hud-bottom, .modal-card, .stage-card, .part-item, .dropzone, .import-status, .studio-library, .btn-secondary, .btn-primary, .continuous) { corner-shape: squircle; }
+  :is(.stage-btn, .stage-num, input[type=checkbox],input[type=range]) { corner-shape: round; }
+}
+:is(.hud-top,.hud-left,.hud-right,.hud-bottom,.modal-card,.surface) { border-radius: var(--r-panel); }
+:is(.btn-primary,.btn-secondary,.btn-icon,.stage-card,.btn-play,.dropzone,.studio-library,.import-status) { border-radius:var(--r-control); }
+:is(.brand-badge, .ctrl-row select,.part-item,.btn-chip,.btn-close,.btn-upload-mini,.tab-btn,.ai-tab-btn) { border-radius:var(--r-small); }
+.studio-library{display:flex;align-items:center;gap:8px;color:var(--text-main);font-size:13px;font-weight:600;padding:9px 10px;margin-bottom:14px;background:var(--surface-1);border:1px solid var(--panel-border);text-decoration:none}
+.studio-library span {margin-left:auto;color:var(--text-muted);font-size:11.5px;font-weight:400}
+.studio-library .ico,.studio-library:hover span{color:var(--accent)}
+.studio-library:hover{border-color:var(--accent-border)}
+.hud-top .stage-btn{white-space:nowrap}
+.hud-top .brand-badge:hover{filter:brightness(1.12)}
+@media(max-width:1510px){.hud-top .stage-btn{padding:6px 7px;gap:4px}.hud-top .stage-sep{width:4px}.hud-top .stage-stepper{gap:3px}}

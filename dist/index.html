@@ -1,507 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KT板 Minecraft 皮肤 3D 复刻与制图工作室</title>
-  <style>
-    .mobile-notice {
-      display: none;
-    }
-    html:not([data-mobile-device="true"]) .mobile-notice {
-      display: none !important;
-    }
-    html[data-mobile-device="true"] #app {
-      display: none !important;
-    }
-    html[data-mobile-device="true"] .mobile-notice {
-      display: flex !important;
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      min-height: 100%;
-      padding: 24px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: #070b14;
-      color: #f1f5f9;
-    }
-    @media (hover: none) and (pointer: coarse) {
-      html:not([data-mobile-device="false"]) #app {
-        display: none !important;
-      }
-      html:not([data-mobile-device="false"]) .mobile-notice {
-        display: flex !important;
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        min-height: 100%;
-        padding: 24px;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        background: #070b14;
-        color: #f1f5f9;
-      }
-    }
-  </style>
-  <script>
-    (function () {
-      var nav = window.navigator || {};
-      var ua = nav.userAgent || '';
-      var isMobile = false;
-
-      if (nav.userAgentData && nav.userAgentData.mobile === true) {
-        isMobile = true;
-      } else if (
-        !/WindowsWechat|MacWechat/i.test(ua) &&
-        /iPhone|iPod|Android|Windows Phone|IEMobile|BlackBerry|BB10|Opera Mini|webOS|HarmonyOS|OpenHarmony|ArkWeb|\bMobile\b/i.test(ua)
-      ) {
-        isMobile = true;
-      } else if (/Macintosh/i.test(ua) && (nav.maxTouchPoints || 0) > 1) {
-        isMobile = true;
-      } else if (typeof window.matchMedia === 'function') {
-        var coarsePrimary = window.matchMedia('(pointer: coarse)').matches;
-        var noHover = window.matchMedia('(hover: none)').matches;
-        var noFinePointer = !window.matchMedia('(any-pointer: fine)').matches;
-        if (coarsePrimary && (noHover || noFinePointer)) {
-          var isWindowsPC = /Windows NT/i.test(ua);
-          var shortestViewport = Math.min(
-            window.innerWidth || screen.width || 9999,
-            window.innerHeight || screen.height || 9999
-          );
-          if (!isWindowsPC || shortestViewport <= 768) {
-            isMobile = true;
-          }
-        }
-      }
-
-      document.documentElement.dataset.mobileDevice = isMobile ? 'true' : 'false';
-      if (isMobile) {
-        document.addEventListener('DOMContentLoaded', function () {
-          var notice = document.getElementById('mobile-notice');
-          if (notice) notice.removeAttribute('hidden');
-          var app = document.getElementById('app');
-          if (app) app.remove();
-        }, { once: true });
-      }
-    })();
-  </script>
-  <script type="module" crossorigin src="./assets/index-CttJpM--.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DNZ9KXJC.css">
-</head>
-<body>
-  <main id="mobile-notice" class="mobile-notice" role="alert" hidden>
-    <h1>请使用电脑打开</h1>
-    <p>本项目仅适合在电脑上使用，请在电脑浏览器中打开此页面。</p>
-  </main>
-  <div id="app">
-    <canvas id="scene-canvas"></canvas>
-
-    <!-- Top Header & 6-Stage Stepper -->
-    <header class="hud-top">
-      <div class="brand">
-        <div class="brand-badge">KT·3D</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>皮肤库 · KT板 3D 复刻工作室</title>
+    <script type="module" crossorigin src="./assets/index-DhBTRbyw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/presets-BRezSO6t.js">
+    <link rel="stylesheet" crossorigin href="./assets/presets-B_LGKM7O.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Ck00iSah.css">
+  </head>
+  <body class="library-app">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+      </symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10" />
+      </symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24">
+        <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <path d="m9 15 6-6M8 10l-3 3a4.3 4.3 0 1 0 6 6l3-3M10 8l3-3a4.3 4.3 0 1 1 6 6l-3 3" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 15V3m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" /></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+      <symbol id="i-bottom" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></symbol>
+      <symbol id="i-theme" viewBox="0 0 24 24">
+        <path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 4v16M15 6v12M18 8v8" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24">
+        <path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM4 21a8 6 0 0 1 16 0" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+      </symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24">
+        <path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M13 6 4 15l-1 6 6-1 12-12-5-5zM13 6l5 5" /></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 3H5v18h14V8zm0 0v5h5M5 18l5-6 4 4 2-2 3 3" />
+      </symbol>
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+      </symbol>
+      <symbol id="i-more" viewBox="0 0 24 24">
+        <path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5" />
+      </symbol>
+    </svg>
+    <header class="bar surface">
+      <button class="btn-icon" id="nav-toggle" aria-label="切换导航" aria-expanded="false">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu" /></svg>
+      </button>
+      <a class="brand" href="/"
+        ><span class="brand-badge">KT·3D</span>
         <div>
-          <h1 id="project-title-heading">Minecraft 定制 KT板 3D 复刻工作室</h1>
-          <p class="brand-sub" id="project-subtitle">Alex 3px 纤细模型 · 拆分 / 裁剪 / 折叠 / 空中360°正背贴片 / 总装</p>
+          <h1>KT板 3D 复刻工作室</h1>
+          <p class="brand-sub">Minecraft 皮肤与工程制图</p>
+        </div></a
+      >
+      <div class="account">
+        <button id="theme" class="btn-icon" title="切换科技蓝 / 工业橙" aria-label="切换配色">
+          <svg class="ico" aria-hidden="true"><use href="#i-theme" /></svg>
+        </button>
+        <span id="account-loading" role="status">正在加载账号…</span>
+        <button id="account-retry" class="btn-secondary" hidden>重试加载账号</button>
+        <div id="guest" hidden>
+          <button class="btn-secondary" data-auth="login">登录</button
+          ><button class="btn-primary" data-auth="register">免费注册</button>
         </div>
-      </div>
-
-      <nav class="stage-stepper" id="stage-stepper">
-        <button class="stage-btn active" data-stage="0" data-progress="0.05">
-          <span class="stage-num">01</span>
-          <span class="stage-label">整板原图</span>
-        </button>
-        <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="1" data-progress="0.22">
-          <span class="stage-num">02</span>
-          <span class="stage-label">板材拆分</span>
-        </button>
-        <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="2" data-progress="0.38">
-          <span class="stage-num">03</span>
-          <span class="stage-label">裁剪去废</span>
-        </button>
-        <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="3" data-progress="0.56">
-          <span class="stage-num">04</span>
-          <span class="stage-label">折叠成盒</span>
-        </button>
-        <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="4" data-progress="0.775">
-          <span class="stage-num">05</span>
-          <span class="stage-label">空中贴片</span>
-        </button>
-        <div class="stage-sep"></div>
-        <button class="stage-btn" data-stage="5" data-progress="1.00">
-          <span class="stage-num">06</span>
-          <span class="stage-label">总装成品</span>
-        </button>
-      </nav>
-
-      <div class="top-actions">
-        <button id="btn-theme-toggle" class="btn-icon" title="切换配色主题 (科技蓝 / 工业橙)" aria-label="切换配色主题">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8"/>
-            <path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/>
-          </svg>
-        </button>
-        <button id="btn-ai-modal" class="btn-secondary btn-with-icon">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/>
-            <path d="M4 7.5 12 12l8-4.5"/>
-            <path d="M12 12v9"/>
-          </svg>
-          <span>换肤 / 流水线导入</span>
-        </button>
-        <button id="btn-blueprint-modal" class="btn-primary btn-with-icon">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
-            <path d="M3 10h18"/>
-            <path d="M9 10v10"/>
-          </svg>
-          <span>工程制图与导出</span>
-        </button>
+        <div id="member" hidden>
+          <button
+            id="account-toggle"
+            aria-expanded="false"
+            aria-controls="account-menu"
+            aria-label="我的账号"
+          >
+            <svg class="ico" aria-hidden="true"><use href="#i-person" /></svg><span id="identity"></span>
+            <svg class="ico" aria-hidden="true"><use href="#i-bottom" /></svg>
+          </button>
+          <div id="account-menu" class="surface" hidden>
+            <div class="account-info"><strong data-email></strong><span data-role></span></div>
+            <a href="#mine"
+              ><svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg>我的上传</a
+            >
+            <a href="#shared"
+              ><svg class="ico" aria-hidden="true"><use href="#i-link" /></svg>我的分享</a
+            >
+            <a id="settings" href="#settings">
+              <svg class="ico" aria-hidden="true"><use href="#i-person" /></svg>账号设置
+            </a>
+            <a href="#settings/password">
+              <svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg>修改密码
+            </a>
+            <button id="logout" class="danger">
+              <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>退出登录
+            </button>
+          </div>
+        </div>
       </div>
     </header>
-
-    <!-- Left Engineering Panel -->
-    <aside class="hud-left" id="hud-left">
-      <div class="panel-section">
-        <div class="panel-title">当前工艺阶段</div>
-        <div class="stage-card" id="stage-info-card">
-          <div class="stage-card-title" id="stage-title">1. 整版定制 KT 图案板</div>
-          <div class="stage-card-desc" id="stage-desc">
-            主盒与贴片分区演示，打印时自动紧凑套排。
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-section">
-        <div class="panel-title">现实制作参数设定</div>
-        <label class="ctrl-row">
-          <span>模型骨架类型</span>
-          <select id="select-model-type">
-            <option value="alex" selected>Alex 纤细臂 (3px 臂宽)</option>
-            <option value="steve">Steve 标准臂 (4px 臂宽)</option>
-          </select>
-        </label>
-        <label class="ctrl-row">
-          <span>比例尺 / 成品规格</span>
-          <select id="select-scale">
-            <option value="1" selected>1.0 cm/px (成品高 32cm)</option>
-            <option value="1.5">1.5 cm/px (成品高 48cm)</option>
-          </select>
-        </label>
-        <label class="ctrl-row">
-          <span>KT板厚度</span>
-          <select id="select-thickness">
-            <option value="3">3 mm (轻便易折)</option>
-            <option value="5" selected>5 mm (标准硬挺KT板)</option>
-            <option value="8">8 mm (加厚承重板)</option>
-          </select>
-        </label>
-        <label class="ctrl-row">
-          <span>外层立体工艺</span>
-          <select id="select-outer-mode">
-            <option value="relief" selected>独立KT浮雕贴片 (真实3D层次)</option>
-            <option value="merged">一体平印合并 (单板简化制作)</option>
-            <option value="inner">仅显示内层主体</option>
-          </select>
-        </label>
-        <label class="ctrl-row">
-          <span>立体叠层质感</span>
-          <select id="select-relief-depth">
-            <option value="sculpted" selected>三层加强叠贴（局部二次加厚）</option>
-            <option value="standard">标准双层浮雕（主盒 + 贴片）</option>
-          </select>
-          <span id="layer-note" aria-live="polite"></span>
-        </label>
-      </div>
-
-      <div class="panel-section">
-        <div class="panel-title">视图与辅助显示</div>
-        <div class="toggle-grid">
-          <label class="chk-row"><input type="checkbox" id="chk-grid" checked /> 整板像素网格</label>
-          <label class="chk-row"><input type="checkbox" id="chk-guides" checked /> 刀模裁切线 &amp; V槽折痕</label>
-          <label class="chk-row"><input type="checkbox" id="chk-tabs" checked /> 内折粘合舌边</label>
-          <label class="chk-row"><input type="checkbox" id="chk-pose" /> 成品持续摆动（额外耗电）</label>
-          <label class="chk-row"><input type="checkbox" id="chk-explode" /> 成品爆炸分解间距</label>
-        </div>
-      </div>
-
-      <div class="panel-section">
-        <div class="panel-title">部件检查 (点击聚焦)</div>
-        <div class="parts-list" id="parts-list"></div>
-      </div>
+    <button id="scrim" aria-label="关闭导航" hidden></button>
+    <aside class="surface sidebar">
+      <nav>
+        <h2 class="panel-title">皮肤管理</h2>
+        <a data-section="all" href="#skins"
+          ><svg class="ico" aria-hidden="true"><use href="#i-grid" /></svg>全部皮肤<span></span
+        ></a>
+        <a data-section="mine" href="#mine"
+          ><svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg>我的上传<span></span
+        ></a>
+        <a data-section="default" href="#default"
+          ><svg class="ico" aria-hidden="true"><use href="#i-cube" /></svg>默认皮肤<span></span
+        ></a>
+        <h2 class="panel-title divider">工作空间</h2>
+        <a href="/studio.html"
+          ><svg class="ico" aria-hidden="true"><use href="#i-stack" /></svg>3D 工作室<svg
+            class="ico"
+            aria-hidden="true"
+          >
+            <use href="#i-external" /></svg
+        ></a>
+      </nav>
     </aside>
-
-    <!-- Right Quick Stats / Texture Preview -->
-    <aside class="hud-right">
-      <div class="panel-section">
-        <div class="panel-title">当前皮肤与规格</div>
-        <div class="skin-preview-wrap">
-          <canvas id="skin-preview-canvas" width="128" height="128"></canvas>
-          <div class="skin-meta">
-            <div>骨架：<strong id="stat-model">Alex (3px)</strong></div>
-            <div>总高：<strong id="stat-height">32.0 cm</strong></div>
-            <div>板厚：<strong id="stat-thick">5 mm</strong></div>
-            <div>浮雕件：<strong id="stat-islands">19 块 (精简)</strong></div>
+    <main>
+      <section id="library">
+        <div class="toolbar">
+          <div class="section-title">
+            <h2 id="library-title">全部皮肤</h2>
+            <span id="count"></span>
+          </div>
+          <div class="search">
+            <svg class="ico" aria-hidden="true"><use href="#i-search" /></svg
+            ><input
+              type="search"
+              id="query"
+              placeholder="搜索皮肤名称"
+              aria-label="搜索皮肤名称"
+              maxlength="100"
+            />
+          </div>
+          <label class="filter"
+            ><select id="model" aria-label="筛选骨架">
+              <option value="">全部骨架</option>
+              <option value="alex">Alex · 3px</option>
+              <option value="steve">Steve · 4px</option></select
+            ><svg class="ico" aria-hidden="true"><use href="#i-bottom" /></svg
+          ></label>
+          <button class="btn-primary" data-upload title="也可以拖放文件到页面上传">
+            <svg class="ico" aria-hidden="true"><use href="#i-upload" /></svg>上传皮肤
+          </button>
+        </div>
+        <div id="cards"></div>
+        <div class="empty surface" hidden id="empty">
+          <svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg>
+          <p></p>
+          <button data-auth="login" class="btn-primary">登录 / 注册</button>
+        </div>
+        <div id="pager" hidden>
+          <button class="btn-secondary" id="prev-page">上一页</button><span></span
+          ><button class="btn-secondary" id="next-page">下一页</button>
+        </div>
+      </section>
+      <section id="profile" aria-labelledby="profile-title" hidden>
+        <div class="settings-heading">
+          <h2 id="profile-title">账号设置</h2>
+          <a href="#skins"
+            ><svg class="ico" aria-hidden="true"><use href="#i-right" /></svg>返回皮肤库</a
+          >
+        </div>
+        <div id="settings-guest" class="surface" hidden>
+          <p>登录后可查看账号信息并修改密码。</p>
+          <button class="btn-primary" data-auth="login">登录 / 注册</button>
+        </div>
+        <div id="settings-content" hidden>
+          <section class="surface settings-info">
+            <div class="profile-summary">
+              <span id="profile-initial" aria-hidden="true"></span>
+              <div>
+                <h3 id="profile-name"></h3>
+                <span data-role></span>
+              </div>
+            </div>
+            <dl>
+              <dt>登录邮箱</dt>
+              <dd data-email></dd>
+              <dt>账号 ID</dt>
+              <dd id="profile-id"></dd>
+            </dl>
+            <button class="danger" id="profile-logout">
+              <svg class="ico" aria-hidden="true"><use href="#i-exit" /></svg>退出当前账号
+            </button>
+          </section>
+          <section class="surface settings-security">
+            <h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-lock" /></svg>修改密码
+            </h3>
+            <p>修改成功后，本设备保持登录，其他设备需重新登录。</p>
+            <form id="password-form">
+              <input name="username" autocomplete="username" readonly hidden />
+              <label
+                >当前密码<input
+                  type="password"
+                  name="currentPassword"
+                  autocomplete="current-password"
+                  placeholder="输入当前密码"
+                  required
+              /></label>
+              <label
+                >新密码<input
+                  type="password"
+                  name="newPassword"
+                  autocomplete="new-password"
+                  placeholder="设置新密码"
+                  required
+              /></label>
+              <small>8–72 字节，建议组合使用字母、数字和符号。</small>
+              <label
+                >确认新密码<input
+                  type="password"
+                  name="repeatPassword"
+                  autocomplete="new-password"
+                  placeholder="再次输入新密码"
+                  required
+              /></label>
+              <label class="show-password"><input type="checkbox" id="profile-reveal" />显示密码</label>
+              <output aria-live="polite"></output>
+              <div class="settings-actions">
+                <button class="btn-secondary" type="reset">清空</button>
+                <button class="btn-primary" type="submit">保存新密码</button>
+              </div>
+            </form>
+          </section>
+          <section class="surface settings-theme">
+            <h3>
+              <svg class="ico" aria-hidden="true"><use href="#i-theme" /></svg>界面配色
+            </h3>
+            <p>在此浏览器中应用于皮肤库和工作室。</p>
+            <div class="theme-options">
+              <button data-palette="blue" aria-pressed="false">科技蓝</button>
+              <button data-palette="amber" aria-pressed="false">工业橙</button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="shared" hidden>
+        <h2>分享预览</h2>
+        <div class="surface shared-detail">
+          <h3 id="shared-name"></h3>
+          <p id="shared-details"></p>
+          <div class="showcase" hidden>
+            <button class="btn-icon prev" aria-label="上一个角度">
+              <svg class="ico" aria-hidden="true"><use href="#i-right" /></svg></button
+            ><img class="avatar" alt="皮肤成品截图" /><button class="btn-icon next" aria-label="下一个角度">
+              <svg class="ico" aria-hidden="true"><use href="#i-right" /></svg>
+            </button>
+            <div class="caption"></div>
+          </div>
+          <a href="/" class="btn-secondary">浏览皮肤库</a>
+        </div>
+      </section>
+    </main>
+    <template id="card">
+      <article class="skin surface">
+        <a class="skin-link">
+          <div class="preview"><span class="kind"></span><img alt="" /></div>
+          <div class="meta">
+            <h3></h3>
+            <p></p>
+          </div>
+        </a>
+        <div class="card-actions">
+          <button data-do="share">
+            <svg class="ico" aria-hidden="true"><use href="#i-share" /></svg>
+          </button>
+          <button class="more" title="更多操作" aria-label="更多操作" aria-expanded="false">
+            <svg class="ico" aria-hidden="true"><use href="#i-more" /></svg>
+          </button>
+          <div class="card-menu">
+            <a data-preview target="_blank" rel="noopener" hidden>预览分享</a>
+            <button data-do="revoke" hidden>停止分享</button>
+            <button data-do="edit">
+              <svg class="ico" aria-hidden="true"><use href="#i-edit" /></svg>编辑
+            </button>
+            <button class="danger" data-do="delete">
+              <svg class="ico" aria-hidden="true"><use href="#i-trash" /></svg>删除
+            </button>
           </div>
         </div>
-        <button id="btn-quick-upload" class="btn-upload-mini btn-with-icon">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 15V4"/>
-            <path d="m7 9 5-5 5 5"/>
-            <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
-          </svg>
-          <span>上传 .ktpack.json / 新皮肤</span>
+      </article>
+    </template>
+    <dialog id="auth" aria-labelledby="auth-title">
+      <form>
+        <button class="close" type="button" aria-label="关闭">×</button>
+        <h2 id="auth-title">登录</h2>
+        <p id="auth-hint"></p>
+        <label
+          >邮箱<input
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            maxlength="254"
+            placeholder="you@example.com"
+        /></label>
+        <div id="verify" hidden>
+          <label for="code">邮箱验证码</label>
+          <span>
+            <input
+              id="code"
+              name="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              placeholder="6 位验证码"
+              required
+            />
+            <button id="send" type="button" class="btn-secondary">获取验证码</button>
+          </span>
+          <p id="code-status" role="status"></p>
+        </div>
+        <label
+          ><span id="password-title">密码</span
+          ><input name="password" type="password" autocomplete="current-password" required
+        /></label>
+        <small id="password-hint" hidden>建议使用 8 位以上字母、数字或符号。汉字通常占 3 字节。</small>
+        <label hidden
+          >确认密码<input
+            name="confirmPassword"
+            type="password"
+            required
+            autocomplete="new-password"
+            placeholder="再次输入新密码"
+        /></label>
+        <div class="auth-options">
+          <label><input type="checkbox" id="reveal" />显示密码</label>
+          <button type="button" id="forgot">忘记密码？</button>
+        </div>
+        <output aria-live="polite"></output>
+        <button class="btn-primary" type="submit">登录</button>
+        <button type="button" id="switch"></button>
+      </form>
+    </dialog>
+
+    <dialog id="manage">
+      <form>
+        <button class="close" type="button" aria-label="关闭">×</button>
+        <h2></h2>
+        <p></p>
+        <input
+          id="file-input"
+          type="file"
+          name="file"
+          accept=".json,.ktpack,image/png,image/jpeg,image/webp"
+          hidden
+        />
+        <button type="button" id="picker">
+          <span id="drop-hint"
+            ><svg class="ico" aria-hidden="true"><use href="#i-file" /></svg
+            ><strong>将皮肤图片拖放到这里</strong></span
+          >
+          <img id="file-preview" alt="3D 封面预览" hidden /><span id="filename"></span>
+          <span class="btn-secondary" id="browse"
+            ><svg class="ico" aria-hidden="true"><use href="#i-folder" /></svg
+            ><span>从电脑选择文件</span></span
+          >
         </button>
-        <input id="quick-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
-      </div>
-      <div class="panel-section">
-        <div class="panel-title">3D 性能</div>
-        <label class="ctrl-row">
-          <span>帧率上限</span>
-          <select id="select-fps">
-            <option value="30" selected>30 FPS（默认）</option>
-            <option value="60">60 FPS</option>
-            <option value="0">不限帧（跟随屏幕）</option>
-          </select>
-        </label>
-        <label class="ctrl-row">
-          <span>画质 · 不影响工程图</span>
-          <select id="select-quality">
-            <option value="eco">省电 · 关闭阴影</option>
-            <option value="balanced" selected>均衡 · 标准阴影</option>
-            <option value="high">高清 · 精细阴影</option>
-          </select>
-        </label>
-      </div>
-      <div class="panel-section">
-        <div class="panel-title">视角快捷切换</div>
-        <div class="cam-btns">
-          <button class="btn-chip active" data-cam="auto">自动跟随</button>
-          <button class="btn-chip" data-cam="top">俯视排版</button>
-          <button class="btn-chip" data-cam="iso">45° 立体</button>
-          <button class="btn-chip" data-cam="front">正面成品</button>
-          <button class="btn-chip" data-cam="back">背面细节</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Bottom Playback Timeline -->
-    <footer class="hud-bottom">
-      <button id="btn-play" class="btn-play btn-with-icon" title="播放 / 暂停">
-        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true">
-          <polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none"/>
-        </svg>
-        <svg class="ico ico-pause hidden" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
-          <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
-        </svg>
-        <span id="btn-play-label">演示全流程</span>
-      </button>
-      <button id="btn-reset" class="btn-icon" title="回到起点" aria-label="回到起点">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 5v14"/>
-          <polygon points="19,5 9,12 19,19" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-      <div class="timeline-wrap">
-        <input id="timeline-slider" type="range" min="0" max="1000" value="0" />
-        <div class="timeline-ticks">
-          <span>0% 整板</span>
-          <span>14% 拆分</span>
-          <span>28% 裁剪</span>
-          <span>44% 折叠</span>
-          <span>60% 空中贴片(正/背)</span>
-          <span>85% 总装</span>
-          <span>100% 完成</span>
-        </div>
-      </div>
-      <div class="speed-group">
-        <button class="speed-btn" data-speed="0.5">0.5×</button>
-        <button class="speed-btn active" data-speed="1">1×</button>
-        <button class="speed-btn" data-speed="2">2×</button>
-      </div>
-      <div class="progress-readout" id="progress-readout">0%</div>
-    </footer>
-
-    <!-- Blueprint Export & CAD Sheet Modal -->
-    <div class="modal-backdrop hidden" id="blueprint-modal">
-      <div class="modal-card">
-        <div class="modal-header">
-          <div>
-            <h2>KT 板 · 1:1 黑线裁切图</h2>
-            <p id="modal-spec-sub">按原尺寸打印，关闭适应页面</p>
-          </div>
-          <button id="btn-close-modal" class="btn-close" aria-label="关闭窗口">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 6 6 18"/>
-              <path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-        <div class="modal-tabs">
-          <button class="tab-btn active btn-with-icon" data-sheet="combined">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 9V4h12v5"/>
-              <rect x="4" y="9" width="16" height="8" rx="1.5"/>
-              <path d="M7 17h10v3H7z"/>
-            </svg>
-            <span>黑线裁切合版</span>
-          </button>
-          <button class="tab-btn" data-sheet="main">主盒分版</button>
-          <button class="tab-btn" data-sheet="outer">贴片分版</button>
-          <button class="tab-btn" data-sheet="cad">折线示意（勿印）</button>
-          <button class="tab-btn" data-sheet="bom">尺寸与防干涉BOM清单</button>
-        </div>
-        <div class="modal-body">
-          <div class="sheet-preview-box" id="sheet-preview-box">
-            <canvas id="blueprint-preview-canvas"></canvas>
-          </div>
-          <div class="bom-box hidden" id="bom-box"></div>
-        </div>
-        <div class="modal-footer">
-          <label class="chk-row" id="grid-control"><input id="print-grid" type="checkbox" checked /> 显示并导出网格</label>
-          <div class="legend-inline" id="blueprint-legend">灰线量尺寸，黑线裁穿，蓝虚线只折不裁</div>
-          <div class="export-actions" id="blueprint-actions">
-            <button id="btn-dl-png" class="btn-secondary btn-with-icon">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 4v11"/>
-                <path d="m7 10 5 5 5-5"/>
-                <path d="M4 18v2h16v-2"/>
-              </svg>
-              <span>PNG 预览</span>
-            </button>
-            <button id="btn-dl-svg" class="btn-secondary btn-with-icon">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 4v11"/>
-                <path d="m7 10 5 5 5-5"/>
-                <path d="M4 18v2h16v-2"/>
-              </svg>
-              <span>矢量 SVG</span>
-            </button>
-            <button id="btn-dl-pdf" class="btn-primary">1:1 PDF</button>
-          </div>
-        </div>
-      </div>
+        <label id="name-label"
+          >皮肤名称<input name="title" maxlength="100" required placeholder="输入皮肤名称"
+        /></label>
+        <label id="default-label" hidden
+          ><input type="checkbox" name="isDefault" />设为默认皮肤（所有访客可见）</label
+        >
+        <label id="link-label">分享链接<input name="link" readonly /></label>
+        <output aria-live="polite"></output><button type="submit" class="btn-primary"></button>
+      </form>
+    </dialog>
+    <div id="drop-overlay" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-upload" /></svg>松开鼠标，预览皮肤
     </div>
-
-    <!-- Standardized Skin Pipeline & Import Modal -->
-    <div class="modal-backdrop hidden" id="ai-modal">
-      <div class="modal-card modal-ai-card">
-        <div class="modal-header">
-          <div>
-            <h2>皮肤图片 → 标准化处理流水线 → 新角色 3D 动画与工程图</h2>
-            <p>复制提示词交给任意 AI Agent 处理皮肤，再将输出的 <code>.ktpack.json</code> 或皮肤 <code>.png</code> 拖入即可生效</p>
-          </div>
-          <button id="btn-close-ai-modal" class="btn-close" aria-label="关闭窗口">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M18 6 6 18"/>
-              <path d="m6 6 12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <div class="modal-tabs">
-          <button class="ai-tab-btn active btn-with-icon" data-aitab="upload">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 15V4"/>
-              <path d="m7 9 5-5 5 5"/>
-              <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
-            </svg>
-            <span>上传交付包 / 皮肤原图</span>
-          </button>
-          <button class="ai-tab-btn btn-with-icon" data-aitab="prompt">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2"/>
-              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
-            </svg>
-            <span>复制 Agent 标准化提示词</span>
-          </button>
-        </div>
-
-        <div class="modal-body">
-          <!-- Upload Panel -->
-          <div id="ai-panel-upload">
-            <div class="workflow-steps-bar">
-              <div class="wf-step"><span>01</span>复制标准提示词 + 新皮肤发给 Agent</div>
-              <svg class="wf-arrow-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              <div class="wf-step"><span>02</span>清洗皮肤、判定骨架并生成 <code>.ktpack.json</code></div>
-              <svg class="wf-arrow-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-              <div class="wf-step"><span>03</span>拖入下方即刻生成 3D 动画与 1:1 工程图</div>
-            </div>
-
-            <div class="dropzone" id="dropzone">
-              <div class="dropzone-icon">
-                <svg class="ico-lg" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/>
-                  <path d="M4 7.5 12 12l8-4.5"/>
-                  <path d="M12 12v9"/>
-                </svg>
-              </div>
-              <div class="dropzone-title">拖拽 <code>.ktpack.json</code> 交付包 或 任意 Minecraft 皮肤 <code>.png</code> 到此处</div>
-              <div class="dropzone-sub">自动识别 Steve (4px) / Alex (3px) · 自动兼容 64×64 / 64×32 / 128×128 · 自动剔除内侧接触件</div>
-              <button id="btn-pick-file" class="btn-primary btn-with-icon" style="margin-top:14px;">
-                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
-                </svg>
-                <span>选择本地文件导入</span>
-              </button>
-              <input id="modal-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
-            </div>
-
-            <div class="import-status" id="import-status">
-              <div><strong>当前已加载项目：</strong><span id="loaded-project-name">MOON (默认皮肤)</span></div>
-              <div id="loaded-project-notes" class="import-notes">
-                骨架：Alex 3px纤细臂 · 内侧接触面零浮雕防干涉 · 共 19 块整体加厚立体件
-              </div>
-            </div>
-          </div>
-
-          <!-- Prompt Panel -->
-          <div id="ai-panel-prompt" class="hidden">
-            <div class="prompt-toolbar">
-              <div class="prompt-hint">将下方整段提示词复制并连同你的 Minecraft 皮肤图片发给任意 AI Agent，即可输出本工具可直接导入的标准 <code>.ktpack.json</code> 文件：</div>
-              <button id="btn-copy-prompt" class="btn-primary btn-with-icon">
-                <svg class="ico ico-copy" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="9" y="9" width="11" height="11" rx="2"/>
-                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
-                </svg>
-                <svg class="ico ico-check hidden" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m5 12 5 5L20 7"/>
-                </svg>
-                <span id="btn-copy-label">复制完整提示词</span>
-              </button>
-            </div>
-            <textarea id="agent-prompt-text" class="prompt-textarea" readonly></textarea>
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <div class="legend-inline">
-            协议规范：<code>kt-skin-package/v1</code> · CLI 批量脚本：<code>python scripts/kt_pipeline.py &lt;skin.png&gt;</code>
-          </div>
-          <div class="export-actions">
-            <button id="btn-export-ktpack" class="btn-secondary btn-with-icon">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 4v11"/>
-                <path d="m7 10 5 5 5-5"/>
-                <path d="M4 18v2h16v-2"/>
-              </svg>
-              <span>导出当前 .ktpack.json</span>
-            </button>
-            <button id="btn-ai-done" class="btn-primary">完成并返回视图</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</body>
+    <div id="toast" role="status" hidden></div>
+  </body>
 </html>

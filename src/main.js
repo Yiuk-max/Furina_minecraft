@@ -1,13 +1,12 @@
 import './style.css';
 import {
-  FACE_CN,
   loadSkinImage,
-  parseUploadedAsset,
   buildKtPackJson,
 } from './skinData.js';
 import { KTBoardScene } from './ktBoardScene.js';
-import { blueprint, drawSheet } from './blueprintGenerator.js';
-import { toSVG, toPDF } from './sheetOutput.js';
+import { api } from './api.js';
+import { presets } from './presets.js';
+import { openSkin, uploadSkin } from './projects.js';
 import workflow from '../AGENT_WORKFLOW_PROMPT.md?raw';
 
 const STAGE_INFO = [
@@ -47,15 +46,50 @@ const STAGE_INFO = [
 export const STANDARD_AGENT_PROMPT = workflow.split('<!-- agent-prompt -->')[1].trim();
 
 async function bootstrap() {
-  const initialSkin = await loadSkinImage('./skin.png');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const loginURL = '/?studio=' + encodeURIComponent(location.search) + '#login';
+  document.querySelector('a.guest-only').href = loginURL;
+  const { user } = await api('/me').catch(() => ({ user: null }));
+  document.body.classList.toggle('signed-in', !!user);
+  if (!user) {
+    for (const input of document.querySelectorAll('#hud-left select, input[type=file]')) {
+      input.disabled = true;
+      input.title = '登录后可以调整工艺参数和上传皮肤';
+    }
+  }
+  async function authorized() {
+    const session = user && await api('/me').catch(() => null);
+    if (user && session?.user?.id === user.id) return true;
+    if (confirm('请先登录，再上传皮肤或导出工程图。前往登录？')) location.href = loginURL;
+    return false;
+  }
+  if (id && !user) {
+    location.replace(loginURL);
+    return;
+  }
+  let project;
+  const key = params.get('preset');
+  const preset = presets.find(item => item.key === key) ?? presets[0];
+  if (id) project = await openSkin(id);
+  else if (params.has('default')) project = await openSkin(params.get('default'), true);
+  else {
+    const catalog = await api('/defaults' + (key ? '?key=' + encodeURIComponent(key) : '')).catch(() => null);
+    if (catalog) {
+      if (!catalog.items.length) throw new Error('该默认皮肤已删除，请从皮肤库选择其他皮肤。');
+      const item = catalog.items.find(s => s.key === '00') || catalog.items[0];
+      project = await openSkin(item.id, true);
+    }
+  }
+  const initialSkin = project ? { canvas: project.skinCanvas, modelType: project.modelType } : await loadSkinImage(preset.source);
 
   const state = {
-    projectName: 'MOON (默认皮肤)',
-    plaqueText: 'MOON · KT 3D EDITION',
+    projectName: preset.name,
+    plaqueText: preset.name + ' · KT 3D',
     modelType: initialSkin.modelType,
     eyeProtectRect: { x0: 1, y0: 4, x1: 6, y1: 7 },
     minReliefPixels: 10,
-    craftNotes: 'Alex 3px 纤细臂 · 内侧接触面零浮雕防干涉 · 精简 4-连通整体加厚件',
+    craftNotes: '内侧接触面零浮雕防干涉 · 精简 4-连通整体加厚件',
     skinCanvas: initialSkin.canvas,
     pxCm: 1,
     boardThickMm: 5,
@@ -70,6 +104,7 @@ async function bootstrap() {
     playing: false,
     speed: 1,
     activeSheetTab: 'combined',
+    ...project,
   };
 
   const fpsSelect = document.getElementById('select-fps');
@@ -171,13 +206,13 @@ async function bootstrap() {
     const { bases, accents } = ktScene.craftData;
     outerSelect.value = state.outerMode;
     depthSelect.value = state.reliefDepth;
-    depthSelect.disabled = state.outerMode !== 'relief';
+    depthSelect.disabled = !user || state.outerMode !== 'relief';
     const enhanced = state.reliefDepth === 'sculpted';
-    const layers = depthSelect.disabled ? '无独立贴片' : enhanced
+    const layers = state.outerMode !== 'relief' ? '无独立贴片' : enhanced
       ? '二层 ' + bases.length + ' · 三层 ' + accents.length
       : '二层 ' + bases.length + ' 块';
     document.getElementById('stat-islands').textContent = (bases.length + accents.length) + ' 件';
-    document.getElementById('layer-note').textContent = depthSelect.disabled ? '仅独立浮雕模式可选叠层。'
+    document.getElementById('layer-note').textContent = !user ? '游客只读 · 登录后可调整参数和导出图纸。' : depthSelect.disabled ? '仅独立浮雕模式可选叠层。'
       : !bases.length ? '没有符合条件的贴片。'
       : enhanced && !accents.length ? '未找到可加厚的连续区域，当前只有二层。'
       : enhanced ? '第二层 ' + bases.length + ' 件 · 第三层 ' + accents.length + ' 件' : '每个贴片面只加一层。';
@@ -351,42 +386,20 @@ async function bootstrap() {
   // =========================================================================
   // Standardized Asset Import (.ktpack.json OR raw Minecraft skin PNG)
   // =========================================================================
+  let uploading = false;
   async function handleIncomingFile(file) {
-    if (!file) return;
+    if (!file || uploading) return;
+    uploading = true;
     try {
-      const payload = await parseUploadedAsset(file);
-      state.projectName = payload.projectName;
-      state.plaqueText = payload.plaqueText;
-      state.modelType = payload.modelType;
-      state.pxCm = Math.abs((payload.pxCm ?? 1) - 1) < 0.25 ? 1 : 1.5;
-      state.boardThickMm = payload.boardThickMm;
-      state.minReliefPixels = payload.minReliefPixels;
-      state.eyeProtectRect = payload.eyeProtectRect;
-      state.craftNotes = payload.craftNotes;
-      state.skinCanvas = payload.skinCanvas;
-
-      state.reliefDepth = payload.reliefDepth ?? state.reliefDepth;
-      state.outerMode = payload.outerMode ?? state.outerMode;
-      ktScene.loadProject({
-        reliefDepth: state.reliefDepth,
-        outerMode: state.outerMode,
-        skinCanvas: state.skinCanvas,
-        modelType: state.modelType,
-        plaqueText: state.plaqueText,
-        pxCm: state.pxCm,
-        boardThickMm: state.boardThickMm,
-        eyeProtectRect: state.eyeProtectRect,
-        minReliefPixels: state.minReliefPixels,
-      });
-      updateStats();
-
-      // Close modal and start fresh playback from Stage 1 so user immediately watches the new build!
-      showModal(aiModal, false);
-      ktScene.setCameraPreset('auto');
-      setProgress(0);
-      togglePlay(true);
+      if (!await authorized()) return;
+      document.getElementById('uploading').hidden = false;
+      const skin = await uploadSkin(file);
+      location.href = '/studio.html?id=' + skin.id + '&play=1';
     } catch (err) {
-      alert(`导入失败：${err.message || err}`);
+      alert('导入失败：' + (err.message || '请检查图片格式和 WebGL 支持'));
+    } finally {
+      uploading = false;
+      document.getElementById('uploading').hidden = true;
     }
   }
 
@@ -476,96 +489,19 @@ async function bootstrap() {
     }, 2200);
   });
 
-  document.getElementById('btn-export-ktpack').addEventListener('click', () => {
+  document.getElementById('btn-export-ktpack').addEventListener('click', async () => {
+    if (!await authorized()) return;
     const jsonText = buildKtPackJson(state, state.skinCanvas);
     const safeSlug = (state.projectName || 'custom_skin').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_');
     triggerDownload(new Blob([jsonText], { type: 'application/json;charset=utf-8' }), `${safeSlug}.ktpack.json`);
   });
 
   // =========================================================================
-  // Blueprint Export Modal
-  // =========================================================================
-  const bpCanvas = document.getElementById('blueprint-preview-canvas');
-  const previewBox = document.getElementById('sheet-preview-box');
-  const bomBox = document.getElementById('bom-box');
-  const modalSub = document.getElementById('modal-spec-sub');
-
-  const gridToggle = document.getElementById('print-grid');
-  let currentSheet, fullSheet;
-  function refreshGrid() {
-    if (!fullSheet) return;
-    currentSheet = gridToggle.checked ? fullSheet : {
-      ...fullSheet, layers: fullSheet.layers.filter(layer => !layer.grid),
-    };
-    drawSheet(bpCanvas,currentSheet);
+  // Only authenticated users load the drawing/export module.
+  if (user) {
+    const { setupBlueprints } = await import('./blueprints.js');
+    setupBlueprints({ state, ktScene, showModal, modal, triggerDownload, authorized });
   }
-  gridToggle.addEventListener('change', refreshGrid);
-  function refreshModalContent() {
-    const derived = ktScene.craftData;
-    const { pieces } = derived;
-    const isBom = state.activeSheetTab === 'bom';
-    const guide = state.activeSheetTab === 'cad';
-    currentSheet = fullSheet = blueprint(state, derived, isBom ? 'combined' : state.activeSheetTab);
-    const {width, height, holes, count, placements} = currentSheet || {};
-    const position = id => {
-      const {cell,turns} = placements[id];
-      return '(' + cell.join(', ') + ') 格 · ' + '↑→↓←'[turns];
-    };
-    const spec = currentSheet ? width+' × '+height+' mm · '+currentSheet.columns+' 列 × '+currentSheet.rows+' 行 · 每格 '+currentSheet.tile+' mm · '+state.boardThickMm+' mm KT 板 · '+count+' 件 · '+holes+' 个内孔' : '当前没有独立浮雕贴片';
-    modalSub.textContent = state.projectName + ' · ' + spec +
-      (pieces.length && state.activeSheetTab !== 'main' ? ' · 二层 ' + derived.bases.length + ' / 三层 ' + derived.accents.length : '');
-    previewBox.classList.toggle('hidden', isBom || !currentSheet);
-    bomBox.classList.toggle('hidden', !isBom && !!currentSheet);
-    document.getElementById('blueprint-actions').classList.toggle('hidden',isBom || !currentSheet);
-    document.getElementById('grid-control').classList.toggle('hidden',isBom || !currentSheet);
-    document.getElementById('blueprint-legend').textContent = guide ? '示意图勿印 · 灰线量尺寸，黑线裁穿，蓝虚线只折不裁' : '灰线量尺寸，每 5 格加深 · 只沿黑实线裁穿，保留粘舌';
-    if (!currentSheet) {
-      bomBox.textContent = '当前没有独立贴片，请使用主盒图或合版。';
-    } else if (!isBom) {
-      refreshGrid();
-    } else {
-      const partRows = derived.parts.map(p => {
-        const w = (p.w * state.pxCm).toFixed(1);
-        const h = (p.h * state.pxCm).toFixed(1);
-        const d = (p.d * state.pxCm).toFixed(1);
-        const allowedCn = p.allowedReliefFaces.map(f => FACE_CN[f]).join('、');
-        return `<tr><td><strong>${p.id}</strong></td><td>${p.name}</td><td>${w}×${h}×${d} cm</td><td>${position(p.id)}</td><td>仅 ${allowedCn}（接触面清零）</td></tr>`;
-      }).join('');
-      const pieceRows = pieces.map(isl =>
-        `<tr><td><code>${isl.code}</code></td><td>${isl.layer === 3 ? `三层 → ${isl.parentCode}` : '二层'}</td><td>${isl.partId}</td><td>${isl.faceCn}</td><td>${position(isl.code)}</td><td>(${isl.x0}, ${isl.y0})</td><td>${(isl.w * state.pxCm).toFixed(1)}×${(isl.h * state.pxCm).toFixed(1)} cm</td></tr>`
-      ).join('');
-      bomBox.innerHTML = `
-        <p><strong>合版位置</strong>：从板面左上角 (0, 0) 按（列，行）数到图案外接框左上角，不计粘舌。箭头指原图上方。贴合坐标均从原面左上角起算。先贴二层 R 件，再将三层 A 件贴到同号 R 件上。</p>
-        <table class="bom-table">
-          <thead><tr><th>编号</th><th>部件</th><th>成品尺寸</th><th>合版位置 / 朝向</th><th>立体贴片面分配</th></tr></thead>
-          <tbody>${partRows}</tbody>
-        </table>
-        <table class="bom-table" style="margin-top:14px;">
-          <thead><tr><th>贴片号</th><th>层级 / 贴到</th><th>部件</th><th>贴合面</th><th>合版位置 / 朝向</th><th>贴合坐标(px)</th><th>实际尺寸</th></tr></thead>
-          <tbody>${pieceRows}</tbody>
-        </table>
-      `;
-    }
-  }
-
-  document.getElementById('btn-blueprint-modal').addEventListener('click', () => {
-    showModal(modal, true);
-    refreshModalContent();
-  });
-  document.getElementById('btn-close-modal').addEventListener('click', () => {
-    showModal(modal, false);
-  });
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) showModal(modal, false);
-  });
-
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.activeSheetTab = btn.dataset.sheet;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-      refreshModalContent();
-    });
-  });
 
   function triggerDownload(blobOrUrl, filename) {
     const a = document.createElement('a');
@@ -577,26 +513,10 @@ async function bootstrap() {
     if (typeof blobOrUrl !== 'string') setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  function exportSheet(format) {
-    if (!currentSheet || state.activeSheetTab === 'bom') return;
-    const slug = (state.projectName || 'KT').replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_');
-    const label = {combined:'黑线裁切',main:'黑线主盒',outer:'黑线贴片',cad:'折线示意_勿印'}[state.activeSheetTab];
-    const depth = state.outerMode === 'relief' ? (ktScene.craftData.accents.length ? '三层' : '双层') : '单层';
-    const filename = slug+'_'+depth+'_'+label+(gridToggle.checked ? '_网格_' : '_无网格_')+currentSheet.width+'x'+currentSheet.height+'mm.'+format;
-    if (format === 'png') {
-      bpCanvas.toBlob(blob => { if (blob) triggerDownload(blob, filename); }, 'image/png');
-    } else {
-      const pdf = format === 'pdf';
-      const data = pdf ? toPDF(currentSheet) : toSVG(currentSheet);
-      triggerDownload(new Blob([data], {type:pdf ? 'application/pdf' : 'image/svg+xml'}),filename);
-    }
-  }
-  for (const format of ['png','svg','pdf']) {
-    document.getElementById('btn-dl-'+format).addEventListener('click', () => exportSheet(format));
-  }
-
   updateStats();
-  setProgress(0);
+  const autoplay = new URLSearchParams(location.search).has('play');
+  setProgress(autoplay ? 0 : 1);
+  if (autoplay) togglePlay(true);
 }
 
 function detectMobileDevice() {
@@ -630,6 +550,7 @@ function detectMobileDevice() {
   return false;
 }
 
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 const isMobileBlocked = detectMobileDevice();
 document.documentElement.dataset.mobileDevice = isMobileBlocked ? 'true' : 'false';
 const mobileNoticeEl = document.getElementById('mobile-notice') || document.querySelector('.mobile-notice');
@@ -641,5 +562,7 @@ if (isMobileBlocked) {
   mobileNoticeEl?.setAttribute('hidden', '');
   bootstrap().catch(err => {
     console.error(err);
+    alert(err.message || '工作室加载失败，请检查浏览器 WebGL 支持');
+    location.replace('/');
   });
 }

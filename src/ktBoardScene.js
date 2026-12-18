@@ -327,14 +327,14 @@ export class KTBoardScene {
     this.partRigMap = new Map();
     this.disposables = [];
 
-    this._initRenderer();
+    this._initRenderer(options.transparent ?? false);
     this._initLightingAndMat();
     this._buildCutterHead();
     this.setQuality(options.quality ?? 'balanced');
     this.rebuildModel();
   }
 
-  _initRenderer() {
+  _initRenderer(transparent) {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#080d1a');
     this.scene.fog = new THREE.Fog('#080d1a', 160, 330);
@@ -347,6 +347,7 @@ export class KTBoardScene {
 
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
+      alpha: transparent,
       antialias: true,
       powerPreference: 'high-performance',
     });
@@ -1316,6 +1317,24 @@ export class KTBoardScene {
     this._inFrame = false;
     if (moving || travel || damping) this._schedule();
     else this._lastFrame = null;
+  }
+
+  // Use a dedicated scene instance so capturing a cover never alters the editor.
+  captureViews() {
+    this.setSuspended(true);
+    this.setProgress(1);
+    this.scene.background = null;
+    this.cuttingMat.visible = this.desk.visible = this.standGroup.visible = false;
+    this.renderer.setDrawingBufferSize(480, 560, 1);
+    const s = this.physicalScale;
+    const camera = new THREE.OrthographicCamera(-16*s, 16*s, 56*s/3, -56*s/3, 0.1, 300);
+    return [24, 114, 204, 294].map(degrees => {
+      const angle = THREE.MathUtils.degToRad(degrees);
+      camera.position.set(80 * Math.sin(angle), 16*s + 14, 80 * Math.cos(angle));
+      camera.lookAt(0, 16*s, 0);
+      this.renderer.render(this.scene, camera);
+      return this.canvas.toDataURL('image/png');
+    });
   }
 
   resize() {

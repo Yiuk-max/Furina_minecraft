@@ -169,8 +169,11 @@ export async function loadSkinImage(url = './skin.png') {
   img.src = url;
   await new Promise((resolve, reject) => {
     img.onload = resolve;
-    img.onerror = reject;
+    img.onerror = () => reject(new Error('无法读取皮肤图片，请检查文件格式'));
   });
+  if (img.width < 64 || img.width > 2048 || img.width % 64 || ![img.width, img.width / 2].includes(img.height)) {
+    throw new Error('请使用 64×64、64×32 或等比例高清皮肤');
+  }
   const canvas = normalizeSkinImageToCanvas(img);
   const modelType = detectSkinModelType(canvas);
   return { img, canvas, modelType };
@@ -189,7 +192,7 @@ export async function parseUploadedAsset(file) {
   if (lower.endsWith('.json') || lower.endsWith('.ktpack')) {
     const text = await file.text();
     const pkg = JSON.parse(text);
-    if (!pkg.skinDataUrl) {
+    if (typeof pkg.skinDataUrl !== 'string' || !/^data:image[/](png|jpeg|webp);base64,/i.test(pkg.skinDataUrl)) {
       throw new Error('交付包缺少 skinDataUrl 字段（请使用标准 kt-skin-package/v1 格式）');
     }
     const loaded = await loadSkinImage(pkg.skinDataUrl);

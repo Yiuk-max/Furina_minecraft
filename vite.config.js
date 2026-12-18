@@ -15,6 +15,7 @@ const https =
 
 export default defineConfig({
   base: './',
-  server: { host: true, ...(https ? { https } : {}) },
-  preview: { host: true, ...(https ? { https } : {}) },
+  build: { rollupOptions: { input: ['index.html', 'studio.html'] } },
+  server: { proxy: { '/api': 'http://127.0.0.1:8080' }, https },
+  preview: { proxy: { '/api': 'http://127.0.0.1:8080' }, https },
 });
