@@ -240,7 +240,7 @@ def solidify_mask(raw_mask, fw, fh, protect_fn=None):
     return nxt
 
 
-def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 6, 7)):
+def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 6, 7), all_components=False):
     pieces = []
     relief_masks = {}
     idx = 1
@@ -294,34 +294,37 @@ def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 
                 continue
 
             comps.sort(key=len, reverse=True)
-            best_cells = comps[0]
-            relief_masks[(part["id"], fname)] = set(best_cells)
+            chosen = comps if all_components else comps[:1]
+            kept = relief_masks.setdefault((part["id"], fname), set())
 
-            xs = [c[0] for c in best_cells]
-            ys = [c[1] for c in best_cells]
-            x0, x1 = min(xs), max(xs)
-            y0, y1 = min(ys), max(ys)
-            iw, ih = x1 - x0 + 1, y1 - y0 + 1
+            for best_cells in chosen:
+                kept.update(best_cells)
 
-            sub = Image.new("RGBA", (iw, ih), (0, 0, 0, 0))
-            sub_px = sub.load()
-            for cx, cy in best_cells:
-                sub_px[cx - x0, cy - y0] = mpx[cx, cy]
+                xs = [c[0] for c in best_cells]
+                ys = [c[1] for c in best_cells]
+                x0, x1 = min(xs), max(xs)
+                y0, y1 = min(ys), max(ys)
+                iw, ih = x1 - x0 + 1, y1 - y0 + 1
 
-            pieces.append({
-                "num": idx,
-                "code": f"R{idx:02d}",
-                "part_id": part["id"],
-                "part_name": part["name"],
-                "face": fname,
-                "face_cn": FACE_CN[fname],
-                "x0": x0, "y0": y0,
-                "w": iw, "h": ih,
-                "pixel_count": len(best_cells),
-                "cells": [(cx - x0, cy - y0) for cx, cy in best_cells],
-                "image": sub,
-            })
-            idx += 1
+                sub = Image.new("RGBA", (iw, ih), (0, 0, 0, 0))
+                sub_px = sub.load()
+                for cx, cy in best_cells:
+                    sub_px[cx - x0, cy - y0] = mpx[cx, cy]
+
+                pieces.append({
+                    "num": idx,
+                    "code": f"R{idx:02d}",
+                    "part_id": part["id"],
+                    "part_name": part["name"],
+                    "face": fname,
+                    "face_cn": FACE_CN[fname],
+                    "x0": x0, "y0": y0,
+                    "w": iw, "h": ih,
+                    "pixel_count": len(best_cells),
+                    "cells": [(cx - x0, cy - y0) for cx, cy in best_cells],
+                    "image": sub,
+                })
+                idx += 1
 
     return pieces, relief_masks
 
@@ -548,7 +551,7 @@ def run_pipeline(args):
     eye_rect = parse_eye_rect(args.eye_rect)
 
     pieces, relief_masks = extract_craft_relief_pieces(
-        cleaned_img, parts, min_pixels=args.min_px, eye_rect=eye_rect
+        cleaned_img, parts, min_pixels=args.min_px, eye_rect=eye_rect, all_components=args.all_components
     )
 
     base_count = len(pieces)
@@ -572,7 +575,10 @@ def run_pipeline(args):
         args.notes
         or f"{'Alex 3px 纤细臂' if model_type == 'alex' else 'Steve 4px 标准臂'} · "
            f"自动清理 {removed_px}px UV外杂散水印 · "
-           f"精简 {len(pieces)} 块整体浮雕（正面/顶侧 {front_other_count} 块 + 背面 {back_count} 块）· 内侧接触面零浮雕防干涉"
+           + (f"保留全部外层细节件 {len(pieces)} 块（阈值 {args.min_px}px，含发丝/袖口/腿饰）· "
+              if args.all_components else
+              f"精简 {len(pieces)} 块整体浮雕（正面/顶侧 {front_other_count} 块 + 背面 {back_count} 块）· ")
+           + "内侧接触面零浮雕防干涉"
     )
 
     cfg = {
@@ -634,6 +640,8 @@ def main():
     parser.add_argument('--relief-depth', choices=['standard', 'sculpted'], default='standard',
                         help='standard: two layers; sculpted: add third-layer accents')
     parser.add_argument("--min-px", type=int, default=10, help="Minimum pixel area for a relief piece (default 10)")
+    parser.add_argument("--all-components", action="store_true",
+                        help="Extract every outer-layer connected component >= min-px per face instead of only the largest (matches web studio; keeps hair/sleeve/leg details as relief pieces)")
     parser.add_argument("--eye-rect", default="1,4,6,7", help="Protected HEAD Front eye window x0,y0,x1,y1 (default 1,4,6,7)")
     parser.add_argument("--notes", default="", help="Optional custom craft notes")
     parser.add_argument("--out-dir", default="", help="Output directory (defaults to blueprints/<slug>)")

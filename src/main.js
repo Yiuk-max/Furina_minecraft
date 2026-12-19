@@ -88,7 +88,7 @@ async function bootstrap() {
     plaqueText: preset.name + ' · KT 3D',
     modelType: initialSkin.modelType,
     eyeProtectRect: null,
-    minReliefPixels: 4,
+    minReliefPixels: 1,
     craftNotes: '完整保留外层多块结构 · 原版双层比例',
     skinCanvas: initialSkin.canvas,
     pxCm: 1,

@@ -301,7 +301,7 @@ export class KTBoardScene {
     this.modelType = options.modelType ?? 'alex';
     this.plaqueText = options.plaqueText ?? 'MOON · KT 3D EDITION';
     this.eyeProtectRect = options.eyeProtectRect ?? null;
-    this.minReliefPixels = options.minReliefPixels ?? 4;
+    this.minReliefPixels = options.minReliefPixels ?? 1;
     this.pxCm = options.pxCm ?? 1.5;
     this.boardThickMm = options.boardThickMm ?? 5;
     this.outerMode = options.outerMode ?? 'relief';

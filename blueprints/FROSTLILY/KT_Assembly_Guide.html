@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>FROSTLILY — KT板 Minecraft 皮肤工程说明书</title>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; max-width: 1020px; margin: 32px auto; padding: 0 20px; color: #0f172a; line-height: 1.65; }
+  h1, h2 { border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>[FROSTLILY] Minecraft KT板 工程图纸说明书（标准化交付）</h1>
+<div class="card">
+  <strong>关键规格与防干涉工艺</strong><br>
+  • <strong>骨架与比例</strong>：Alex 纤细 (3px 臂) | 1px = 1.0 cm（成品高 32.0 cm）| 5 mm KT板<br>
+  • <strong>黑线合版 600 × 560 mm</strong>：<a href="KT_PrintReady_Combined_SingleSheet.pdf">原尺寸打印 PDF</a> · <a href="KT_Reference_CAD_DieCut.pdf">折线示意（不印）</a>。<br>
+  • 每格 10 mm，每 5 格加深。灰线只供量尺寸，不裁。合版位置从板面左上角 (0, 0) 按（列，行）数到图案外接框左上角，不计粘舌。箭头指原图上方。<br>
+  • <strong>内侧接触面零干涉</strong>：两腿之间内侧面、手臂内侧与躯干接触面、颈部/髋部/脚底接触面均<strong>不设置凸起浮雕件</strong>（原图外层纹理已自动平印至主盒表面）。<br>
+  • <strong>3D 空中演示交付包</strong>：直接将本目录内的 <code>.ktpack.json</code> 拖入「KT板 3D 复刻工作室」网页，即可立即播放 6 阶段空中 360° 正背面贴片动画并导出工程图。
+</div>
+
+<h2>一、六大主盒体尺寸与贴片面分配</h2>
+<table>
+  <thead><tr><th>编号</th><th>部件</th><th>成品三维尺寸</th><th>展开净尺寸</th><th>合版位置 / 朝向</th><th>立体浮雕面分配</th></tr></thead>
+  <tbody><tr><td><strong>HEAD</strong></td><td>头部 Head</td><td>8.0 × 8.0 × 8.0 cm</td><td>32.0 × 24.0 cm</td><td>(1, 2) 格 · ↑</td><td>仅 正面、背面、左侧、右侧、顶面（内侧接触面已清零）</td></tr><tr><td><strong>BODY</strong></td><td>躯干 Body</td><td>8.0 × 12.0 × 4.0 cm</td><td>24.0 × 20.0 cm</td><td>(35, 1) 格 · →</td><td>仅 正面、背面（内侧接触面已清零）</td></tr><tr><td><strong>R_ARM</strong></td><td>右臂 Right Arm (3px)</td><td>3.0 × 12.0 × 4.0 cm</td><td>14.0 × 20.0 cm</td><td>(2, 34) 格 · ←</td><td>仅 正面、背面、右侧（内侧接触面已清零）</td></tr><tr><td><strong>L_ARM</strong></td><td>左臂 Left Arm (3px)</td><td>3.0 × 12.0 × 4.0 cm</td><td>14.0 × 20.0 cm</td><td>(20, 41) 格 · ←</td><td>仅 正面、背面、左侧（内侧接触面已清零）</td></tr><tr><td><strong>R_LEG</strong></td><td>右腿 Right Leg</td><td>4.0 × 12.0 × 4.0 cm</td><td>16.0 × 20.0 cm</td><td>(15, 20) 格 · ←</td><td>仅 正面、背面、右侧（内侧接触面已清零）</td></tr><tr><td><strong>L_LEG</strong></td><td>左腿 Left Leg</td><td>4.0 × 12.0 × 4.0 cm</td><td>16.0 × 20.0 cm</td><td>(33, 27) 格 · ←</td><td>仅 正面、背面、左侧（内侧接触面已清零）</td></tr></tbody>
+</table>
+
+<h2>二、现实 KT 板加工 5 步工艺</h2>
+<ol>
+  <li>合版 PDF 按 100% 原尺寸印在 5 mm KT 板上，关闭适应页面。分版与合版二选一。</li>
+  <li>对照合版示意图，沿蓝虚线位置在背面开 V 槽，保留正面纸，不切穿。</li>
+  <li>按黑实线裁穿：先裁 0 个内孔，再裁 50 个外轮廓。保留黑线内的白色粘舌。</li>
+  <li>沿 V 槽内折 90°，粘舌向内涂胶封盒。</li>
+  <li><strong>正背面粘贴 44 块整体浮雕并总装</strong>：按原面左上角坐标先贴 R 件，再将 A 件贴到同号 R 件上（如有），最后对齐颈部、肩部、髋部与双腿内侧平面胶粘或插榫组装即可。</li>
+</ol>
+
+<h2>三、精简外层立体浮雕贴片清单（共 44 块）</h2>
+<table>
+  <thead><tr><th>贴片编号</th><th>层级 / 贴到</th><th>所属部件</th><th>贴合面</th><th>贴合起点 (px)</th><th>合版位置 / 朝向</th><th>贴片尺寸</th></tr></thead>
+  <tbody><tr><td><code>R01</code></td><td>二层</td><td>HEAD</td><td>正面 (Front)</td><td>(0, 0)</td><td>(19, 1) 格 · ↑</td><td>8.0 × 8.0 cm (41 px)</td></tr><tr><td><code>R02</code></td><td>二层</td><td>HEAD</td><td>背面 (Back)</td><td>(0, 0)</td><td>(1, 1) 格 · ↑</td><td>2.0 × 8.0 cm (15 px)</td></tr><tr><td><code>R03</code></td><td>二层</td><td>HEAD</td><td>背面 (Back)</td><td>(6, 0)</td><td>(4, 1) 格 · ↑</td><td>2.0 × 8.0 cm (15 px)</td></tr><tr><td><code>R04</code></td><td>二层</td><td>HEAD</td><td>左侧 (Left)</td><td>(6, 0)</td><td>(31, 4) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R05</code></td><td>二层</td><td>HEAD</td><td>左侧 (Left)</td><td>(0, 4)</td><td>(6, 19) 格 · ↑</td><td>1.0 × 3.0 cm (3 px)</td></tr><tr><td><code>R06</code></td><td>二层</td><td>HEAD</td><td>左侧 (Left)</td><td>(0, 1)</td><td>(22, 8) 格 · →</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R07</code></td><td>二层</td><td>HEAD</td><td>左侧 (Left)</td><td>(7, 5)</td><td>(32, 23) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R08</code></td><td>二层</td><td>HEAD</td><td>右侧 (Right)</td><td>(0, 0)</td><td>(56, 1) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R09</code></td><td>二层</td><td>HEAD</td><td>右侧 (Right)</td><td>(7, 4)</td><td>(52, 15) 格 · ↑</td><td>1.0 × 3.0 cm (3 px)</td></tr><tr><td><code>R10</code></td><td>二层</td><td>HEAD</td><td>右侧 (Right)</td><td>(7, 1)</td><td>(34, 23) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R11</code></td><td>二层</td><td>HEAD</td><td>右侧 (Right)</td><td>(0, 5)</td><td>(56, 20) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R12</code></td><td>二层</td><td>HEAD</td><td>顶面 (Top)</td><td>(0, 0)</td><td>(31, 7) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R13</code></td><td>二层</td><td>HEAD</td><td>顶面 (Top)</td><td>(6, 0)</td><td>(57, 4) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R14</code></td><td>二层</td><td>BODY</td><td>正面 (Front)</td><td>(0, 0)</td><td>(51, 24) 格 · ↑</td><td>8.0 × 12.0 cm (38 px)</td></tr><tr><td><code>R15</code></td><td>二层</td><td>BODY</td><td>正面 (Front)</td><td>(0, 8)</td><td>(28, 4) 格 · ↑</td><td>2.0 × 4.0 cm (6 px)</td></tr><tr><td><code>R16</code></td><td>二层</td><td>BODY</td><td>背面 (Back)</td><td>(0, 0)</td><td>(1, 19) 格 · ↓</td><td>7.0 × 10.0 cm (38 px)</td></tr><tr><td><code>R17</code></td><td>二层</td><td>BODY</td><td>背面 (Back)</td><td>(1, 10)</td><td>(28, 1) 格 · ↑</td><td>6.0 × 2.0 cm (8 px)</td></tr><tr><td><code>R18</code></td><td>二层</td><td>BODY</td><td>背面 (Back)</td><td>(1, 5)</td><td>(57, 7) 格 · ↑</td><td>1.0 × 4.0 cm (4 px)</td></tr><tr><td><code>R19</code></td><td>二层</td><td>R_ARM</td><td>正面 (Front)</td><td>(0, 8)</td><td>(58, 20) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R20</code></td><td>二层</td><td>R_ARM</td><td>正面 (Front)</td><td>(2, 8)</td><td>(52, 21) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R21</code></td><td>二层</td><td>R_ARM</td><td>背面 (Back)</td><td>(0, 8)</td><td>(54, 21) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R22</code></td><td>二层</td><td>R_ARM</td><td>背面 (Back)</td><td>(2, 8)</td><td>(36, 24) 格 · →</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R23</code></td><td>二层</td><td>R_ARM</td><td>右侧 (Right)</td><td>(0, 8)</td><td>(1, 29) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R24</code></td><td>二层</td><td>R_ARM</td><td>右侧 (Right)</td><td>(3, 8)</td><td>(9, 28) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R25</code></td><td>二层</td><td>L_ARM</td><td>正面 (Front)</td><td>(0, 8)</td><td>(11, 28) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R26</code></td><td>二层</td><td>L_ARM</td><td>正面 (Front)</td><td>(2, 8)</td><td>(7, 29) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R27</code></td><td>二层</td><td>L_ARM</td><td>背面 (Back)</td><td>(0, 8)</td><td>(3, 30) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R28</code></td><td>二层</td><td>L_ARM</td><td>背面 (Back)</td><td>(2, 8)</td><td>(5, 30) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R29</code></td><td>二层</td><td>L_ARM</td><td>左侧 (Left)</td><td>(0, 8)</td><td>(1, 32) 格 · ↑</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R30</code></td><td>二层</td><td>L_ARM</td><td>左侧 (Left)</td><td>(3, 8)</td><td>(9, 31) 格 · →</td><td>1.0 × 2.0 cm (2 px)</td></tr><tr><td><code>R31</code></td><td>二层</td><td>R_LEG</td><td>正面 (Front)</td><td>(1, 9)</td><td>(35, 1) 格 · →</td><td>2.0 × 3.0 cm (6 px)</td></tr><tr><td><code>R32</code></td><td>二层</td><td>R_LEG</td><td>正面 (Front)</td><td>(0, 0)</td><td>(54, 15) 格 · ↑</td><td>2.0 × 2.0 cm (3 px)</td></tr><tr><td><code>R33</code></td><td>二层</td><td>R_LEG</td><td>正面 (Front)</td><td>(0, 4)</td><td>(35, 18) 格 · ↑</td><td>3.0 × 1.0 cm (3 px)</td></tr><tr><td><code>R34</code></td><td>二层</td><td>R_LEG</td><td>背面 (Back)</td><td>(1, 10)</td><td>(35, 15) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R35</code></td><td>二层</td><td>R_LEG</td><td>背面 (Back)</td><td>(2, 0)</td><td>(57, 15) 格 · ↑</td><td>2.0 × 2.0 cm (3 px)</td></tr><tr><td><code>R36</code></td><td>二层</td><td>R_LEG</td><td>背面 (Back)</td><td>(1, 4)</td><td>(32, 19) 格 · →</td><td>3.0 × 1.0 cm (3 px)</td></tr><tr><td><code>R37</code></td><td>二层</td><td>R_LEG</td><td>右侧 (Right)</td><td>(2, 4)</td><td>(3, 33) 格 · ↑</td><td>2.0 × 1.0 cm (2 px)</td></tr><tr><td><code>R38</code></td><td>二层</td><td>L_LEG</td><td>正面 (Front)</td><td>(1, 9)</td><td>(52, 1) 格 · →</td><td>2.0 × 3.0 cm (6 px)</td></tr><tr><td><code>R39</code></td><td>二层</td><td>L_LEG</td><td>正面 (Front)</td><td>(2, 0)</td><td>(34, 20) 格 · ↑</td><td>2.0 × 2.0 cm (3 px)</td></tr><tr><td><code>R40</code></td><td>二层</td><td>L_LEG</td><td>正面 (Front)</td><td>(1, 4)</td><td>(37, 20) 格 · →</td><td>3.0 × 1.0 cm (3 px)</td></tr><tr><td><code>R41</code></td><td>二层</td><td>L_LEG</td><td>背面 (Back)</td><td>(1, 10)</td><td>(57, 12) 格 · ↑</td><td>2.0 × 2.0 cm (4 px)</td></tr><tr><td><code>R42</code></td><td>二层</td><td>L_LEG</td><td>背面 (Back)</td><td>(0, 0)</td><td>(53, 18) 格 · →</td><td>2.0 × 2.0 cm (3 px)</td></tr><tr><td><code>R43</code></td><td>二层</td><td>L_LEG</td><td>背面 (Back)</td><td>(0, 4)</td><td>(56, 18) 格 · ↑</td><td>3.0 × 1.0 cm (3 px)</td></tr><tr><td><code>R44</code></td><td>二层</td><td>L_LEG</td><td>左侧 (Left)</td><td>(0, 4)</td><td>(1, 35) 格 · ↑</td><td>2.0 × 1.0 cm (2 px)</td></tr></tbody>
+</table>
+</body>
+</html>

@@ -31,12 +31,18 @@
    - 检测右臂 x=54..55 (y=20..31) 与左臂 x=46..47 (y=52..63) 的透明度：
      - 几乎全透明 -> "alex"（3px 纤细臂）
      - 有不透明像素 -> "steve"（4px 标准臂）
-3. **实体防干涉与精简工艺参数分析**
-   - 内侧接触面（两腿内侧、双臂内侧、躯干两侧与顶底、头部颈底、脚底）严禁凸起装饰，外层纹理平印保留。
-   - 观察头部正面 (Front, 8×8) 眼睛所在像素区域，给出 eyeProtectRect（通常为 {"x0":1,"y0":4,"x1":6,"y1":7}），确保刘海立体件实心化后绝不遮挡眼睛。
+3. **实体结构保形与防碎块精简（关键经验）**
+   - **双层口径一致**：Minecraft 皮肤由 inner（基础层）+ outer（外层）叠加而成，**outer 层才是细节层**；任何预览与对照图都必须用 `inner + outer` 合成，严禁只看 inner。
+   - **先枚举 outer 分布，再定参数**：不要盲目套用默认参数。先逐面统计 outer 像素（重点看头顶、脸侧发丝、2px 袖口、2~6px 腿饰/袜口），确认没有被误删。
+   - **配饰不要太碎、要保持形状以降低拼装难度**：
+     - 同一造型（如斜角相连的发丝、恶魔角、蝴蝶结、袖口、背带）应按 **8-连通** 保持为完整大件，不要拆成一堆 1~2px 零散碎块。
+     - **按语义清理碎点**：若皮肤外层存在无造型意义的渐变噪点/孤立 1px 杂点，可将该部分直接压平回 inner（或清理掉），只把真正有立体造型意义的配饰保留为独立件，必要时对断裂发丝做 1px 合理搭桥，兼顾造型完整与手工可拼装性。
+   - **眼部保护区（eyeProtectRect）按需开启**：先逐像素查看头部正面 (Front, 8×8) 眼睛与刘海关系。若皮肤本身就是**刘海遮眼 / 护目镜 / 不对称发型**，请设为 `null`（不要强行挖洞破坏刘海）；仅在确需露出双眼时再标定 `{"x0":1,"y0":4,"x1":6,"y1":7}`。
+   - **内侧防干涉与标准双层**：两腿内侧、双臂内侧、躯干两侧与颈底不凸起（平印保留）；手臂顶底与脚底外层可保留。默认使用 `reliefDepth: "standard"`（忠实还原双层结构，不凭颜色强行多造第 3 层台阶）。
    - 根据角色风格命名 projectName（中文/英文）与底座铭牌 plaqueText（简短英文/拼音，≤20字符）。
    - 除非用户指定，scalePxCm = 1.0（成品高 32 cm）、boardThickMm = 5。指定 1.5 时成品高 48 cm；不要为塞进固定板面缩小图案。
-   - 三层加强叠贴设 reliefDepth="sculpted"，CLI 加 --relief-depth sculpted；标准双层为 "standard"。先贴 R 件，再贴同号 A 件。第三层只取第二层上有支撑、避开保护区的连续加厚区域，须独立套排并在清单标出对应关系。
+   - 仅当明确需要三层加强叠贴时才设 reliefDepth="sculpted"，CLI 加 --relief-depth sculpted。先贴 R 件，再贴同号 A 件。
+   - **交付前逐项核验**：用 `inner + outer` 合成图核对头发、袖口、腿饰、肩部顶面是否完整；若运行本地脚本（`scripts/kt_pipeline.py`），注意与网页端（8-连通全保留）口径对齐，并确保不破坏 `test_blueprints.py` 基线。
 4. **黑线裁切与套排（网页、脚本均执行）**
    - 每张板从左上角 (0, 0) 统一起格，1 个皮肤像素占 1 格（10 × scalePxCm 毫米）。旋转后所有像素边界、折线、贴片内孔仍须对齐整数格，板面宽高取整格；以彩色图案定位，不改变粘舌尺寸或斜边。允许多留空格，禁止缩放或错位挤排。
    - 主盒与贴片紧凑合版，可旋转 90° 的整数倍，不镜像。用贴片填空，件间净距和板边留量至少 3 mm。按实际皮肤轮廓校验；放不下就重新排版，不裁掉零件。
@@ -59,10 +65,10 @@
   "modelType": "alex",
   "scalePxCm": 1.0,
   "boardThickMm": 5,
-  "minReliefPixels": 10,
+  "minReliefPixels": 1,
   "reliefDepth": "standard",
-  "eyeProtectRect": { "x0": 1, "y0": 4, "x1": 6, "y1": 7 },
-  "craftNotes": "简要工艺说明（骨架类型、主要立体件特征）",
+  "eyeProtectRect": null,
+  "craftNotes": "简要工艺说明（骨架类型、主要立体件特征与碎块合并策略）",
   "skinDataUrl": "data:image/png;base64,<64x64清洗后PNG的base64>"
 }
 ```
@@ -102,8 +108,8 @@ python scripts/kt_pipeline.py "path\to\any_skin.png" --name "HERO" --pack-only
 | `modelType` | `"alex"` \| `"steve"` | 否 | 骨架类型，留空或省略时网页会自动检测 |
 | `scalePxCm` | number | 否 | 物理比例（网页 `1.0` / `1.5` cm/px，默认 `1.0`） |
 | `boardThickMm` | number | 否 | KT 板厚度（`3`、`5` 或 `8` mm，默认 `5`） |
-| `reliefDepth` | string | 否 | `standard` 双层（CLI 默认） / `sculpted` 三层（网页初始选项） |
-| `minReliefPixels` | number | 否 | 最小浮雕面积阈值（默认 `10` px，过滤小碎块） |
-| `eyeProtectRect` | `{x0,y0,x1,y1}` | 否 | 头部正面眼睛保护区（防止刘海实心化遮眼，默认 `1,4,6,7`） |
+| `reliefDepth` | string | 否 | `standard` 标准双层（默认） / `sculpted` 三层加强叠贴 |
+| `minReliefPixels` | number | 否 | 最小浮雕面积阈值（网页默认 `1` 全捕捉；可按皮肤语义设 `2`~`4` 或由 Agent 压平噪点） |
+| `eyeProtectRect` | `{x0,y0,x1,y1}` \| `null` | 否 | 头部正面眼睛保护区（默认 `null` 不挖洞，避免破坏遮眼刘海；需露眼时再设为 `{1,4,6,7}`） |
 | `craftNotes` | string | 否 | 工艺摘要说明，导入后在弹窗与右侧面板展示 |
 | `skinDataUrl` | string | 是 | 清洗后的 64×64 RGBA PNG 的 `data:image/png;base64,...` 字符串 |
