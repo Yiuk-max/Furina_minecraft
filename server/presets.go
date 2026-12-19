@@ -54,9 +54,8 @@ func initLibrary(db *gorm.DB) error {
 				base, src, cover, model = "moon", "skin.png", "moon-0.png", "alex"
 			}
 			var input skinInput
-			input.Pack = project{Schema: "kt-skin-package/v1", Name: ex.Name, Model: model, Scale: 1, Thickness: 5, Minimum: 10, Depth: "sculpted", Outer: "relief"}
-			eye := &input.Pack.Eyes
-			eye.X0, eye.Y0, eye.X1, eye.Y1 = 1, 4, 6, 7
+			input.Pack = project{Schema: "kt-skin-package/v1", Name: ex.Name, Model: model, Scale: 1, Thickness: 5, Minimum: 4, Depth: "standard", Outer: "relief"}
+			// Leave eyeProtectRect unset so bangs/accessories over eyes are preserved.
 			for j, file := range []string{src, cover, base + "-1.png", base + "-2.png", base + "-3.png"} {
 				data, err := os.ReadFile(filepath.Join(dir, file))
 				if err != nil {

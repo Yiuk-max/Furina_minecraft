@@ -107,7 +107,6 @@
         <a class="brand-badge" href="/" aria-label="返回皮肤库" title="返回皮肤库">KT·3D</a>
         <div>
           <h1 id="project-title-heading">Minecraft 定制 KT板 3D 复刻工作室</h1>
-          <p class="brand-sub" id="project-subtitle">Alex 3px 纤细模型 · 拆分 / 裁剪 / 折叠 / 空中360°正背贴片 / 总装</p>
         </div>
       </div>
 
@@ -218,10 +217,9 @@
         <label class="ctrl-row">
           <span>立体叠层质感</span>
           <select id="select-relief-depth">
-            <option value="sculpted" selected>三层加强叠贴（局部二次加厚）</option>
-            <option value="standard">标准双层浮雕（主盒 + 贴片）</option>
+            <option value="standard" selected>标准双层浮雕（主盒 + 外层，推荐）</option>
+            <option value="sculpted">三层加强叠贴（局部二次加厚）</option>
           </select>
-          <span id="layer-note" aria-live="polite"></span>
         </label>
       </div>
 
@@ -255,15 +253,6 @@
             <div>浮雕件：<strong id="stat-islands">19 块 (精简)</strong></div>
           </div>
         </div>
-        <button id="btn-quick-upload" class="btn-upload-mini btn-with-icon">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 15V4"/>
-            <path d="m7 9 5-5 5 5"/>
-            <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
-          </svg>
-          <span>上传并保存新皮肤</span>
-        </button>
-        <input id="quick-file-input" type="file" accept=".json,.ktpack,image/png,image/webp,image/jpeg" hidden />
       </div>
       <div class="panel-section">
         <div class="panel-title">3D 性能</div>
@@ -307,12 +296,6 @@
           <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>
         </svg>
         <span id="btn-play-label">演示全流程</span>
-      </button>
-      <button id="btn-reset" class="btn-icon" title="回到起点" aria-label="回到起点">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 5v14"/>
-          <polygon points="19,5 9,12 19,19" fill="currentColor" stroke="none"/>
-        </svg>
       </button>
       <div class="timeline-wrap">
         <input id="timeline-slider" type="range" min="0" max="1000" value="0" />

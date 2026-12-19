@@ -56,7 +56,7 @@ export function getPartsConfig(modelType = 'alex') {
       w: armW, h: 12, d: 4,
       inner: { u: 40, v: 16 },
       outer: { u: 40, v: 32 },
-      allowedReliefFaces: ['Front', 'Back', 'Right'],
+      allowedReliefFaces: ['Front', 'Back', 'Right', 'Top', 'Bottom'],
       asmPos: { x: -armAsmX, y: 18, z: 0 },
       sheetPx: { x: 64, y: 5 },
       splitPos: { x: 32, z: -14 },
@@ -69,7 +69,7 @@ export function getPartsConfig(modelType = 'alex') {
       w: armW, h: 12, d: 4,
       inner: { u: 32, v: 48 },
       outer: { u: 48, v: 48 },
-      allowedReliefFaces: ['Front', 'Back', 'Left'],
+      allowedReliefFaces: ['Front', 'Back', 'Left', 'Top', 'Bottom'],
       asmPos: { x: armAsmX, y: 18, z: 0 },
       sheetPx: { x: 2, y: 34 },
       splitPos: { x: -26, z: 16 },
@@ -82,7 +82,7 @@ export function getPartsConfig(modelType = 'alex') {
       w: 4, h: 12, d: 4,
       inner: { u: 0, v: 16 },
       outer: { u: 0, v: 32 },
-      allowedReliefFaces: ['Front', 'Back', 'Right'],
+      allowedReliefFaces: ['Front', 'Back', 'Right', 'Bottom'],
       asmPos: { x: -2.0, y: 6, z: 0 },
       sheetPx: { x: 21, y: 34 },
       splitPos: { x: -2, z: 16 },
@@ -95,7 +95,7 @@ export function getPartsConfig(modelType = 'alex') {
       w: 4, h: 12, d: 4,
       inner: { u: 16, v: 48 },
       outer: { u: 0, v: 48 },
-      allowedReliefFaces: ['Front', 'Back', 'Left'],
+      allowedReliefFaces: ['Front', 'Back', 'Left', 'Bottom'],
       asmPos: { x: 2.0, y: 6, z: 0 },
       sheetPx: { x: 40.0, y: 34.0 },
       splitPos: { x: 24, z: 16 },
@@ -206,10 +206,10 @@ export async function parseUploadedAsset(file) {
       modelType,
       pxCm: Number(pkg.scalePxCm) || 1,
       boardThickMm: Number(pkg.boardThickMm) || 5,
-      minReliefPixels: Number(pkg.minReliefPixels) || 10,
+      minReliefPixels: Number(pkg.minReliefPixels) || 4,
       reliefDepth: ['standard','sculpted'].includes(pkg.reliefDepth) ? pkg.reliefDepth : undefined,
       outerMode: ['inner','merged','relief'].includes(pkg.outerMode) ? pkg.outerMode : undefined,
-      eyeProtectRect: pkg.eyeProtectRect || { x0: 1, y0: 4, x1: 6, y1: 7 },
+      eyeProtectRect: (pkg.eyeProtectRect && (pkg.eyeProtectRect.x1 > pkg.eyeProtectRect.x0 || pkg.eyeProtectRect.y1 > pkg.eyeProtectRect.y0)) ? pkg.eyeProtectRect : null,
       craftNotes: pkg.craftNotes || '',
       skinCanvas: loaded.canvas,
       skinDataUrl: loaded.canvas.toDataURL('image/png'),
@@ -232,8 +232,8 @@ export async function parseUploadedAsset(file) {
     modelType: loaded.modelType,
     pxCm: 1,
     boardThickMm: 5,
-    minReliefPixels: 10,
-    eyeProtectRect: { x0: 1, y0: 4, x1: 6, y1: 7 },
+    minReliefPixels: 4,
+    eyeProtectRect: null,
     craftNotes: `自动识别模型：${loaded.modelType === 'alex' ? 'Alex 3px纤细臂' : 'Steve 4px标准臂'}；已自动剔除内侧接触面浮雕并精简实心大件。`,
     skinCanvas: loaded.canvas,
     skinDataUrl: loaded.canvas.toDataURL('image/png'),
@@ -251,7 +251,7 @@ export function buildKtPackJson(projectState, skinCanvas) {
     minReliefPixels: projectState.minReliefPixels ?? 10,
     reliefDepth: projectState.reliefDepth,
     outerMode: projectState.outerMode,
-    eyeProtectRect: projectState.eyeProtectRect || { x0: 1, y0: 4, x1: 6, y1: 7 },
+    eyeProtectRect: projectState.eyeProtectRect ?? null,
     craftNotes: projectState.craftNotes || '内侧接触面零浮雕防干涉，外露面4-连通整体加厚件。',
     skinDataUrl: skinCanvas.toDataURL('image/png'),
   }, null, 2);
@@ -387,10 +387,10 @@ export function extractCraftReliefPieces(
   skinCanvas,
   {
     modelType = 'alex',
-    minPixels = 10,
+    minPixels = 4,
     reliefDepth = 'standard',
     outerMode = 'relief',
-    eyeProtectRect = { x0: 1, y0: 4, x1: 6, y1: 7 },
+    eyeProtectRect = null,
   } = {}
 ) {
   const parts = getPartsConfig(modelType);
@@ -422,7 +422,9 @@ export function extractCraftReliefPieces(
         ? (x, y) => x >= eyeProtectRect.x0 && x <= eyeProtectRect.x1 && y >= eyeProtectRect.y0 && y <= eyeProtectRect.y1
         : null;
 
-      const sol = solidifyMask(raw, fw, fh, protectFn);
+      const sol = protectFn
+        ? raw.map((row, y) => row.map((v, x) => (v && !protectFn(x, y) ? 1 : 0)))
+        : raw;
 
       const visited = Array.from({ length: fh }, () => new Uint8Array(fw));
       const comps = [];
@@ -435,7 +437,10 @@ export function extractCraftReliefPieces(
           while (queue.length > 0) {
             const [cx, cy] = queue.shift();
             cells.push([cx, cy]);
-            for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+            for (const [dx, dy] of [
+              [-1, 0], [1, 0], [0, -1], [0, 1],
+              [-1, -1], [1, -1], [-1, 1], [1, 1],
+            ]) {
               const nx = cx + dx;
               const ny = cy + dy;
               if (nx >= 0 && nx < fw && ny >= 0 && ny < fh && !visited[ny][nx] && sol[ny][nx]) {
@@ -452,58 +457,62 @@ export function extractCraftReliefPieces(
 
       if (comps.length === 0) continue;
       comps.sort((a, b) => b.length - a.length);
-      const bestCells = comps[0];
 
-      const keptSet = new Set(bestCells.map(([cx, cy]) => `${cx},${cy}`));
+      const keptSet = new Set();
       reliefMasks.set(`${part.id}:${faceName}`, keptSet);
 
-      const xs = bestCells.map(c => c[0]);
-      const ys = bestCells.map(c => c[1]);
-      const x0 = Math.min(...xs);
-      const x1 = Math.max(...xs);
-      const y0 = Math.min(...ys);
-      const y1 = Math.max(...ys);
-      const iw = x1 - x0 + 1;
-      const ih = y1 - y0 + 1;
+      for (const bestCells of comps) {
+        const pieceSet = new Set(bestCells.map(([cx, cy]) => `${cx},${cy}`));
+        for (const k of pieceSet) keptSet.add(k);
 
-      const subCanvas = document.createElement('canvas');
-      subCanvas.width = iw;
-      subCanvas.height = ih;
-      const sctx = subCanvas.getContext('2d');
-      const subImg = sctx.createImageData(iw, ih);
+        const xs = bestCells.map(c => c[0]);
+        const ys = bestCells.map(c => c[1]);
+        const x0 = Math.min(...xs);
+        const x1 = Math.max(...xs);
+        const y0 = Math.min(...ys);
+        const y1 = Math.max(...ys);
+        const iw = x1 - x0 + 1;
+        const ih = y1 - y0 + 1;
 
-      const relCells = [];
-      for (const [cx, cy] of bestCells) {
-        const srcI = (cy * fw + cx) * 4;
-        const dstI = ((cy - y0) * iw + (cx - x0)) * 4;
-        const r = mData[srcI];
-        const g = mData[srcI + 1];
-        const b = mData[srcI + 2];
-        const a = 255;
-        subImg.data[dstI] = r;
-        subImg.data[dstI + 1] = g;
-        subImg.data[dstI + 2] = b;
-        subImg.data[dstI + 3] = a;
-        relCells.push({ x: cx - x0, y: cy - y0, gx: cx, gy: cy, r, g, b, a });
+        const subCanvas = document.createElement('canvas');
+        subCanvas.width = iw;
+        subCanvas.height = ih;
+        const sctx = subCanvas.getContext('2d');
+        const subImg = sctx.createImageData(iw, ih);
+
+        const relCells = [];
+        for (const [cx, cy] of bestCells) {
+          const srcI = (cy * fw + cx) * 4;
+          const dstI = ((cy - y0) * iw + (cx - x0)) * 4;
+          const r = mData[srcI];
+          const g = mData[srcI + 1];
+          const b = mData[srcI + 2];
+          const a = 255;
+          subImg.data[dstI] = r;
+          subImg.data[dstI + 1] = g;
+          subImg.data[dstI + 2] = b;
+          subImg.data[dstI + 3] = a;
+          relCells.push({ x: cx - x0, y: cy - y0, gx: cx, gy: cy, r, g, b, a });
+        }
+        sctx.putImageData(subImg, 0, 0);
+
+        pieces.push({
+          num: idx, layer: 2,
+          code: `R${String(idx).padStart(2, '0')}`,
+          partId: part.id,
+          partName: part.name,
+          face: faceName,
+          faceCn: FACE_CN[faceName],
+          faceW: fw,
+          faceH: fh,
+          x0, y0, w: iw, h: ih,
+          pixelCount: bestCells.length,
+          cells: relCells,
+          cellSet: pieceSet,
+          canvas: subCanvas,
+        });
+        idx++;
       }
-      sctx.putImageData(subImg, 0, 0);
-
-      pieces.push({
-        num: idx, layer: 2,
-        code: `R${String(idx).padStart(2, '0')}`,
-        partId: part.id,
-        partName: part.name,
-        face: faceName,
-        faceCn: FACE_CN[faceName],
-        faceW: fw,
-        faceH: fh,
-        x0, y0, w: iw, h: ih,
-        pixelCount: bestCells.length,
-        cells: relCells,
-        cellSet: keptSet,
-        canvas: subCanvas,
-      });
-      idx++;
     }
   }
 

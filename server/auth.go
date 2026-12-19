@@ -83,6 +83,7 @@ type authService struct {
 	db         *gorm.DB
 	secure     bool
 	adminEmail string
+	guestUser  *User
 	send       authSender
 	dummyHash  []byte
 }
@@ -117,7 +118,32 @@ func newAuthService(db *gorm.DB, secure bool, admin string, send authSender) (*a
 	if err != nil {
 		return nil, err
 	}
-	return &authService{db: db, secure: secure, adminEmail: adminEmail, send: send, dummyHash: dummy}, nil
+	var guestUser *User
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("GUEST_ACCESS"))) {
+	case "", "normal":
+	case "full":
+		var guest authAccount
+		err := db.Where("email = ?", "guest@local").First(&guest).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			hash, hashErr := bcrypt.GenerateFromPassword([]byte(rand.Text()), bcrypt.DefaultCost)
+			if hashErr != nil {
+				return nil, hashErr
+			}
+			guest = authAccount{
+				User:         User{Email: "guest@local", Role: "user"},
+				PasswordHash: string(hash),
+			}
+			if err := db.Create(&guest).Error; err != nil {
+				return nil, err
+			}
+		} else if err != nil {
+			return nil, err
+		}
+		guestUser = &guest.User
+	default:
+		return nil, errors.New("GUEST_ACCESS 仅支持 normal 或 full")
+	}
+	return &authService{db: db, secure: secure, adminEmail: adminEmail, guestUser: guestUser, send: send, dummyHash: dummy}, nil
 }
 
 func (s *authService) removeExpired(now time.Time) error {
@@ -436,13 +462,16 @@ func (s *authService) signedIn(w http.ResponseWriter, user User, token string) {
 func (s *authService) sessionUser(r *http.Request) (*User, error) {
 	cookie, err := r.Cookie(s.cookie("").Name)
 	if err != nil || cookie.Value == "" {
-		return nil, nil
+		return s.guestUser, nil
 	}
 	db := s.db.WithContext(r.Context())
 	id := db.Model(&authSession{}).Select("user_id").Where("token_hash = ? AND expires_at > ?", authDigest(cookie.Value), time.Now().Unix())
 	var user User
 	err = db.Model(&authAccount{}).Where("id = (?)", id).Find(&user).Error
 	if err != nil || user.ID == 0 {
+		if err == nil && s.guestUser != nil {
+			return s.guestUser, nil
+		}
 		return nil, err
 	}
 	return &user, nil

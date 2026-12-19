@@ -4,7 +4,7 @@ import { api } from './api.js';
 export async function prepareSkin(file) {
   if (!file || file.size > 5 * 1024 * 1024) throw new Error('请选择不超过 5 MB 的皮肤或交付包');
   const project = await parseUploadedAsset(file);
-  project.reliefDepth ??= 'sculpted';
+  project.reliefDepth ??= 'standard';
   project.outerMode ??= 'relief';
   project.pxCm = Math.abs(project.pxCm - 1) < 0.25 ? 1 : 1.5;
   const pack = JSON.parse(buildKtPackJson(project, project.skinCanvas));
@@ -24,10 +24,11 @@ export async function prepareSkin(file) {
   return { pack, views };
 }
 
-export function saveSkin({ pack, views }, name, { id, isDefault = false } = {}) {
+export function saveSkin({ pack, views }, name, { id, isDefault } = {}) {
   const data = { pack: { ...pack, projectName: name.trim() }, views };
+  if (isDefault !== undefined) data.isDefault = isDefault;
   if (id) return api('/skins/' + id, 'PUT', data);
-  return api('/skins', 'POST', { ...data, isDefault });
+  return api('/skins', 'POST', { ...data, isDefault: !!isDefault });
 }
 
 export async function uploadSkin(file) {

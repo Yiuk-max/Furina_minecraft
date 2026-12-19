@@ -190,8 +190,15 @@ func (a *app) skins(w http.ResponseWriter, r *http.Request) {
 		p.Name = skin.Name
 		writeJSON(w, 200, map[string]any{"skin": skin, "pack": p})
 	case "PUT":
-		var input skinInput
+		var input struct {
+			skinInput
+			IsDefault *bool `json:"isDefault"`
+		}
 		if !decode(w, r, &input) {
+			return
+		}
+		if input.IsDefault != nil && user.Role != "admin" {
+			fail(w, 403, "只有管理员可以修改公开默认状态")
 			return
 		}
 		replacement, err := input.record()
@@ -203,13 +210,19 @@ func (a *app) skins(w http.ResponseWriter, r *http.Request) {
 		if dbError(w, db.Session(&gorm.Session{}).Select("id").Take(&existing).Error) {
 			return
 		}
-		if dbError(w, db.Select("name", "model", "pack", "cover", "angles").Updates(&replacement).Error) {
+		cols := []string{"name", "model", "pack", "cover", "angles"}
+		if input.IsDefault != nil {
+			replacement.IsDefault = *input.IsDefault
+			cols = append(cols, "is_default")
+		}
+		if dbError(w, db.Select(cols).Updates(&replacement).Error) {
 			return
 		}
 		writeJSON(w, 200, map[string]bool{"ok": true})
 	case "PATCH":
 		var in struct {
-			Name string `json:"name"`
+			Name      string `json:"name"`
+			IsDefault *bool  `json:"isDefault"`
 		}
 		if !decode(w, r, &in) {
 			return
@@ -219,6 +232,13 @@ func (a *app) skins(w http.ResponseWriter, r *http.Request) {
 		if !validName(name) {
 			fail(w, 400, "请输入 1–100 字的皮肤名称")
 			return
+		}
+		if in.IsDefault != nil {
+			if user.Role != "admin" {
+				fail(w, 403, "只有管理员可以修改公开默认状态")
+				return
+			}
+			changes["is_default"] = *in.IsDefault
 		}
 		var skin Skin
 		if dbError(w, db.Session(&gorm.Session{}).Select("id").Take(&skin).Error) {

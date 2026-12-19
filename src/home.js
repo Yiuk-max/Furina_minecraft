@@ -327,8 +327,8 @@ function editor(mode, item = {}) {
   submit.textContent = label;
   submit.disabled = mode === 'upload';
   submit.classList.toggle('confirm-delete', mode === 'delete' || mode === 'revoke');
-  $('#default-label').hidden = mode !== 'upload' || user?.role !== 'admin';
-  form.elements.isDefault.checked = !$('#default-label').hidden && section === 'default';
+  $('#default-label').hidden = !['upload', 'edit'].includes(mode) || user?.role !== 'admin';
+  form.elements.isDefault.checked = mode === 'edit' ? !!item.isDefault : !$('#default-label').hidden && section === 'default';
   $('#picker').hidden = !['upload', 'edit'].includes(mode);
   $('#file-preview').hidden = true;
   $('#drop-hint').hidden = false;
@@ -463,10 +463,11 @@ form.onsubmit = async (e) => {
       await api(path + '/share', 'DELETE');
       toast('分享已取消');
     } else if (action === 'edit') {
+      const isDefault = user?.role === 'admin' ? form.elements.isDefault.checked : undefined;
       if (prepared) {
         const { saveSkin } = await import('./projects.js');
-        await saveSkin(prepared, name, { id: selected.id });
-      } else await api(path, 'PATCH', { name });
+        await saveSkin(prepared, name, { id: selected.id, isDefault });
+      } else await api(path, 'PATCH', { name, ...(isDefault !== undefined ? { isDefault } : {}) });
       toast('皮肤已更新');
     } else if (action === 'delete') {
       await api(path, 'DELETE');

@@ -151,7 +151,7 @@ function buildCraftPieceReliefMeshes(piece, accent, thickness) {
 
       const cx = -faceW / 2 + px + 0.5;
       const cy = faceH / 2 - py - 0.5;
-      const cz = zBase + thickness / 2;
+      const cz = zBase + thickness / 2 + 0.004;
 
       for (let v = 0; v < posAttr.count; v++) {
         const vx = posAttr.getX(v) + cx;
@@ -167,7 +167,7 @@ function buildCraftPieceReliefMeshes(piece, accent, thickness) {
         if (nz > 0.5) {
           colors.push(r, g, b);
         } else {
-          colors.push(lerp(0.95, r, 0.16), lerp(0.96, g, 0.16), lerp(0.99, b, 0.16));
+          colors.push(r * 0.85, g * 0.85, b * 0.85);
         }
       }
 
@@ -186,8 +186,8 @@ function buildCraftPieceReliefMeshes(piece, accent, thickness) {
 
     const mat = new THREE.MeshStandardMaterial({
       vertexColors: true,
-      roughness: 0.42,
-      metalness: 0.05,
+      roughness: 0.88,
+      metalness: 0.0,
     });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.castShadow = true;
@@ -202,21 +202,19 @@ function buildCraftPieceReliefMeshes(piece, accent, thickness) {
   return { layer2, layer3 };
 }
 
-function createKTPanel(panelW, panelH, thick, faceCanvas, bumpTex, foamMat, backMat) {
+function createKTPanel(panelW, panelH, thick, faceCanvas, foamMat, backMat) {
   const geo = new THREE.BoxGeometry(panelW, panelH, thick);
   const tex = canvasToNearestTexture(faceCanvas);
   const frontMat = new THREE.MeshStandardMaterial({
     map: tex,
-    bumpMap: bumpTex,
-    bumpScale: 0.055,
-    roughness: 0.46,
-    metalness: 0.04,
+    roughness: 0.88,
+    metalness: 0.0,
   });
   const mesh = new THREE.Mesh(geo, [foamMat, foamMat, foamMat, foamMat, frontMat, backMat]);
   mesh.position.set(0, 0, -thick / 2);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  return { mesh, tex, frontMat, bumpTex };
+  return { mesh, tex, frontMat };
 }
 
 function createGlueTab(length, depth, thick, mat) {
@@ -302,12 +300,12 @@ export class KTBoardScene {
     this.skinCanvas = skinCanvas;
     this.modelType = options.modelType ?? 'alex';
     this.plaqueText = options.plaqueText ?? 'MOON · KT 3D EDITION';
-    this.eyeProtectRect = options.eyeProtectRect ?? { x0: 1, y0: 4, x1: 6, y1: 7 };
-    this.minReliefPixels = options.minReliefPixels ?? 10;
+    this.eyeProtectRect = options.eyeProtectRect ?? null;
+    this.minReliefPixels = options.minReliefPixels ?? 4;
     this.pxCm = options.pxCm ?? 1.5;
     this.boardThickMm = options.boardThickMm ?? 5;
     this.outerMode = options.outerMode ?? 'relief';
-    this.reliefDepth = options.reliefDepth ?? 'sculpted';
+    this.reliefDepth = options.reliefDepth ?? 'standard';
     this.showGuides = options.showGuides ?? true;
     this.showGrid = options.showGrid ?? true;
     this.showTabs = options.showTabs ?? true;
@@ -551,7 +549,13 @@ export class KTBoardScene {
     const t = Math.max(0.16, this.boardThickMm / (this.pxCm * 10));
     this.boardThickUnits = t;
 
-    const foamMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.82 });
+    const foamMat = new THREE.MeshStandardMaterial({
+      color: '#f8fafc',
+      roughness: 0.82,
+      polygonOffset: true,
+      polygonOffsetFactor: 2,
+      polygonOffsetUnits: 2,
+    });
     const backMat = new THREE.MeshStandardMaterial({ color: '#e2e8f0', roughness: 0.9 });
     const tabMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', roughness: 0.82 });
     const scrapTopMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.72 });
@@ -660,7 +664,12 @@ export class KTBoardScene {
     });
     const { parts, bases, accents, reliefMasks } = this.craftData;
     this.currentParts = parts;
-    const pieceByKey = new Map(bases.map(p => [p.partId + ':' + p.face, p]));
+    const piecesByKey = new Map();
+    for (const p of bases) {
+      const k = p.partId + ':' + p.face;
+      if (!piecesByKey.has(k)) piecesByKey.set(k, []);
+      piecesByKey.get(k).push(p);
+    }
     const accentByBase = new Map(accents.map(p => [p.parentCode, p]));
     const scrapPad = 1.4;
     this.scrapTravel = 6;
@@ -703,79 +712,83 @@ export class KTBoardScene {
           reliefMasks,
           this.outerMode
         );
-        const fc = createShadedFaceCanvas(baseRaw);
-        const bumpTex = createPanelBumpTexture(cfg.fw, cfg.fh);
-        const panel = createKTPanel(cfg.fw, cfg.fh, t, fc, bumpTex, foamMat, backMat);
-        this.disposables.push(panel.mesh.geometry, panel.tex, panel.frontMat, bumpTex);
+        const panel = createKTPanel(cfg.fw, cfg.fh, t, baseRaw, foamMat, backMat);
+        this.disposables.push(panel.mesh.geometry, panel.tex, panel.frontMat);
 
-        let reliefObj = null;
-        const piece = pieceByKey.get(`${part.id}:${fname}`);
-        if (reliefOuter && piece) {
-          const accent = accentByBase.get(piece.code);
-          const { layer2, layer3 } = buildCraftPieceReliefMeshes(piece, accent, t);
-          if (layer2) {
-            this.disposables.push(layer2.geometry, layer2.material);
-            if (layer3) this.disposables.push(layer3.geometry, layer3.material);
-            reliefObj = {
-              code: piece.code, accentCode: accent?.code,
-              faceName: fname,
-              isBackWave: fname === 'Back',
-              layer2,
-              layer3,
-            };
-            reliefMeshes.push(reliefObj);
+        const reliefObjs = [];
+        const facePieces = piecesByKey.get(`${part.id}:${fname}`) || [];
+        if (reliefOuter) {
+          for (const piece of facePieces) {
+            const accent = accentByBase.get(piece.code);
+            const reliefThick = Math.min(t, part.id === 'HEAD' ? 0.36 : 0.24);
+          const { layer2, layer3 } = buildCraftPieceReliefMeshes(piece, accent, reliefThick);
+            if (layer2) {
+              this.disposables.push(layer2.geometry, layer2.material);
+              if (layer3) this.disposables.push(layer3.geometry, layer3.material);
+              const reliefObj = {
+                code: piece.code, accentCode: accent?.code,
+                faceName: fname,
+                isBackWave: fname === 'Back',
+                layer2,
+                layer3,
+              };
+              reliefObjs.push(reliefObj);
+              reliefMeshes.push(reliefObj);
+            }
           }
         }
-        panels[fname] = { ...panel, cfg, reliefObj };
+        panels[fname] = { ...panel, cfg, reliefObjs };
       }
 
       netRoot.add(panels.Front.mesh);
-      const attachRelief = (parentPivot, offsetX, offsetY, rObj) => {
-        if (!rObj) return;
-        rObj.baseOffsetX = offsetX;
-        rObj.baseOffsetY = offsetY;
-        rObj.layer2.position.set(offsetX, offsetY, 0);
-        parentPivot.add(rObj.layer2);
-        if (rObj.layer3) {
-          rObj.layer3.position.set(offsetX, offsetY, 0);
-          parentPivot.add(rObj.layer3);
+      const attachRelief = (parentPivot, offsetX, offsetY, rObjs) => {
+        if (!rObjs || !rObjs.length) return;
+        for (const rObj of rObjs) {
+          rObj.baseOffsetX = offsetX;
+          rObj.baseOffsetY = offsetY;
+          rObj.layer2.position.set(offsetX, offsetY, 0);
+          parentPivot.add(rObj.layer2);
+          if (rObj.layer3) {
+            rObj.layer3.position.set(offsetX, offsetY, 0);
+            parentPivot.add(rObj.layer3);
+          }
         }
       };
-      attachRelief(netRoot, 0, 0, panels.Front.reliefObj);
+      attachRelief(netRoot, 0, 0, panels.Front.reliefObjs);
 
       const pivotRight = new THREE.Group();
       pivotRight.position.set(-w / 2, 0, 0);
       panels.Right.mesh.position.set(-d / 2, 0, -t / 2);
       pivotRight.add(panels.Right.mesh);
-      attachRelief(pivotRight, -d / 2, 0, panels.Right.reliefObj);
+      attachRelief(pivotRight, -d / 2, 0, panels.Right.reliefObjs);
       netRoot.add(pivotRight);
 
       const pivotLeft = new THREE.Group();
       pivotLeft.position.set(w / 2, 0, 0);
       panels.Left.mesh.position.set(d / 2, 0, -t / 2);
       pivotLeft.add(panels.Left.mesh);
-      attachRelief(pivotLeft, d / 2, 0, panels.Left.reliefObj);
+      attachRelief(pivotLeft, d / 2, 0, panels.Left.reliefObjs);
       netRoot.add(pivotLeft);
 
       const pivotBack = new THREE.Group();
       pivotBack.position.set(d, 0, 0);
       panels.Back.mesh.position.set(w / 2, 0, -t / 2);
       pivotBack.add(panels.Back.mesh);
-      attachRelief(pivotBack, w / 2, 0, panels.Back.reliefObj);
+      attachRelief(pivotBack, w / 2, 0, panels.Back.reliefObjs);
       pivotLeft.add(pivotBack);
 
       const pivotTop = new THREE.Group();
       pivotTop.position.set(0, h / 2, 0);
       panels.Top.mesh.position.set(0, d / 2, -t / 2);
       pivotTop.add(panels.Top.mesh);
-      attachRelief(pivotTop, 0, d / 2, panels.Top.reliefObj);
+      attachRelief(pivotTop, 0, d / 2, panels.Top.reliefObjs);
       netRoot.add(pivotTop);
 
       const pivotBottom = new THREE.Group();
       pivotBottom.position.set(0, -h / 2, 0);
       panels.Bottom.mesh.position.set(0, -d / 2, -t / 2);
       pivotBottom.add(panels.Bottom.mesh);
-      attachRelief(pivotBottom, 0, -d / 2, panels.Bottom.reliefObj);
+      attachRelief(pivotBottom, 0, -d / 2, panels.Bottom.reliefObjs);
       netRoot.add(pivotBottom);
 
       // Glue tabs
@@ -1151,11 +1164,8 @@ export class KTBoardScene {
       const airY = lerp(flatY, rig.airShowcasePos.y, airRiseT);
       const airZ = lerp(flatZ, rig.airShowcasePos.z, airRiseT);
 
-      const jointGapX = partId === 'R_ARM' ? -0.08 : partId === 'L_ARM' ? 0.08 : partId === 'R_LEG' ? -0.04 : partId === 'L_LEG' ? 0.04 : 0;
-      const jointGapY = partId === 'HEAD' ? 0.08 : (partId === 'BODY' || partId === 'R_ARM' || partId === 'L_ARM') ? 0.05 : 0;
-
-      const targetAsmX = (part.asmPos.x + jointGapX) * explodeScale;
-      const targetAsmY = part.asmPos.y + jointGapY + (explodeScale - 1) * (partId === 'HEAD' ? 10 : partId === 'BODY' ? 4 : 0);
+      const targetAsmX = part.asmPos.x * explodeScale;
+      const targetAsmY = part.asmPos.y + (explodeScale - 1) * (partId === 'HEAD' ? 10 : partId === 'BODY' ? 4 : 0);
       const targetAsmZ = part.asmPos.z;
 
       partGroup.position.set(

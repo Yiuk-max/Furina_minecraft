@@ -87,14 +87,14 @@ async function bootstrap() {
     projectName: preset.name,
     plaqueText: preset.name + ' · KT 3D',
     modelType: initialSkin.modelType,
-    eyeProtectRect: { x0: 1, y0: 4, x1: 6, y1: 7 },
-    minReliefPixels: 10,
-    craftNotes: '内侧接触面零浮雕防干涉 · 精简 4-连通整体加厚件',
+    eyeProtectRect: null,
+    minReliefPixels: 4,
+    craftNotes: '完整保留外层多块结构 · 原版双层比例',
     skinCanvas: initialSkin.canvas,
     pxCm: 1,
     boardThickMm: 5,
     outerMode: 'relief',
-    reliefDepth: 'sculpted',
+    reliefDepth: 'standard',
     showGuides: true,
     showGrid: true,
     showTabs: true,
@@ -144,7 +144,6 @@ async function bootstrap() {
   const slider = document.getElementById('timeline-slider');
   const progressReadout = document.getElementById('progress-readout');
   const btnPlay = document.getElementById('btn-play');
-  const btnReset = document.getElementById('btn-reset');
   const btnThemeToggle = document.getElementById('btn-theme-toggle');
   const stageBtns = Array.from(document.querySelectorAll('.stage-btn'));
 
@@ -198,8 +197,6 @@ async function bootstrap() {
   function updateStats() {
     const modelText = state.modelType === 'steve' ? 'Steve (4px)' : 'Alex (3px)';
     document.getElementById('project-title-heading').textContent = `KT板 3D 复刻工作室 · ${state.projectName}`;
-    document.getElementById('project-subtitle').textContent =
-      `${modelText} · 拆分 → 裁剪 → 折叠 → 空中360°正背贴片 → 总装`;
     document.getElementById('stat-model').textContent = modelText;
     document.getElementById('stat-height').textContent = `${(32 * state.pxCm).toFixed(1)} cm`;
     document.getElementById('stat-thick').textContent = `${state.boardThickMm} mm`;
@@ -212,10 +209,6 @@ async function bootstrap() {
       ? '二层 ' + bases.length + ' · 三层 ' + accents.length
       : '二层 ' + bases.length + ' 块';
     document.getElementById('stat-islands').textContent = (bases.length + accents.length) + ' 件';
-    document.getElementById('layer-note').textContent = !user ? '游客只读 · 登录后可调整参数和导出图纸。' : depthSelect.disabled ? '仅独立浮雕模式可选叠层。'
-      : !bases.length ? '没有符合条件的贴片。'
-      : enhanced && !accents.length ? '未找到可加厚的连续区域，当前只有二层。'
-      : enhanced ? '第二层 ' + bases.length + ' 件 · 第三层 ' + accents.length + ' 件' : '每个贴片面只加一层。';
     document.getElementById('loaded-project-name').textContent = state.projectName;
     document.getElementById('loaded-project-notes').textContent =
       `骨架：${modelText} · 比例 1px=${state.pxCm}cm (总高 ${(32 * state.pxCm).toFixed(1)}cm) · ${layers}` +
@@ -270,10 +263,6 @@ async function bootstrap() {
   }
 
   btnPlay.addEventListener('click', () => togglePlay());
-  btnReset.addEventListener('click', () => {
-    togglePlay(false);
-    setProgress(0);
-  });
 
   slider.addEventListener('input', () => {
     togglePlay(false);
@@ -402,14 +391,6 @@ async function bootstrap() {
       document.getElementById('uploading').hidden = true;
     }
   }
-
-  // Quick upload button in right sidebar
-  const quickInput = document.getElementById('quick-file-input');
-  document.getElementById('btn-quick-upload').addEventListener('click', () => quickInput.click());
-  quickInput.addEventListener('change', (e) => {
-    handleIncomingFile(e.target.files?.[0]);
-    e.target.value = '';
-  });
 
   // Global drag-and-drop support onto the 3D window
   window.addEventListener('dragover', (e) => e.preventDefault());
