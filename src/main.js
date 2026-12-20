@@ -6,7 +6,7 @@ import {
 import { KTBoardScene } from './ktBoardScene.js';
 import { api } from './api.js';
 import { presets } from './presets.js';
-import { openSkin, uploadSkin } from './projects.js';
+import { openSharedSkin, openSkin, uploadSkin } from './projects.js';
 import workflow from '../AGENT_WORKFLOW_PROMPT.md?raw';
 
 const STAGE_INFO = [
@@ -48,6 +48,7 @@ export const STANDARD_AGENT_PROMPT = workflow.split('<!-- agent-prompt -->')[1].
 async function bootstrap() {
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
+  const share = params.get('share');
   const loginURL = '/?studio=' + encodeURIComponent(location.search) + '#login';
   document.querySelector('a.guest-only').href = loginURL;
   const { user } = await api('/me').catch(() => ({ user: null }));
@@ -71,7 +72,8 @@ async function bootstrap() {
   let project;
   const key = params.get('preset');
   const preset = presets.find(item => item.key === key) ?? presets[0];
-  if (id) project = await openSkin(id);
+  if (share) project = await openSharedSkin(share);
+  else if (id) project = await openSkin(id);
   else if (params.has('default')) project = await openSkin(params.get('default'), true);
   else {
     const catalog = await api('/defaults' + (key ? '?key=' + encodeURIComponent(key) : '')).catch(() => null);

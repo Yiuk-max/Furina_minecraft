@@ -13,7 +13,7 @@ const send = $('#send');
 const output = $('#auth output');
 const codeStatus = $('#code-status');
 const modes = {
-  login: ['登录', '登录后即可保存皮肤、分享预览和导出工程图。', '登录'],
+  login: ['登录', '登录后即可保存皮肤、分享工作室链接和导出工程图。', '登录'],
   register: ['邮箱注册', '验证邮箱并设置密码，注册成功后自动登录。', '注册并登录'],
   reset: ['找回密码', '请用注册邮箱接收验证码，重置后需重新登录。', '重置密码'],
 };

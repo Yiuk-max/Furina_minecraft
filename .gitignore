@@ -7,3 +7,6 @@ certs/
 server/kt
 server/*.exe
 server/*.exe~
+# Test-uploaded skin asset
+/48af8b9d69395463.png
+/blueprints/

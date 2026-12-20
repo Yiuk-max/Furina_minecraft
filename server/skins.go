@@ -88,6 +88,7 @@ func (p project) valid() bool {
 
 func (a *app) skinRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/shared/{token}", a.shared)
+	mux.HandleFunc("GET /api/shared/{token}/studio", a.sharedStudio)
 	mux.HandleFunc("GET /api/defaults", a.skins)
 	mux.HandleFunc("GET /api/defaults/{id}", a.skins)
 	mux.HandleFunc("GET /api/defaults/{id}/cover", a.skins)
@@ -366,4 +367,18 @@ func (a *app) shared(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 200, map[string]any{"name": skin.Name, "model": skin.Model, "views": append(views, angles...)})
+}
+
+func (a *app) sharedStudio(w http.ResponseWriter, r *http.Request) {
+	var skin Skin
+	if dbError(w, a.db.WithContext(r.Context()).Select("name", "pack").Where("share_token = ?", r.PathValue("token")).Take(&skin).Error) {
+		return
+	}
+	var p project
+	if json.Unmarshal([]byte(skin.Pack), &p) != nil {
+		fail(w, 500, "项目数据有误")
+		return
+	}
+	p.Name = skin.Name
+	writeJSON(w, 200, map[string]any{"pack": p})
 }

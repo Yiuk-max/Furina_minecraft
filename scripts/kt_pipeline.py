@@ -240,7 +240,31 @@ def solidify_mask(raw_mask, fw, fh, protect_fn=None):
     return nxt
 
 
-def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 6, 7), all_components=False):
+def bridge_mask(mask, protect_fn=None, passes=1):
+    """Bridge 1-pixel gaps between pieces of the same accessory so outer-layer
+    details stay one coherent, cuttable relief piece (never adds cells inside
+    the protected eye window)."""
+    fh = len(mask)
+    fw = len(mask[0])
+    m = [row[:] for row in mask]
+    for _ in range(passes):
+        nxt = [row[:] for row in m]
+        for y in range(fh):
+            for x in range(fw):
+                if m[y][x] or (protect_fn and protect_fn(x, y)):
+                    continue
+
+                def g(xx, yy):
+                    return 0 <= xx < fw and 0 <= yy < fh and m[yy][xx]
+
+                if ((g(x - 1, y) and g(x + 1, y))
+                        or (g(x, y - 1) and g(x, y + 1))):
+                    nxt[y][x] = 1
+        m = nxt
+    return m
+
+
+def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 6, 7), all_components=False, bridge_passes=0):
     pieces = []
     relief_masks = {}
     idx = 1
@@ -269,6 +293,8 @@ def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 
                 else None
             )
             sol = solidify_mask(raw, fw, fh, protect_fn=protect_fn)
+            if bridge_passes:
+                sol = bridge_mask(sol, protect_fn=protect_fn, passes=bridge_passes)
 
             vis = [[False] * fw for _ in range(fh)]
             comps = []
@@ -327,6 +353,37 @@ def extract_craft_relief_pieces(skin_img, parts, min_pixels=10, eye_rect=(1, 4, 
                 idx += 1
 
     return pieces, relief_masks
+
+
+def bake_bridged_outer(skin_img, parts, relief_masks):
+    """Write the bridged relief cells into the outer layer with their merged
+    (inner+outer) colour, so the web studio extracts the same coherent pieces.
+    Visually identical; only the alpha of bridge cells changes."""
+    out = skin_img.copy()
+    px = out.load()
+    src = skin_img.load()
+    for part in parts:
+        w, h, d = part["w"], part["h"], part["d"]
+        inner_faces = get_face_rects(*part["inner"], w, h, d)
+        outer_faces = get_face_rects(*part["outer"], w, h, d)
+        for fname in part["allowed_relief_faces"]:
+            kept = relief_masks.get((part["id"], fname))
+            if not kept:
+                continue
+            ix, iy, iw, ih, iflip = inner_faces[fname]
+            ox, oy, ow, oh, oflip = outer_faces[fname]
+            if iflip or oflip:
+                continue
+            for (x, y) in kept:
+                if not (0 <= x < ow and 0 <= y < oh) or px[ox + x, oy + y][3] >= 120:
+                    continue
+                r, g, b, a = src[ix + x, iy + y]
+                if a < 255:
+                    r = (r * a + 255 * (255 - a)) // 255
+                    g = (g * a + 255 * (255 - a)) // 255
+                    b = (b * a + 255 * (255 - a)) // 255
+                px[ox + x, oy + y] = (r, g, b, 255)
+    return out
 
 
 def build_net_image(skin_img, part, relief_masks):
@@ -551,8 +608,14 @@ def run_pipeline(args):
     eye_rect = parse_eye_rect(args.eye_rect)
 
     pieces, relief_masks = extract_craft_relief_pieces(
-        cleaned_img, parts, min_pixels=args.min_px, eye_rect=eye_rect, all_components=args.all_components
+        cleaned_img, parts, min_pixels=args.min_px, eye_rect=eye_rect, all_components=args.all_components,
+        bridge_passes=args.bridge_passes
     )
+
+    if args.bridge_passes:
+        # Bake the bridged outer pixels into the exported skin so the web studio's
+        # own extractor reproduces the same coherent relief pieces.
+        cleaned_img = bake_bridged_outer(cleaned_img, parts, relief_masks)
 
     base_count = len(pieces)
     if args.relief_depth == 'sculpted':
@@ -578,6 +641,7 @@ def run_pipeline(args):
            + (f"保留全部外层细节件 {len(pieces)} 块（阈值 {args.min_px}px，含发丝/袖口/腿饰）· "
               if args.all_components else
               f"精简 {len(pieces)} 块整体浮雕（正面/顶侧 {front_other_count} 块 + 背面 {back_count} 块）· ")
+           + (f"相邻碎片桥接合形 {args.bridge_passes} 轮 · " if args.bridge_passes else "")
            + "内侧接触面零浮雕防干涉"
     )
 
@@ -642,6 +706,8 @@ def main():
     parser.add_argument("--min-px", type=int, default=10, help="Minimum pixel area for a relief piece (default 10)")
     parser.add_argument("--all-components", action="store_true",
                         help="Extract every outer-layer connected component >= min-px per face instead of only the largest (matches web studio; keeps hair/sleeve/leg details as relief pieces)")
+    parser.add_argument("--bridge-passes", type=int, default=0,
+                        help="Bridge 1-cell gaps between nearby outer fragments so each accessory stays one coherent piece (e.g. 1)")
     parser.add_argument("--eye-rect", default="1,4,6,7", help="Protected HEAD Front eye window x0,y0,x1,y1 (default 1,4,6,7)")
     parser.add_argument("--notes", default="", help="Optional custom craft notes")
     parser.add_argument("--out-dir", default="", help="Output directory (defaults to blueprints/<slug>)")

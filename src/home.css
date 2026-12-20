@@ -400,8 +400,7 @@ input::placeholder {
   border-color: var(--accent-border);
   box-shadow: 0 6px 18px #0002;
 }
-.preview,
-.showcase {
+.preview {
   background-color: var(--surface-0);
   background-image:
     radial-gradient(
@@ -590,43 +589,6 @@ input::placeholder {
 }
 .empty button {
   margin: auto;
-}
-.shared-detail {
-  margin-top: 18px;
-  text-align: center;
-  padding: 20px;
-}
-.shared-detail h3 {
-  font-size: 22px;
-  overflow-wrap: anywhere;
-}
-.shared-detail p {
-  color: var(--text-muted);
-  margin: 8px;
-}
-.shared-detail > a {
-  display: inline-block;
-}
-.showcase {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 20px 0;
-  flex-wrap: wrap;
-  padding-bottom: 12px;
-}
-.showcase .avatar {
-  height: min(50vh, 540px);
-  max-width: 60%;
-  object-fit: contain;
-}
-.prev .ico {
-  transform: rotate(180deg);
-}
-.caption {
-  width: 100%;
-  color: var(--text-secondary);
 }
 dialog {
   color: var(--text-main);
@@ -973,12 +935,6 @@ form > .btn-primary {
   #identity {
     font-size: 11px;
     max-width: 22vw;
-  }
-  .showcase {
-    gap: 4px;
-  }
-  .showcase .avatar {
-    height: 310px;
   }
 }
 

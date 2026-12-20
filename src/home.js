@@ -43,10 +43,8 @@ setupAccount({
   },
   signedOut() {
     applyUser(null);
-    if ($('#shared').hidden) {
-      history.replaceState(null, '', '/');
-      route();
-    }
+    history.replaceState(null, '', '/');
+    route();
   },
   cancelled() {
     pendingUpload = null;
@@ -252,7 +250,7 @@ $('#next-page').onclick = () => {
   list();
 };
 
-const shareURL = (token) => location.origin + '/#share/' + token;
+const shareURL = (token) => location.origin + '/studio.html?share=' + encodeURIComponent(token);
 async function copyShare(item, button) {
   const owner = user;
   button.disabled = true;
@@ -489,50 +487,27 @@ form.onsubmit = async (e) => {
 };
 async function route() {
   clearTimeout(searchTimer);
-  const seq = ++request;
+  ++request;
   const hash = location.hash.slice(1),
-    share = hash.startsWith('share/'),
     settings = hash === 'settings' || hash === 'settings/password';
   sidebar(false);
   document.body.classList.toggle('settings-page', settings);
-  document.title = (settings ? '账号设置' : share ? '分享预览' : '皮肤库') + ' · KT板 3D 复刻工作室';
+  document.title = (settings ? '账号设置' : '皮肤库') + ' · KT板 3D 复刻工作室';
   if (!settings) $('#password-form').reset();
   $('#profile').hidden = !settings;
   section = Object.hasOwn(titles, hash) ? hash : 'all';
   for (const link of document.querySelectorAll('[data-section]'))
-    link.classList.toggle('active', !share && !settings && link.dataset.section === section);
+    link.classList.toggle('active', !settings && link.dataset.section === section);
   $('#query').value = '';
   $('#model').value = '';
   page = 1;
   $('main').scrollTop = 0;
-  $('#library').hidden = share || settings;
-  $('#shared').hidden = !share;
+  $('#library').hidden = settings;
   if (settings) {
     if (hash === 'settings/password' && user) $('#password-form [name=currentPassword]').focus();
     return;
   }
-  if (!share) return list();
-  $('.showcase').hidden = true;
-  $('#shared-name').textContent = '正在加载…';
-  $('#shared-details').textContent = '';
-  try {
-    const data = await api('/shared/' + encodeURIComponent(hash.slice(6)));
-    if (seq !== request) return;
-    $('#shared-name').textContent = data.name;
-    $('#shared-details').textContent = modelName(data.model) + ' · 只读预览';
-    let angle = 0;
-    function show(offset) {
-      angle = (angle + offset + data.views.length) % data.views.length;
-      $('.avatar').src = data.views[angle];
-      $('.caption').textContent = ['正面', '右侧', '背面', '左侧'][angle];
-    }
-    $('.prev').onclick = () => show(-1);
-    $('.next').onclick = () => show(1);
-    show(0);
-    $('.showcase').hidden = false;
-  } catch (e) {
-    if (seq === request) $('#shared-name').textContent = e.message;
-  }
+  return list();
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('pageshow', (e) => {

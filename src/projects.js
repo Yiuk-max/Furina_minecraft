@@ -40,3 +40,8 @@ export async function openSkin(id, isDefault = false) {
   const { pack } = await api((isDefault ? '/defaults/' : '/skins/') + encodeURIComponent(id));
   return parseUploadedAsset(new File([JSON.stringify(pack)], 'project.ktpack.json'));
 }
+
+export async function openSharedSkin(token) {
+  const { pack } = await api('/shared/' + encodeURIComponent(token) + '/studio');
+  return parseUploadedAsset(new File([JSON.stringify(pack)], 'shared.ktpack.json'));
+}
